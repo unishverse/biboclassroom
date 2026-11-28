@@ -480,23 +480,22 @@ button.box:hover{transform:translateY(-.6cqh) rotate(-1deg)}
 .stcard .hintt{color:var(--mute);font-size:14px;margin-top:10px}
 .stbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .stprog{height:6px;border-radius:3px;background:var(--line);margin:14px 0;overflow:hidden}.stprog i{display:block;height:100%;background:var(--blue)}
-.shelves{display:flex;flex-direction:column;gap:34px;margin-top:8px}
-.shelf .shead{display:flex;align-items:baseline;gap:12px;margin:0 0 10px 4px}.shelf .shead h2{font-size:20px}.shelf .shead .link{margin-left:auto}
-.shelf .srow{position:relative;background:linear-gradient(#f3ebe0,#faf6f0);border-radius:16px 16px 0 0;padding:22px 18px 0}
-.shelf .books{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 6px 0;scrollbar-width:none}.shelf .books::-webkit-scrollbar{display:none}
+.shelves{display:flex;flex-direction:column;gap:30px}
+.shelf .srow{background:linear-gradient(#f3ebe0,#faf6f0);border-radius:16px 16px 0 0;padding:26px 28px 0}
+.shelf .books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .shelf .plank{height:16px;background:linear-gradient(#d8b98f,#c29a68);border-radius:0 0 6px 6px;box-shadow:0 8px 14px -8px rgba(90,60,20,.45)}
-.snav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08);min-height:0;padding:0}
-.snav[data-snav="-1"]{left:-12px}.snav[data-snav="1"]{right:-12px}
-.book{position:relative;flex:none;width:152px;scroll-snap-align:start}
-.book .bcov{display:flex;flex-direction:column;width:100%;height:206px;padding:10px 10px 10px 18px;border:0;border-radius:4px 10px 10px 4px;background:var(--card);box-shadow:inset 8px 0 0 var(--bk),inset 10px 0 0 rgba(0,0,0,.08),0 2px 0 rgba(0,0,0,.05),0 6px 12px -6px rgba(60,40,10,.35);text-align:left;font-weight:600;transition:transform .15s;min-height:0;gap:8px}
+.book{position:relative;max-width:230px;width:100%;justify-self:center}
+.book .bcov{display:flex;flex-direction:column;width:100%;aspect-ratio:3/4;padding:12px 12px 12px 22px;border:0;border-radius:4px 12px 12px 4px;background:var(--card);box-shadow:inset 9px 0 0 var(--bk),inset 11px 0 0 rgba(0,0,0,.08),0 6px 12px -6px rgba(60,40,10,.35);text-align:left;font-weight:600;transition:transform .15s;min-height:0;gap:8px}
 .book .bcov:hover,.book .bcov:focus-visible{transform:translateY(-6px)}
-.book .pics{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:color-mix(in srgb,var(--bk) 10%,#fff);border-radius:6px;padding:6px}
+.book .pics{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:color-mix(in srgb,var(--bk) 10%,#fff);border-radius:8px;padding:8px}
 .book .pics i{aspect-ratio:1;background-size:400% 100%;background-repeat:no-repeat;background-position:center}
-.book .bcov b{font-size:13.5px;line-height:1.25;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.book .tip{position:absolute;left:0;top:0;width:100%;height:206px;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(255,255,255,.96);border-radius:4px 10px 10px 4px;padding:12px 10px 10px 18px;box-shadow:inset 8px 0 0 var(--bk),0 10px 20px -8px rgba(60,40,10,.4);opacity:0;pointer-events:none;transition:.15s;z-index:5;transform:translateY(0)}
-.book .tip h4{font-size:14px;line-height:1.25;margin-bottom:4px}.book .tip p{font-size:12px;line-height:1.35}.book .tip .row{flex-direction:column;align-items:stretch}.book .tip .btn{min-height:0;height:32px;font-size:13px;padding:0 10px}
+.book .bcov b{font-size:15px;line-height:1.25;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.book .bcov small{font-size:12.5px;font-weight:500;color:var(--mute);margin-top:auto}
+.book .tip{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;background:rgba(255,255,255,.96);border-radius:4px 12px 12px 4px;padding:14px 14px 14px 24px;box-shadow:inset 9px 0 0 var(--bk),0 10px 20px -8px rgba(60,40,10,.4);opacity:0;pointer-events:none;transition:.15s;z-index:5}
+.book .tip h4{font-size:16px;line-height:1.25;margin-bottom:4px}.book .tip p{font-size:13px;line-height:1.4}.book .tip .row{flex-direction:column;align-items:stretch}.book .tip .btn{min-height:0;height:38px;font-size:14px;padding:0 10px}
 .book:hover .tip,.book:focus-within .tip{opacity:1;pointer-events:auto;transform:translateY(-6px)}
-.shelf .books{padding-top:10px}
+@media (max-width:820px){.shelf .books{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf .srow{padding:20px 16px 0}}
+@media (hover:none){.book .tip{display:none}}
 .pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:32px 0 8px;flex-wrap:wrap}
 .pager .pnums{display:flex;gap:6px;align-items:center}
 .pager .pnums button{min-width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;color:var(--ink)}
@@ -926,22 +925,16 @@ function school(){
 /* ---------- library ---------- */
 let lib = {q:'', skill:'', age:'', topic:'', game:'', tab:'all'}, libPage = 0, libSig = '';
 const PER_PAGE = 8;
-const SHELF = /[?&]shelf=1/.test(location.search);
 const BOOK_COL = ['#277bc0','#e8742f','#2f9e6e','#c94f6d','#7b5cc4','#d39a1c','#1f9bb0','#b5532f'];
 function bookHTML(g){
  const slug = g.id.slice(6), col = BOOK_COL[[...g.topic].reduce((a, c) => a + c.charCodeAt(0), 0) % BOOK_COL.length], l = L();
  const cov = g.topicSet ? [0, 1, 2, 3].map(n => `<i style="background-image:url(img/th/${esc(slug)}.webp);background-position:${n * 33.333}% 0"></i>`).join('')
   : g.items.slice(0, 4).map(it => imgOf(it) ? `<i style="background-image:url('${esc(imgOf(it))}');background-size:contain"></i>` : '<i></i>').join('');
  const ng = ENGINE_KEYS.filter(k => PLAYABLE[k](g)).length, games = lang === 'id' ? `Cocok untuk ${ng} game` : `Works with ${ng} games`;
- return `<div class="book" style="--bk:${col}"><button class="bcov" data-preview="${esc(g.id)}" aria-label="${esc(g.title)}"><span class="pics">${cov}</span><b>${esc(g.title)}</b></button>
+ return `<div class="book" style="--bk:${col}"><button class="bcov" data-preview="${esc(g.id)}" aria-label="${esc(g.title)}"><span class="pics">${cov}</span><b>${esc(g.title)}</b><small>${g.items.length} ${lang === 'id' ? 'gambar' : 'pictures'} · ${esc(l.age[g.age] || '')}</small></button>
  <div class="tip" data-preview="${esc(g.id)}"><h4>${esc(g.title)}</h4><p>${g.items.length} ${lang === 'id' ? 'gambar' : 'pictures'} · ${esc(l.age[g.age] || '')}</p><p class="mute">${games}</p><div class="row" style="gap:6px;margin-top:8px"><button class="btn" data-play="${esc(g.id)}">${l.play}</button><button class="btn line" data-preview="${esc(g.id)}">${pv().preview}</button></div></div></div>`;
 }
-function shelvesHTML(){
- const l = L(), id = lang === 'id';
- return UNIT_ORDER.filter(k => PICKS.some(g => g.topic === k)).map(k => {const bs = PICKS.filter(g => g.topic === k);
-  return `<section class="shelf"><div class="shead"><h2>${esc(l.topic[k])}</h2><span class="mute small">${bs.length} ${id ? 'set' : bs.length > 1 ? 'sets' : 'set'}</span><button class="link" data-unit="${k}">${id ? 'Lihat semua' : 'See all'} →</button></div>
-  <div class="srow"><button class="snav" data-snav="-1" aria-label="${id ? 'Geser kiri' : 'Scroll left'}">‹</button><div class="books">${bs.map(bookHTML).join('')}</div><button class="snav" data-snav="1" aria-label="${id ? 'Geser kanan' : 'Scroll right'}">›</button></div><div class="plank"></div></section>`;}).join('');
-}
+
 function library(){
  view = 'library';document.body.classList.remove('playing');
  const l = L(), opt = (key, list, all, names) => `<select data-filter="${key}" aria-label="${all}"><option value="">${all}</option>${list.map(v => `<option value="${v}" ${lib[key] === v ? 'selected' : ''}>${esc(names[v])}</option>`).join('')}</select>`;
@@ -957,13 +950,12 @@ function results(){
  const l = L(), q = lib.q.trim().toLowerCase(), mine = lib.tab === 'mine';
  const list = (mine ? myGames() : PICKS).filter(g => (!lib.skill || (g.skills || []).includes(lib.skill)) && (!lib.age || g.age === lib.age) && (!lib.topic || g.topic === lib.topic) && (!lib.game || PLAYABLE[lib.game](g))
   && (!q || [g.title, g.desc, l.topic[g.topic], ...g.items.map(i => i.ans)].join(' ').toLowerCase().includes(q)));
- if(SHELF && !mine && !q && !lib.skill && !lib.age && !lib.topic && !lib.game){$('#results').innerHTML = `<div class="shelves">${shelvesHTML()}</div>`;$$('.shelf .books').forEach(r => {if(r.scrollWidth <= r.clientWidth + 4) $$('.snav', r.parentElement).forEach(b => b.hidden = true);});return;}
  const sig = [lib.q, lib.skill, lib.age, lib.topic, lib.game, lib.tab].join('|');if(sig !== libSig){libSig = sig;libPage = 0;}
  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));libPage = Math.min(libPage, pages - 1);
  const shown = list.slice(libPage * PER_PAGE, (libPage + 1) * PER_PAGE), id = lang === 'id';
  const nums = Array.from({length:pages}, (_, i) => i).filter(i => pages <= 7 || i === 0 || i === pages - 1 || Math.abs(i - libPage) <= 1);
  const pager = pages < 2 ? '' : `<nav class="pager" aria-label="${id ? 'Halaman' : 'Pages'}"><button class="btn line" data-pg="${libPage - 1}" ${libPage ? '' : 'disabled'}>‹ ${id ? 'Sebelumnya' : 'Previous'}</button><span class="pnums">${nums.map((i, k) => `${k && i - nums[k - 1] > 1 ? '<span class="gap">…</span>' : ''}<button data-pg="${i}" aria-current="${i === libPage}">${i + 1}</button>`).join('')}</span><button class="btn line" data-pg="${libPage + 1}" ${libPage < pages - 1 ? '' : 'disabled'}>${id ? 'Berikutnya' : 'Next'} ›</button></nav>`;
- $('#results').innerHTML = list.length ? `<div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:16px"><h2 style="font-size:18px">${mine ? l.onDevice : l.featured}</h2><span class="mute small">${id ? `${list.length} game · halaman ${libPage + 1} dari ${pages}` : `${list.length} games · page ${libPage + 1} of ${pages}`}</span></div><div class="games">${shown.map(g => gcard(g, mine)).join('')}</div>${pager}`
+ $('#results').innerHTML = list.length ? `<div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:16px"><h2 style="font-size:18px">${mine ? l.onDevice : l.featured}</h2><span class="mute small">${id ? `${list.length} game · halaman ${libPage + 1} dari ${pages}` : `${list.length} games · page ${libPage + 1} of ${pages}`}</span></div>${mine ? `<div class="games">${shown.map(g => gcard(g, true)).join('')}</div>` : `<div class="shelves">${Array.from({length:Math.ceil(shown.length / 4)}, (_, r) => `<div class="shelf"><div class="srow"><div class="books">${shown.slice(r * 4, r * 4 + 4).map(bookHTML).join('')}</div></div><div class="plank"></div></div>`).join('')}</div>`}${pager}`
   : `<div class="empty">${mine && !myGames().length ? `${l.noMine}<div style="margin-top:14px"><button class="btn" data-new>${l.create}</button></div>` : l.noMatch}</div>`;
 }
 
@@ -1617,8 +1609,6 @@ app.addEventListener('click', e => {
  if('new' in d){openEditor(null);return;}
  if(d.englib){lib = {q:'', skill:'', age:'', topic:'', game:d.englib, tab:'all'};library();return;}
  if(d.tab){lib.tab = d.tab;library();return;}
- if(d.unit){lib.topic = d.unit;library();return;}
- if(d.snav){const r = el.parentElement.querySelector('.books');r.scrollBy({left:+d.snav * r.clientWidth * .8, behavior:'smooth'});return;}
  if(d.pg !== undefined){libPage = +d.pg;results();$('#results').scrollIntoView({block:'start', behavior:'smooth'});return;}
  if(d.play){const g = findGame(d.play);if(g) chooser(g, view === 'library' ? lib.game : '');return;}
  if(d.edit){const g = findGame(d.edit);if(g) openEditor(g);return;}
