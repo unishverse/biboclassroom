@@ -203,6 +203,11 @@ button.room:hover{transform:translateY(-3px);box-shadow:inset 0 -14px 0 light-da
 .field .peg.hit{transform-box:fill-box;transform-origin:center;transform:scale(1.35)}
 .splashfx{position:absolute;z-index:5;pointer-events:none;width:14cqh;height:14cqh;margin:-7cqh 0 0 -7cqh;border-radius:50%;border:.8cqh solid #fff;animation:ring .7s ease-out forwards}
 @keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
+.drop{position:absolute;z-index:5;pointer-events:none;width:var(--s);height:calc(var(--s) * 1.25);margin:calc(var(--s) * -.6) 0 0 calc(var(--s) * -.5);border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:radial-gradient(circle at 35% 30%,#fff 0 16%,#5cbcec 17% 60%,#2b8fcf 61%);box-shadow:0 0 0 .25cqh #fff;animation:drop .95s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes drop{0%{transform:translate(0,0) scale(.4);opacity:1}45%{transform:translate(calc(var(--dx) * .7),var(--dy)) scale(1)}100%{transform:translate(var(--dx),calc(var(--dy) * -.2 + 6cqh)) scale(.7);opacity:0}}
+.crown{position:absolute;z-index:4;pointer-events:none;width:22cqh;height:12cqh;margin:-11cqh 0 0 -11cqh;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.95) 0 28%,rgba(92,188,236,.85) 29% 55%,transparent 56%);transform-origin:50% 100%;animation:crown .75s ease-out forwards}
+@keyframes crown{0%{transform:scaleY(.1) scaleX(.5);opacity:1}40%{transform:scaleY(1.15) scaleX(1)}100%{transform:scaleY(.2) scaleX(1.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.drop,.crown{display:none}}
 .ptspop{position:absolute;z-index:6;transform:translate(-50%,-100%);font-size:6cqh;font-weight:700;color:#fff;text-shadow:0 .4cqh 0 #1d5f96;animation:rise 1.2s ease-out forwards}
 @keyframes rise{from{opacity:0;margin-top:2cqh}20%{opacity:1}to{opacity:0;margin-top:-6cqh}}
 /* Scavenger Hunt */
@@ -225,7 +230,8 @@ button.room:hover{transform:translateY(-3px);box-shadow:inset 0 -14px 0 light-da
 .die.rolling{animation:shake .12s linear infinite}
 @keyframes shake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
 .hside .left{font-size:2cqh;color:var(--mute);text-align:center}
-.hside .btn{min-height:0;height:6.4cqh;font-size:2.4cqh;padding:0 2cqw;border-radius:1.6cqh}
+.hside .btn{min-height:0;height:6.4cqh;font-size:2.4cqh;padding:0 1.4cqw;border-radius:1.6cqh;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:.5cqw;max-width:100%}
+.hside .btn kbd{font:inherit;font-size:1.5cqh;opacity:.7}
 .hpop{position:absolute;z-index:6;transform:translate(-50%,-100%);font-size:2.6cqh;font-weight:700;color:#fff;background:var(--blue);border-radius:1cqh;padding:.2cqh .8cqw;white-space:nowrap;animation:rise 1.2s ease-out forwards;pointer-events:none}
 /* landing */
 .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center;padding:clamp(48px,7vw,104px) 0 clamp(56px,7vw,96px)}
@@ -1377,7 +1383,8 @@ function dropAt(slot){
   place();
   const idx = Math.max(0, Math.min(G.pools - 1, Math.floor(x / F.pw))), base = G.pts[idx], pts = st === 'double' ? base * 2 : base, tm = G.teams[G.turn];
   tm.score += pts;G.phase = 'done';beep('splash');setTimeout(() => beep('good'), 350);
-  const b = $('#spb');b.insertAdjacentHTML('beforeend', `<span class="splashfx" style="left:${x}px;top:${F.poolTop + 10}px"></span><span class="ptspop" style="left:${x}px;top:${F.poolTop}px">+${pts}</span>`);
+  const b = $('#spb');const drops = Array.from({length:14}, (_, k) => {const a = Math.PI * (.12 + .76 * k / 13) + (Math.random() - .5) * .25, v = 7 + Math.random() * 9;return `<span class="drop" style="left:${x}px;top:${F.poolTop + 6}px;--s:${(1.8 + Math.random() * 1.6).toFixed(2)}cqh;--dx:${(-Math.cos(a) * v * 1.6).toFixed(1)}cqh;--dy:${(-Math.sin(a) * v * 1.5).toFixed(1)}cqh;animation-delay:${(Math.random() * .08).toFixed(2)}s"></span>`;}).join('');
+  b.insertAdjacentHTML('beforeend', `<span class="crown" style="left:${x}px;top:${F.poolTop + 12}px"></span>${drops}<span class="splashfx" style="left:${x}px;top:${F.poolTop + 10}px"></span><span class="ptspop" style="left:${x}px;top:${F.poolTop}px">+${pts}</span>`);
   d.style.transition = 'opacity .4s';d.style.opacity = '0';
   G.pose = 'clap';G.msg = l.splashPts(tm.name, pts);
   setTimeout(() => {if(!G || G.eng !== 'splash') return;G.render();const acts = document.createElement('div');acts.className = 'ract';acts.style.cssText = 'position:absolute;left:0;right:0;bottom:24%;z-index:6';acts.innerHTML = `<button class="btn" data-sp-next>${G.t + 1 >= G.total ? '🏁' : l.nextTurn} ▶<kbd>Enter</kbd></button>`;$('#spb').append(acts);}, 1300);
@@ -1453,7 +1460,7 @@ function huntView(){
  };
  app.innerHTML = shell(`<section class="hn"><div class="hmap" id="hmap" style="--hbg:${th.bg};--hfence:${th.fence};--hg1:${th.g1};--hg2:${th.g2}"><div class="hgrid" id="hgrid">${G.cells.map(cellHTML).join('')}</div></div>
  <aside class="hside"><span class="left">${l.roundOf(Math.min(rnd, rounds), rounds)}</span><div class="die ${G.phase === 'rolling' ? 'rolling' : ''}" id="die">${G.roll || '?'}</div>
-  ${G.phase === 'roll' ? `<button class="btn" data-h-roll>🎲 ${l.roll}<kbd style="font:inherit;font-size:1.6cqh;opacity:.7;margin-left:.4cqw">Space</kbd></button>` : ''}${G.phase === 'done' ? `<button class="btn" data-h-next>${G.t + 1 >= G.total || !huntLeft() ? '🏁' : l.nextTurn} ▶</button>` : ''}
+  ${G.phase === 'roll' ? `<button class="btn" data-h-roll><span>🎲</span><span>${l.roll}</span><kbd>Space</kbd></button>` : ''}${G.phase === 'done' ? `<button class="btn" data-h-next>${G.t + 1 >= G.total || !huntLeft() ? '🏁' : l.nextTurn} ▶</button>` : ''}
   <span class="left">💰 ${huntLeft()}</span></aside></section>`);
  const topbar = $('.pbar h2');if(topbar) topbar.textContent = `${G.title} · ${l.eng.hunt[0]}`;
  layoutHunt();
