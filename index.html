@@ -1660,6 +1660,22 @@ addEventListener('keydown', e => {
  if(onKey){if([' ', 'Enter', 'Escape'].includes(e.key)) e.preventDefault();onKey(e.key);return;}
 });
 document.documentElement.lang = lang;
+/* Back gesture / back button: step back through screens instead of leaving the app */
+{const RE = {home:() => home(), school:() => school(), library:() => library(), preview:() => PVG ? preview(PVG) : library(), study:() => ST ? studyView() : library(), editor:() => editor(), setup:() => setupView()};
+ const NAV = [view];let quiet = false, skip = 0;
+ history.replaceState({bc:1}, '');
+ new MutationObserver(() => {
+  if(quiet || view === NAV[NAV.length - 1]) return;
+  if(NAV.length > 1 && view === NAV[NAV.length - 2]){NAV.pop();skip++;history.back();return;}
+  NAV.push(view);history.pushState({bc:NAV.length}, '');
+ }).observe(app, {childList:true});
+ addEventListener('popstate', () => {
+  if(skip){skip--;return;}
+  if(layer.innerHTML || $('#slot')?.innerHTML){history.pushState({bc:NAV.length}, '');closeDialog();if($('#slot')?.innerHTML && !G) closeOverlay();return;}
+  if(view === 'play' && G){history.pushState({bc:NAV.length}, '');const l = L();ask(l.exitQ, l.leave, l.stay, () => {leavePlay();library();});return;}
+  NAV.pop();const prev = NAV[NAV.length - 1];if(!prev) return;
+  quiet = true;try{(RE[prev] || RE.library)();}catch(e){library();}if(view !== prev) NAV[NAV.length - 1] = view;setTimeout(() => {quiet = false;}, 0);
+ });}
 home();
 }
 /* Landscape only while playing: lock on enter, unlock on leave (needs installed app or fullscreen; silently ignored otherwise) */
