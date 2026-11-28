@@ -129,6 +129,10 @@ button.room:hover{transform:translateY(-3px);box-shadow:inset 0 -14px 0 light-da
 .eng-pick button{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;text-align:left;font-weight:400;min-height:0}
 .eng-pick button:not(:disabled):hover{border-color:var(--blue)}
 .eng-pick .thumb{aspect-ratio:16/9;border-radius:10px;background:var(--soft);display:grid;place-items:center;overflow:hidden;position:relative}
+.eng-pick.tplgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.tplgrid button{padding:14px;cursor:pointer}
+.eng-pick.tplrow{grid-template-columns:repeat(5,minmax(0,1fr));margin:0}.tplrow b{font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.gact{display:flex;gap:8px;flex-wrap:wrap}.tplrow button{cursor:pointer}.tplrow .thumb{aspect-ratio:16/10}
+@media (max-width:700px){.gact{width:100%}.gact .btn{flex:1 1 auto}.gact [data-start]{order:-1;flex-basis:100%}.eng-pick.tplrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tplrow button{padding:8px}.tplrow b{font-size:12px;overflow-wrap:normal;word-break:normal;hyphens:auto}.eng-pick.tplgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .eng-pick b{font-weight:600}.eng-pick small{color:var(--mute);font-size:12.5px;line-height:1.35}
 .eng-pick button:disabled{opacity:.55}
 .eng-pick button[aria-current=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
@@ -546,7 +550,7 @@ en:{
  skill:{vocabulary:'Vocabulary',grammar:'Grammar',phonics:'Phonics',spelling:'Spelling',listening:'Listening',speaking:'Speaking',reading:'Reading',sentence:'Sentence building'},
  age:{preschool:'Preschool',kids:'Kids',teens:'Teens',teensplus:'Teens+'},
  topic:{animals:'Animals',food:'Food and drinks',colors:'Colors',family:'Family',classroom:'The Classroom',daily:'Daily Activities',hobbies:'Hobbies',weather:'Weather Forecast',places:'Places',transport:'Transportation',clothes:'Clothes',toys:'Toy Box',greetings:'Greetings',feelings:'Feelings',numbers:'Numbers',grammar:'Grammar words',adjectives:'Describing words',verbs:'Action words',nature:'Nature and farm',home:'My Home',travel:'Holidays',time:'Time',party:'Birthday Party',friends:'Let\'s Be Friends!',physical:'Physical Activities',outfit:'My Outfit',farm:'At the Farm',reunion:'Family Reunion',grocery:'Grocery Shopping',robots:'Robots',games:'Games',jobs:'Jobs',fairytale:'Fairytale Land',fieldtrip:'School Field Trip',champions:'We are the Champions',world:'Around the World',amusement:'Amusement Park',cooking:'Cooking School',marine:'Marine Tales',zoo:'Zoo Trip',healthy:'Healthy Habits',firstaid:'First Aid Rescue',city:'The Best City',comic:'Comictopia',mall:'Shop \'n\' Hop',school:'Back to School',chores:'Home Sweet Chores',gadgets:'Gadget Guru',helping:'Helping Hands',tv:'What\'s on TV?',dreamjob:'My Dream Job',craft:'Messy Hands',moon:'Zoom to the Moon',past:'Blast to the Past',theater:'Lights, Camera, Action!',survival:'Wild Weather Survival',beasts:'Amazing Beasts'},
- edNew:'New game',edEdit:'Edit game',about:'About this game',title:'Title',desc:'Short description',ageL:'Age group',topicL:'Topic',skillsL:'Skills',
+ edNew:'New game',edEdit:'Edit game',tplH:'Choose a template',tplP:'Pick the type of game first. You can switch to another template later on the game page.',tplNeed:{box:'Needs: pictures + answers',splash:'Needs: pictures or questions + answers',hunt:'Needs: pictures or questions + answers',tees:'Needs: at least 3 one-word answers',knit:'Needs: at least 3 one-word answers'},tplNote:{box:'Teams open a numbered box, see the picture and say the answer.',splash:'Each picture or question earns a dive when answered right.',hunt:'Teams answer to move around the treasure map.',tees:'Students spell each answer letter by letter, so use one word per answer (letters only, 2–15).',knit:'Students build each word from letters, so use one word per answer (letters only, 2–15).'},tplErr:'This template needs at least 3 answers that are one word (letters only, 2–15). Add more, or change the template.',tplChange:'Change template',tplSwitch:'Switch template',instr:'Short instructions (optional)',done:'Done',editContent:'Edit content',about:'About this game',title:'Title',desc:'Short description',ageL:'Age group',topicL:'Topic',skillsL:'Skills',
  itemsH:'Pictures and answers',itemsP:'Add 6 to 30. Teams open a box, see the picture and say the answer.',answer:'Answer',alts:'Also accept (optional)',prompt:'Question on screen (optional)',hintL:'Hint (optional)',
  addItem:'Add a picture',quick:'Add many words at once',quickP:'One word per line. Words that match a Bibo picture get it automatically.',quickBtn:'Add words',
  save:'Save on this device',preview:'Preview and play',publish:'Publish to library',back:'Back',
@@ -555,7 +559,7 @@ en:{
  pubH:'Publish to the public library',pubP:'Published games are visible to everyone and can be played and copied by other teachers. Don’t include students’ names or photos.',creator:'Creator name shown on the game (optional)',
  pubC1:'The pictures and words are mine to share, or free to use.',pubC2:'The content is suitable for children.',tipBtn:'Treat Bibo',tipH:'Bibo’s Classroom is free for every teacher.',tipP:'If it saves you prep time, buy Bibo a coffee so new games and pictures keep coming.',tipWin:'Had fun? Help Bibo keep making free games for teachers.',pubSoon:'Publishing turns on when the online library is connected. Your game is saved on this device.',pubImg:'Pictures you uploaded can’t go to the public library yet. Pick pictures from the Bibo bank, or just save the game on this device.',pubWait:'Publishing…',published:'Published to the library!',pubUpdate:'Update published game',pubKeep:'You can update or remove this game later while signed in to this account.',
 pubErr:{title:'Give the game a title.',items:'Add at least 6 pictures with answers (30 at most).',badimg:'Only pictures from the Bibo bank can be published.',badword:'Some words are not suitable for children. Please change them.',dup:'A game like this is already in the library.',rate:'You have reached today’s limit for publishing. Try again tomorrow.',busy:'The server is busy. Try again in a moment.',net:'Can’t reach the online library. Check your connection and try again. Your game is still saved here.',server:'Something went wrong on the server. Try again later.',forbidden:'Only the teacher who published this game can change it.',auth:'Your sign-in has ended. Sign in again, then publish.',notfound:'That game is no longer in the library. Publish it again.',format:'Something is wrong with the game data.',toolarge:'The game is too large.'},
-savedPub:'Saved on this device. The library copy is unchanged until you press “Update published game”.',tabComm:'From teachers',noComm:'No games from teachers yet. Be the first to publish one!',teacher:'a teacher',saveDraft:'Save draft on this device',draftMax:'You can keep 3 unpublished drafts on this device. Publish or delete one first.',protoOn:'Drafts are saved in this browser. Published games go to the public library.',pubChip:'Published',unpubBtn:'Remove from library',unpubQ:'Remove this game from the public library? It stays on this device.',unpubDone:'Removed from the library.',confirmDelPub:'Delete this game? It will also be removed from the public library.',
+savedAcc:'Saved to your account.',savedPub:'Saved on this device. The library copy is unchanged until you press “Update published game”.',tabComm:'From teachers',noComm:'No games from teachers yet. Be the first to publish one!',teacher:'a teacher',saveDraft:'Save draft on this device',draftMax:'You can keep 3 unpublished drafts on this device. Publish or delete one first.',protoOn:'Drafts are saved in this browser. Published games go to the public library.',pubChip:'Published',unpubBtn:'Remove from library',unpubQ:'Remove this game from the public library? It stays on this device.',unpubDone:'Removed from the library.',confirmDelPub:'Delete this game? It will also be removed from the public library.',
  setupH:'Set up the class game',teamsH:'Teams',nTeams:'Number of teams',iconH:'Choose a team icon',iconP:'Tap a team’s icon to change it. Names can be anything your class likes.',cardsH:'Power-up',cardsP:'Surprise boxes that change the score.',sizeH:'Number of boxes',sizeP:'How many boxes appear on the board.',repeatNote:n => `This game has ${n} pictures, so some pictures appear more than once.`,pickNote:n => `${n} pictures are picked at random from this game.`,pupH:'Power-ups',pupP:n => n ? `Turn on the surprises you want. ${n} of the boxes will be power-ups.` : 'All power-ups are off: every box has a picture.',peekH:'Peek mode',peekP:'The picture starts covered. Guess early for more points.',timerH:'Timer',timerP:'Optional time limit for each box.',shuffleH:'Shuffle boxes',shuffleP:'Mix the order every time you play.',off:'Off',on:'On',startGame:'Start Play Mode',boxes:'boxes',
  turn:t=>`${t}’s turn`,pickNum:'Pick a number!',undo:'Undo',sound:'Sound',fs:'Full screen',exit:'Exit',reveal:'Show answer',hint:'Hint',correct:'Correct',wrong:'Wrong',skip:'Put back',ok:'OK',pts:'pts',timeUp:'Time’s up!',
  alsoOk:'Also correct:',pickTeam:'Choose a team:',winner:t=>`${t} wins!`,tie:'It’s a tie!',again:'Play again',done:'Back to library',dbl:'Next answer ×2',
@@ -586,7 +590,7 @@ id:{
  skill:{vocabulary:'Kosakata',grammar:'Tata bahasa',phonics:'Fonik',spelling:'Mengeja',listening:'Menyimak',speaking:'Berbicara',reading:'Membaca',sentence:'Menyusun kalimat'},
  age:{preschool:'PAUD/TK',kids:'Anak',teens:'Remaja',teensplus:'Remaja+'},
  topic:{animals:'Hewan',food:'Makanan dan minuman',colors:'Warna',family:'Keluarga',classroom:'Di kelas',daily:'Kegiatan sehari-hari',hobbies:'Hobi',weather:'Prakiraan cuaca',places:'Tempat',transport:'Transportasi',clothes:'Pakaian',toys:'Kotak mainan',greetings:'Salam dan sapaan',feelings:'Perasaan',numbers:'Angka',grammar:'Kata tata bahasa',adjectives:'Kata sifat',verbs:'Kata kerja',nature:'Alam dan pertanian',home:'Rumahku',travel:'Liburan',time:'Waktu',party:'Pesta ulang tahun',friends:'Ayo Berteman!',physical:'Aktivitas fisik',outfit:'Pakaianku',farm:'Di peternakan',reunion:'Reuni keluarga',grocery:'Belanja bahan makanan',robots:'Robot',games:'Permainan',jobs:'Pekerjaan',fairytale:'Negeri dongeng',fieldtrip:'Karyawisata sekolah',champions:'Kita para juara',world:'Keliling dunia',amusement:'Taman hiburan',cooking:'Sekolah memasak',marine:'Kisah laut',zoo:'Wisata kebun binatang',healthy:'Kebiasaan sehat',firstaid:'Pertolongan pertama',city:'Kota terbaik',comic:'Comictopia',mall:'Belanja di mal',school:'Kembali ke sekolah',chores:'Pekerjaan rumah',gadgets:'Ahli gadget',helping:'Tangan penolong',tv:'Acara TV',dreamjob:'Pekerjaan impianku',craft:'Prakarya',moon:'Terbang ke bulan',past:'Kembali ke masa lalu',theater:'Lampu, kamera, aksi!',survival:'Bertahan di cuaca ekstrem',beasts:'Makhluk ajaib'},
- edNew:'Game baru',edEdit:'Ubah game',about:'Tentang game ini',title:'Judul',desc:'Deskripsi singkat',ageL:'Kelompok usia',topicL:'Topik',skillsL:'Keterampilan',
+ edNew:'Game baru',edEdit:'Ubah game',tplH:'Pilih templat',tplP:'Pilih jenis game dulu. Nanti di halaman game kamu bisa beralih ke templat lain.',tplNeed:{box:'Butuh: gambar + jawaban',splash:'Butuh: gambar atau pertanyaan + jawaban',hunt:'Butuh: gambar atau pertanyaan + jawaban',tees:'Butuh: minimal 3 jawaban satu kata',knit:'Butuh: minimal 3 jawaban satu kata'},tplNote:{box:'Tim membuka kotak bernomor, melihat gambar, lalu menyebut jawabannya.',splash:'Setiap gambar atau pertanyaan yang dijawab benar memberi satu lompatan.',hunt:'Tim menjawab untuk bergerak di peta harta karun.',tees:'Murid mengeja jawaban huruf demi huruf, jadi pakai satu kata per jawaban (hanya huruf, 2–15).',knit:'Murid menyusun kata dari huruf, jadi pakai satu kata per jawaban (hanya huruf, 2–15).'},tplErr:'Templat ini butuh minimal 3 jawaban berupa satu kata (hanya huruf, 2–15). Tambahkan, atau ganti templat.',tplChange:'Ganti templat',tplSwitch:'Ganti templat',instr:'Petunjuk singkat (opsional)',done:'Selesai',editContent:'Ubah konten',about:'Tentang game ini',title:'Judul',desc:'Deskripsi singkat',ageL:'Kelompok usia',topicL:'Topik',skillsL:'Keterampilan',
  itemsH:'Gambar dan jawaban',itemsP:'Isi 6 sampai 30. Tim membuka kotak, melihat gambar, lalu menyebut jawabannya.',answer:'Jawaban',alts:'Jawaban lain yang diterima (opsional)',prompt:'Pertanyaan di layar (opsional)',hintL:'Petunjuk (opsional)',
  addItem:'Tambah gambar',quick:'Tambah banyak kata sekaligus',quickP:'Satu kata per baris. Kata yang cocok dengan gambar Bibo langsung mendapat gambarnya.',quickBtn:'Tambahkan kata',
  save:'Simpan di perangkat',preview:'Pratinjau dan main',publish:'Terbitkan ke perpustakaan',back:'Kembali',
@@ -595,7 +599,7 @@ id:{
  pubH:'Terbitkan ke perpustakaan publik',pubP:'Game yang terbit bisa dilihat semua orang, dimainkan, dan disalin guru lain. Jangan cantumkan nama atau foto murid.',creator:'Nama pembuat yang tampil (opsional)',
  pubC1:'Gambar dan kata ini milikku, atau bebas dipakai.',pubC2:'Isinya pantas untuk anak-anak.',tipBtn:'Traktir Bibo',tipH:'Bibo’s Classroom gratis untuk semua guru.',tipP:'Kalau game ini membantumu mengajar, traktir Bibo kopi supaya game dan gambar baru terus hadir.',tipWin:'Seru? Bantu Bibo terus membuat game gratis untuk guru.',pubSoon:'Fitur terbit aktif setelah perpustakaan online tersambung. Game-mu sudah tersimpan di perangkat ini.',pubImg:'Gambar unggahanmu belum bisa masuk perpustakaan publik. Pilih gambar dari bank Bibo, atau simpan saja game ini di perangkat.',pubWait:'Menerbitkan…',published:'Sudah terbit di perpustakaan!',pubUpdate:'Perbarui game terbit',pubKeep:'Kamu bisa memperbarui atau menarik game ini nanti selama masuk dengan akun ini.',
 pubErr:{title:'Isi judul game.',items:'Tambahkan minimal 6 gambar dengan jawaban (maksimal 30).',badimg:'Hanya gambar dari bank Bibo yang bisa diterbitkan.',badword:'Ada kata yang tidak pantas untuk anak-anak. Tolong ganti.',dup:'Game seperti ini sudah ada di perpustakaan.',rate:'Batas terbit hari ini sudah tercapai. Coba lagi besok.',busy:'Server sedang sibuk. Coba lagi sebentar lagi.',net:'Tidak bisa menghubungi perpustakaan online. Cek koneksi lalu coba lagi. Game-mu tetap tersimpan di sini.',server:'Ada masalah di server. Coba lagi nanti.',forbidden:'Hanya guru yang menerbitkan game ini yang bisa mengubahnya.',auth:'Sesi masukmu sudah berakhir. Masuk lagi, lalu terbitkan.',notfound:'Game itu sudah tidak ada di perpustakaan. Terbitkan lagi.',format:'Ada yang salah pada data game.',toolarge:'Game terlalu besar.'},
-savedPub:'Tersimpan di perangkat. Versi di perpustakaan belum berubah sampai kamu menekan “Perbarui game terbit”.',tabComm:'Dari guru',noComm:'Belum ada game dari guru. Jadilah yang pertama menerbitkan!',teacher:'seorang guru',saveDraft:'Simpan draf di perangkat',draftMax:'Kamu bisa menyimpan 3 draf yang belum terbit di perangkat ini. Terbitkan atau hapus salah satunya dulu.',protoOn:'Draf tersimpan di browser ini. Game yang diterbitkan masuk ke perpustakaan publik.',pubChip:'Terbit',unpubBtn:'Tarik dari perpustakaan',unpubQ:'Tarik game ini dari perpustakaan publik? Game tetap ada di perangkat ini.',unpubDone:'Sudah ditarik dari perpustakaan.',confirmDelPub:'Hapus game ini? Game juga akan ditarik dari perpustakaan publik.',
+savedAcc:'Tersimpan di akunmu.',savedPub:'Tersimpan di perangkat. Versi di perpustakaan belum berubah sampai kamu menekan “Perbarui game terbit”.',tabComm:'Dari guru',noComm:'Belum ada game dari guru. Jadilah yang pertama menerbitkan!',teacher:'seorang guru',saveDraft:'Simpan draf di perangkat',draftMax:'Kamu bisa menyimpan 3 draf yang belum terbit di perangkat ini. Terbitkan atau hapus salah satunya dulu.',protoOn:'Draf tersimpan di browser ini. Game yang diterbitkan masuk ke perpustakaan publik.',pubChip:'Terbit',unpubBtn:'Tarik dari perpustakaan',unpubQ:'Tarik game ini dari perpustakaan publik? Game tetap ada di perangkat ini.',unpubDone:'Sudah ditarik dari perpustakaan.',confirmDelPub:'Hapus game ini? Game juga akan ditarik dari perpustakaan publik.',
  setupH:'Atur permainan kelas',teamsH:'Tim',nTeams:'Jumlah tim',iconH:'Pilih ikon tim',iconP:'Ketuk ikon tim untuk menggantinya. Nama tim bebas sesuai kelasmu.',cardsH:'Power-up',cardsP:'Kotak kejutan yang mengubah skor.',sizeH:'Jumlah kotak',sizeP:'Berapa kotak yang muncul di papan.',repeatNote:n => `Game ini punya ${n} gambar, jadi beberapa gambar muncul lebih dari sekali.`,pickNote:n => `${n} gambar dipilih acak dari game ini.`,pupH:'Power-up',pupP:n => n ? `Nyalakan kejutan yang kamu mau. ${n} kotak akan berisi power-up.` : 'Semua power-up mati: setiap kotak berisi gambar.',peekH:'Mode intip',peekP:'Gambar tertutup di awal. Tebak lebih cepat, poin lebih besar.',timerH:'Timer',timerP:'Batas waktu opsional untuk tiap kotak.',shuffleH:'Acak kotak',shuffleP:'Urutan berbeda setiap kali main.',off:'Mati',on:'Nyala',startGame:'Mulai Mode Main',boxes:'kotak',
  turn:t=>`Giliran ${t}`,pickNum:'Pilih nomor!',undo:'Batal',sound:'Suara',fs:'Layar penuh',exit:'Keluar',reveal:'Tunjukkan jawaban',hint:'Petunjuk',correct:'Benar',wrong:'Salah',skip:'Kembalikan',ok:'OK',pts:'poin',timeUp:'Waktu habis!',
  alsoOk:'Juga benar:',pickTeam:'Pilih tim:',winner:t=>`${t} menang!`,tie:'Seri!',again:'Main lagi',done:'Kembali ke perpustakaan',dbl:'Jawaban berikut ×2',
@@ -1162,17 +1166,20 @@ function openEditor(g){
  draft = g ? JSON.parse(JSON.stringify(g)) : {id:'', engine:'box', title:'', desc:'', age:'kids', skills:['vocabulary'], topic:'', items:Array.from({length:6}, () => ({img:'', ans:'', alts:'', prompt:'', hint:''}))};
  editor();scrollTo(0, 0);
 }
+function tplPicker(){
+ view = 'tpl';const l = L(), cur = draft ? draft.engine : '';
+ app.innerHTML = nav() + `<main class="wrap page" style="max-width:960px"><button class="link" ${draft ? 'data-tplback' : 'data-go="library"'} style="padding-left:0">← ${l.back}</button><h1 style="margin:6px 0 8px">${l.tplH}</h1><p class="mute" style="margin-bottom:22px">${l.tplP}</p>
+ <div class="eng-pick tplgrid">${ENGINE_KEYS.map(k => `<button data-tpl="${k}" ${cur === k ? 'aria-current="true"' : ''}><div class="thumb">${THUMB[k]()}</div><b>${esc(l.eng[k][0])}</b><small>${esc(l.games[k][1])}</small><small style="color:var(--blue-ink);font-weight:500">${esc(l.tplNeed[k])}</small></button>`).join('')}</div></main>`;
+ scrollTo(0, 0);
+}
 function editor(){
  view = 'editor';const d = draft, l = L();
- app.innerHTML = nav() + `<main class="wrap page"><button class="link" data-go="library" style="padding-left:0">← ${l.back}</button><h1 style="margin:6px 0 ${sess() ? 6 : 28}px">${d.id ? l.edEdit : l.edNew}</h1>${sess() ? `<p class="mute small" style="margin:0 0 24px">${l.signedAs} <b>${esc(sess().email)}</b> · <button class="link" data-login style="padding:0">${l.account}</button></p>` : ''}
+ app.innerHTML = nav() + `<main class="wrap page"><button class="link" data-go="library" style="padding-left:0">← ${l.back}</button><div class="row" style="margin-top:6px;gap:10px"><span class="chip blue">${esc(l.eng[d.engine || 'box'][0])}</span><button class="link small" data-tplchange style="padding:0">${l.tplChange}</button></div><h1 style="margin:6px 0 ${sess() ? 6 : 28}px">${d.id ? l.edEdit : l.edNew}</h1>${sess() ? `<p class="mute small" style="margin:0 0 24px">${l.signedAs} <b>${esc(sess().email)}</b> · <button class="link" data-login style="padding:0">${l.account}</button></p>` : ''}
  <div class="ed"><div>
  <section class="panel"><h2>${l.about}</h2><div class="fields">
   <div class="full"><label for="f-title">${l.title}</label><input id="f-title" maxlength="60" value="${esc(d.title)}"></div>
-  <div class="full"><label for="f-desc">${l.desc}</label><input id="f-desc" maxlength="120" value="${esc(d.desc)}"></div>
-  <div><label for="f-age">${l.ageL}</label><select id="f-age">${AGES.map(a => `<option value="${a}" ${d.age === a ? 'selected' : ''}>${l.age[a]}</option>`).join('')}</select></div>
-  <div><label for="f-topic">${l.topicL}</label><select id="f-topic"><option value="">—</option>${TOPICS.map(a => `<option value="${a}" ${d.topic === a ? 'selected' : ''}>${l.topic[a]}</option>`).join('')}</select></div>
-  <div class="full"><label>${l.skillsL}</label><div class="checks">${SKILLS.map(s => `<button data-skill="${s}" aria-pressed="${d.skills.includes(s)}">${l.skill[s]}</button>`).join('')}</div></div></div></section>
- <section class="panel"><h2>${l.itemsH} <span class="mute small" style="font-weight:400">${d.items.length}/30</span></h2><p class="mute small" style="margin:-8px 0 18px">${l.itemsP}</p>
+  <div class="full"><label for="f-desc">${l.instr}</label><input id="f-desc" maxlength="120" value="${esc(d.desc)}"></div></div></section>
+ <section class="panel"><h2>${l.itemsH} <span class="mute small" style="font-weight:400">${d.items.length}/30</span></h2><p class="mute small" style="margin:-8px 0 18px">${esc(l.tplNote[d.engine || 'box'])} ${l.itemsP.replace(/^[^.]*\.\s*/, '')}</p>
  <div class="items">${d.items.map((it, i) => `<div class="item" data-i="${i}">
   <button class="pic" data-pic="${i}" aria-label="${l.choose} ${i + 1}">${imgOf(it) ? `<img src="${esc(imgOf(it))}" alt="">` : `${i + 1}<br>${l.pic}`}</button>
   <div class="f"><div><label for="a${i}">${l.answer}</label><input id="a${i}" data-f="ans" maxlength="60" value="${esc(it.ans)}"></div>
@@ -1183,16 +1190,16 @@ function editor(){
  <div class="row" style="margin-top:14px"><button class="btn soft" data-add ${d.items.length >= 30 ? 'disabled' : ''}>+ ${l.addItem}</button></div>
  <details style="margin-top:18px"><summary style="cursor:pointer;font-weight:500">${l.quick}</summary><p class="mute small" style="margin:8px 0">${l.quickP}</p><textarea id="f-quick" rows="4" placeholder="mom&#10;dad&#10;hat"></textarea><button class="btn soft" data-quick style="margin-top:10px">${l.quickBtn}</button></details></section>
  </div><aside class="side"><div class="panel"><p class="err" id="err" role="alert"></p><div style="display:grid;gap:10px">
-  <button class="btn ${apiOn() ? 'line' : ''}" data-test>${l.preview}</button><button class="btn line" data-save>${apiOn() ? l.saveDraft : l.save}</button><button class="btn ${apiOn() ? '' : 'line'}" data-publish>${draft.pub ? l.pubUpdate : l.publish}</button></div></div>
+  <button class="btn" data-done>${l.done} ✓</button></div></div>
   <p class="mute small">${apiOn() ? l.protoOn : l.proto}</p></aside></div></main>`;
 }
 function readForm(){
  const d = draft;if(!$('#f-title')) return;
- d.title = $('#f-title').value.trim();d.desc = $('#f-desc').value.trim();d.age = $('#f-age').value;d.topic = $('#f-topic').value;
+ d.title = $('#f-title').value.trim();d.desc = $('#f-desc').value.trim();
  $$('.item').forEach(row => {const it = d.items[+row.dataset.i];$$('[data-f]', row).forEach(inp => it[inp.dataset.f] = inp.value.trim());});
 }
 const usable = it => it.ans && (it.img || it.prompt);
-function validate(){const l = L();if(!draft.title) return l.needTitle;if(draft.items.filter(usable).length < 6) return l.needItems;if(draft.items.length > 30) return l.tooMany;return '';}
+function validate(){const l = L();if(!draft.title) return l.needTitle;if(draft.items.filter(usable).length < 6) return l.needItems;if(draft.items.length > 30) return l.tooMany;if(!PLAYABLE[draft.engine || 'box'](cleaned())) return l.tplErr;return '';}
 const cleaned = () => ({...draft, items:draft.items.filter(usable)});
 function saveDraft(quiet){
  readForm();const e = validate();$('#err').textContent = e;if(e) return false;
@@ -1226,7 +1233,11 @@ function publishDialog(){
  readForm();const e = validate();$('#err').textContent = e;if(e) return;
  const l = L(), on = apiOn();
  if(draft.items.some(it => it.img && !it.img.startsWith('bank:'))){$('#err').textContent = l.pubImg;return;}
- dialog(`<h3>${draft.pub ? l.pubUpdate : l.pubH}</h3><p class="mute small">${l.pubP}</p><div style="margin:18px 0"><label for="f-creator">${l.creator}</label><input id="f-creator" maxlength="40" value="${esc(draft.creator || '')}"></div>
+ dialog(`<h3>${draft.pub ? l.pubUpdate : l.pubH}</h3><p class="mute small">${l.pubP}</p><div class="fields" style="margin:18px 0">
+  <div><label for="pb-age">${l.ageL}</label><select id="pb-age">${AGES.map(a => `<option value="${a}" ${draft.age === a ? 'selected' : ''}>${l.age[a]}</option>`).join('')}</select></div>
+  <div><label for="pb-topic">${l.topicL}</label><select id="pb-topic"><option value="">—</option>${TOPICS.map(a => `<option value="${a}" ${draft.topic === a ? 'selected' : ''}>${l.topic[a]}</option>`).join('')}</select></div>
+  <div class="full"><label>${l.skillsL}</label><div class="checks">${SKILLS.map(k => `<button type="button" data-pskill="${k}" aria-pressed="${(draft.skills || []).includes(k)}">${l.skill[k]}</button>`).join('')}</div></div>
+  <div class="full"><label for="f-creator">${l.creator}</label><input id="f-creator" maxlength="40" value="${esc(draft.creator || '')}"></div></div>
  <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)"><input type="checkbox" id="pc1" style="width:auto;margin-top:5px"> ${l.pubC1}</label>
  <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);margin-top:8px"><input type="checkbox" id="pc2" style="width:auto;margin-top:5px"> ${l.pubC2}</label>
  <p class="small" style="margin-top:16px;background:var(--sun-50);padding:12px 14px;border-radius:12px">${on ? l.pubKeep : l.pubSoon}</p>
@@ -1234,39 +1245,58 @@ function publishDialog(){
  <div class="row" style="margin-top:18px;justify-content:flex-end"><button class="btn line" data-pb="close">${l.close}</button><button class="btn" data-pb-go disabled>${draft.pub ? l.pubUpdate : l.publish}</button></div>`,
  ev => {
   const go = $('[data-pb-go]');if(go && !go.dataset.busy) go.disabled = !(on && $('#pc1')?.checked && $('#pc2')?.checked);
-  if(ev.target.closest('[data-pb]')){draft.creator = $('#f-creator').value.trim();closeDialog();saveDraft();return;}
+  const sk = ev.target.closest('[data-pskill]');if(sk){const on2 = sk.getAttribute('aria-pressed') !== 'true';sk.setAttribute('aria-pressed', on2);return;}
+  if(ev.target.closest('[data-pb]')){readMeta();closeDialog();saveDraft(true);backToGame();return;}
   if(ev.target.closest('[data-pb-go]') && on) doPublish();
  });
 }
+// age / topic / skills / creator from the publish dialog
+function readMeta(){
+ if(!$('#pb-age')) return;
+ draft.age = $('#pb-age').value;draft.topic = $('#pb-topic').value;draft.creator = $('#f-creator').value.trim();
+ const sk = $$('[data-pskill]').filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.pskill);draft.skills = sk.length ? sk : ['vocabulary'];
+}
+// after publishing / closing the dialog, show the game page of the saved game
+function backToGame(){const g = myGames().find(x => x.id === draft?.id);draft = null;if(g) openSetup(g, g.engine);}
 async function doPublish(){
  const l = L(), btn = $('[data-pb-go]'), msg = $('#pb-err');
- draft.creator = $('#f-creator').value.trim();
+ readMeta();
  const g = cleaned(), upd = !!draft.pub;
  btn.disabled = true;btn.dataset.busy = '1';btn.textContent = l.pubWait;msg.textContent = '';
  const res = await api(upd ? 'update' : 'publish', {game:{title:g.title, desc:g.desc, age:g.age, topic:g.topic, skills:g.skills, creator:g.creator, items:g.items}, sid:upd ? draft.pub.sid : undefined, key:upd ? draft.pub.key : undefined});
  if(!res.ok){
   if(res.error === 'notfound' && upd){draft.pub = null;}
-  if(res.error === 'auth'){closeDialog();saveDraft(true);loginDialog(() => {editor();publishDialog();});return;}
+  if(res.error === 'auth'){closeDialog();saveDraft(true);loginDialog(() => publishDialog());return;}
   msg.textContent = l.pubErr[res.error] || l.pubErr.server;btn.textContent = upd ? l.pubUpdate : l.publish;delete btn.dataset.busy;btn.disabled = false;return;
  }
  if(!upd) draft.pub = {sid:res.sid, key:res.key};
  closeDialog();
  if(!saveDraft(true)) return;
- loadComm(true);toast(l.published);editor();
+ loadComm(true);toast(l.published);backToGame();
 }
 
 /* ---------- setup (Teacher Mode) ---------- */
 let setup = null;
+const isMine = g => !!g && myGames().some(x => x.id === g.id);
+// keep a change to one of my games (template, settings) and send it to the account
+function patchMine(id, patch){
+ const list = store.get('games', []), g = list.find(x => x.id === id);if(!g) return null;
+ Object.assign(g, patch, {updated:Date.now()});store.set('games', list);pushGame(g);return g;
+}
 function openSetup(g, engine){
- const prev = store.get('setup', {});
- setup = {game:g, engine:engine || 'box', tw:[6, 9, 12].includes(prev.tw) ? prev.tw : 6, pools:[3, 4].includes(prev.pools) ? prev.pools : 3, theme:['garden','forest','beach'].includes(prev.theme) ? prev.theme : 'garden', msize:['s','m','l'].includes(prev.msize) ? prev.msize : 'm', dice:[4, 6, 12].includes(prev.dice) ? prev.dice : 6, hr:[4, 6, 8].includes(prev.hr) ? prev.hr : 6, tiles:{tunnel:true, bounce:true, mud:true, chest:true, ...(prev.tiles || {})}, sr:[4, 6, 8].includes(prev.sr) ? prev.sr : 4, poolShuf:prev.poolShuf ?? true, jumps:{cannon:true, bouncy:true, floaty:true, double:true, ...(prev.jumps || {})}, kr:[1, 2, 3].includes(prev.kr) ? prev.kr : 1, typing:prev.typing ?? true, n:prev.n || 2, names:Array.isArray(prev.names) ? prev.names : [], icons:Array.isArray(prev.icons) ? prev.icons : [], size:[8, 16, 24].includes(prev.size) ? prev.size : 16, pups:{...Object.fromEntries(CARD_KEYS.map(k => [k, true])), ...(prev.pups || {})}, peek:!!prev.peek, timer:prev.timer || 0, shuffle:prev.shuffle ?? true};
+ const mine = isMine(g), prev = mine && g.setup ? g.setup : store.get('setup', {});
+ engine = [engine, g.engine, ...ENGINE_KEYS].find(k => k && PLAYABLE[k] && PLAYABLE[k](g)) || 'box';
+ setup = {game:g, engine, tw:[6, 9, 12].includes(prev.tw) ? prev.tw : 6, pools:[3, 4].includes(prev.pools) ? prev.pools : 3, theme:['garden','forest','beach'].includes(prev.theme) ? prev.theme : 'garden', msize:['s','m','l'].includes(prev.msize) ? prev.msize : 'm', dice:[4, 6, 12].includes(prev.dice) ? prev.dice : 6, hr:[4, 6, 8].includes(prev.hr) ? prev.hr : 6, tiles:{tunnel:true, bounce:true, mud:true, chest:true, ...(prev.tiles || {})}, sr:[4, 6, 8].includes(prev.sr) ? prev.sr : 4, poolShuf:prev.poolShuf ?? true, jumps:{cannon:true, bouncy:true, floaty:true, double:true, ...(prev.jumps || {})}, kr:[1, 2, 3].includes(prev.kr) ? prev.kr : 1, typing:prev.typing ?? true, n:prev.n || 2, names:Array.isArray(prev.names) ? prev.names : [], icons:Array.isArray(prev.icons) ? prev.icons : [], size:[8, 16, 24].includes(prev.size) ? prev.size : 16, pups:{...Object.fromEntries(CARD_KEYS.map(k => [k, true])), ...(prev.pups || {})}, peek:!!prev.peek, timer:prev.timer || 0, shuffle:prev.shuffle ?? true};
  setupView();scrollTo(0, 0);
 }
 function setupView(){
  view = 'setup';const s = setup, l = L(), seg = (key, vals, lab) => `<div class="seg" role="group">${vals.map(v => `<button data-set="${key}" data-v="${v}" aria-pressed="${String(s[key]) === String(v)}">${lab ? lab(v) : v}</button>`).join('')}</div>`;
  const nBoxes = s.size, nP = pupCount(s), nQ = nBoxes - nP, nI = s.game.items.length;
  app.innerHTML = nav() + `<main class="wrap page" style="max-width:960px"><button class="link" data-back style="padding-left:0">← ${l.back}</button>
- <div class="row" style="margin:6px 0 28px;justify-content:space-between"><div><span class="chip blue">${esc(l.eng[s.engine][0])}</span><h1 style="margin-top:10px">${esc(s.game.title)}</h1></div><span class="mute">${s.game.items.length} ${l.items}</span></div>
+ <div class="row" style="margin:6px 0 18px;justify-content:space-between;align-items:flex-end"><div><span class="chip blue">${esc(l.eng[s.engine][0])}</span><h1 style="margin-top:10px">${esc(s.game.title)}</h1>${s.game.desc ? `<p class="mute" style="margin-top:4px">${esc(s.game.desc)}</p>` : ''}<p class="mute small" style="margin-top:4px">${s.game.items.length} ${l.items}</p></div>
+ <div class="gact">${isMine(s.game) ? `<button class="btn line" data-edit="${esc(s.game.id)}">${l.editContent}</button>${apiOn() ? `<button class="btn line" data-pubg="${esc(s.game.id)}">${s.game.pub ? l.pubUpdate : l.publish}</button>` : ''}` : ''}${s.game.pick && !isMine(s.game) ? `<button class="btn line" data-copy="${esc(s.game.id)}">${l.copy}</button>` : ''}<button class="btn line" data-preview="${esc(s.game.id)}">${pv().preview}</button><button class="btn" data-start>${l.play} ▶</button></div></div>
+ <p class="err" id="err" role="alert"></p>
+ <section class="panel"><h2>${l.tplSwitch}</h2><div class="eng-pick tplrow">${ENGINE_KEYS.map(k => {const ok = PLAYABLE[k](s.game);return `<button data-tplset="${k}" ${ok ? '' : 'disabled'} ${s.engine === k ? 'aria-current="true"' : ''}><div class="thumb">${THUMB[k]()}</div><b>${esc(l.eng[k][0])}</b>${ok ? '' : `<small>${esc(l.needWords)}</small>`}</button>`;}).join('')}</div></section>
  <section class="panel"><h2>${l.teamsH}</h2><div class="row"><span class="mute small">${l.nTeams}</span>${seg('n', [2, 3, 4])}</div>
  <p class="mute small" style="margin-top:10px">${l.iconP}</p><div class="teams">${[0, 1, 2, 3].slice(0, s.n).map(i => `<div class="team-in">${av(s.icons[i], i, 'button')}<input data-name="${i}" maxlength="18" aria-label="${teamName(i)}" value="${esc(s.names[i] || teamName(i))}"></div>`).join('')}</div></section>
 ${s.engine === 'box' ? ` <section class="panel"><h2>${l.sizeH}</h2><p class="mute small" style="margin:-8px 0 12px">${l.sizeP}</p>${seg('size', [8, 16, 24])}<p class="mute small" style="margin-top:10px">${nI < nQ ? l.repeatNote(nI) : nI > nQ ? l.pickNote(nQ) : ''}</p></section>
@@ -1290,7 +1320,9 @@ const pupCount = s => CARD_KEYS.some(k => s.pups[k]) ? {8:2, 16:4, 24:6}[s.size]
 let G = null, rotateOk = false;
 function startGame(){
  const s = setup;keepNames();
- store.set('setup', {theme:s.theme, msize:s.msize, dice:s.dice, hr:s.hr, tiles:s.tiles, pools:s.pools, sr:s.sr, poolShuf:s.poolShuf, jumps:s.jumps, tw:s.tw, kr:s.kr, typing:s.typing, n:s.n, names:s.names, icons:s.icons, size:s.size, pups:s.pups, peek:s.peek, timer:s.timer, shuffle:s.shuffle});
+ const prefs = {theme:s.theme, msize:s.msize, dice:s.dice, hr:s.hr, tiles:s.tiles, pools:s.pools, sr:s.sr, poolShuf:s.poolShuf, jumps:s.jumps, tw:s.tw, kr:s.kr, typing:s.typing, n:s.n, names:s.names, icons:s.icons, size:s.size, pups:s.pups, peek:s.peek, timer:s.timer, shuffle:s.shuffle};
+ store.set('setup', prefs);
+ if(isMine(s.game)){const g = patchMine(s.game.id, {engine:s.engine, setup:prefs});if(g) s.game = {...g};}
  if(s.engine === 'splash') return startSplash(s);
  if(s.engine === 'hunt') return startHunt(s);
  if(s.engine !== 'box') return startWordGame(s);
@@ -1409,15 +1441,6 @@ function winner(){
 function leavePlay(){stopTimer();onKey = null;try{speechSynthesis.cancel();}catch(e){}try{if(document.fullscreenElement) document.exitFullscreen();}catch(e){}G = null;document.body.classList.remove('playing');}
 
 
-/* ---------- game chooser ---------- */
-function chooser(g, pre){
- const l = L();
- dialog(`<h3>${esc(l.chooseH(g.title))}</h3><p class="mute small">${l.chooseP}</p><div class="eng-pick">${ENGINE_KEYS.map(k => {const ok = PLAYABLE[k](g);
-  return `<button data-eng="${k}" ${ok ? '' : 'disabled'} ${pre === k && ok ? 'aria-current="true"' : ''}><div class="thumb">${THUMB[k]()}</div><b>${esc(l.eng[k][0])}</b><small>${esc(ok ? l.games[k][1] : l.needWords)}</small></button>`;}).join('')}</div>
-  <div class="row" style="justify-content:space-between"><span class="mute small">${l.moreSoon}</span><span style="display:flex;gap:8px">${g._draft ? '' : `<button class="btn line" data-ch-prev>${pv().both}</button>`}<button class="btn line" data-ch-close>${l.close}</button></span></div>`,
-  e => {if(e.target.closest('[data-ch-prev]')){closeDialog();preview(g);return;}const b = e.target.closest('[data-eng]');if(b && !b.disabled){closeDialog();openSetup(g, b.dataset.eng);return;}if(e.target.closest('[data-ch-close]')) closeDialog();});
- $('.sheet').classList.add('wide');
-}
 
 /* ---------- word games adapted from Wordrobe (SpellingTees, KnitWit) ---------- */
 const VOW = 'AEIOU';
@@ -1767,7 +1790,7 @@ function nextHunt(){
  G.turn = (G.turn + 1) % G.teams.length;askHunt();
 }
 /* ---------- events ---------- */
-function render(){({home:() => home(), school, library, editor:() => {readForm();editor();}, setup:setupView, play:() => G.render(), preview:() => preview(PVG), study:() => studyView()})[view]?.();}
+function render(){({home:() => home(), school, library, tpl:() => tplPicker(), editor:() => {readForm();editor();}, setup:setupView, play:() => G.render(), preview:() => preview(PVG), study:() => studyView()})[view]?.();}
 app.addEventListener('input', e => {if(e.target.id === 'q'){lib.q = e.target.value;results();}});
 app.addEventListener('change', e => {const f = e.target.dataset.filter;if(f){lib[f] = e.target.value;results();}});
 app.addEventListener('click', e => {
@@ -1784,17 +1807,22 @@ app.addEventListener('click', e => {
  if(d.report){reportDialog(d.report);return;}
  if(d.hide){ask(l.hideQ, l.hideBtn, l.no, async () => {const r = await api('hide', {sid:d.hide});if(!r.ok && r.error !== 'notfound'){toast(l.lgErr[r.error] || l.lgErr.server);return;}
   COMM = COMM.filter(x => x.sid !== d.hide);const c = store.get('comm', {games:[]});store.set('comm', {...c, games:(c.games || []).filter(x => x.sid !== d.hide)});toast(l.hidden);lib.tab = 'comm';library();});return;}
- if('new' in d){needLogin(() => openEditor(null));return;}
+ if('new' in d){needLogin(() => {draft = null;tplPicker();});return;}
+ if(d.tpl){if(draft){readForm();draft.engine = d.tpl;editor();}else{openEditor(null);draft.engine = d.tpl;editor();}return;}
+ if('tplback' in d){editor();return;}
+ if('tplchange' in d){readForm();tplPicker();return;}
+ if(d.tplset){keepNames();setup.engine = d.tplset;if(isMine(setup.game)){const g = patchMine(setup.game.id, {engine:d.tplset});if(g) setup.game = {...g};}setupView();return;}
+ if(d.pubg){const g = myGames().find(x => x.id === d.pubg);if(g){draft = JSON.parse(JSON.stringify(g));publishDialog();}return;}
+ if('done' in d){readForm();if(saveDraft(true)){toast(sess() && apiOn() ? l.savedAcc : l.saved);backToGame();}return;}
  if(d.englib){lib = {q:'', skill:'', age:'', topic:'', game:d.englib, tab:'all'};library();return;}
  if(d.tab){lib.tab = d.tab;library();return;}
  if(d.pg !== undefined){libPage = +d.pg;results();$('#results').scrollIntoView({block:'start', behavior:'smooth'});return;}
- if(d.play){const g = findGame(d.play);if(g) chooser(g, view === 'library' ? lib.game : '');return;}
+ if(d.play){const g = findGame(d.play);if(g) openSetup(g, view === 'library' ? lib.game : '');return;}
  if(d.edit){const g = findGame(d.edit);if(g) needLogin(() => openEditor(g));return;}
  if('install' in d){installApp();return;}
  if(d.copy){const g = findGame(d.copy);if(g) needLogin(() => {const c = JSON.parse(JSON.stringify(g));c.id = '';delete c.pick;c.title += lang === 'id' ? ' (salinan)' : ' (copy)';openEditor(c);});return;}
  if(d.del){const pg = myGames().find(g => g.id === d.del);ask(pg && pg.pub ? l.confirmDelPub : l.confirmDel, l.yes, l.no, () => {if(pg && pg.pub) api('remove', {sid:pg.pub.sid, key:pg.pub.key}).then(() => loadComm(true));store.set('games', store.get('games', []).filter(g => g.id !== d.del));if(sess()) api('delgame', {id:d.del});library();});return;}
  if(d.unpub){ask(l.unpubQ, l.unpubBtn, l.no, async () => {const list = store.get('games', []), g = list.find(x => x.id === d.unpub);if(!g || !g.pub) return;const res = await api('remove', {sid:g.pub.sid, key:g.pub.key});if(res.ok || res.error === 'notfound'){delete g.pub;g.updated = Date.now();store.set('games', list);pushGame(g);loadComm(true);library();toast(l.unpubDone);}else toast(l.pubErr[res.error] || l.pubErr.server);});return;}
- if(d.skill){readForm();const s = draft.skills, k = d.skill;draft.skills = s.includes(k) ? s.filter(x => x !== k) : s.concat(k);editor();return;}
  if(d.pic){readForm();picker(+d.pic);return;}
  if(d.rm){readForm();draft.items.splice(+d.rm, 1);editor();return;}
  if('add' in d){readForm();if(draft.items.length < 30) draft.items.push({img:'', ans:'', alts:'', prompt:'', hint:''});editor();return;}
@@ -1802,10 +1830,7 @@ app.addEventListener('click', e => {
   draft.items = draft.items.filter(it => it.ans || it.img || it.prompt);
   for(const w of words){if(draft.items.length >= 30) break;const b = BANK.find(k => k === w.toLowerCase());draft.items.push({img:b ? 'bank:' + b : '', ans:w, alts:'', prompt:'', hint:''});}
   editor();return;}
- if('save' in d){const pubd = !!draft.pub;if(saveDraft(true)){toast(pubd ? l.savedPub : l.saved);draft = null;lib.tab = 'mine';library();scrollTo(0, 0);}return;}
- if('publish' in d){publishDialog();return;}
- if('test' in d){readForm();const er = validate();$('#err').textContent = er;if(er) return;setup = null;chooser({...cleaned(), _draft:true});return;}
- if('back' in d){if(setup.game._draft){editor();}else library();return;}
+ if('back' in d){library();return;}
  if(d.icon !== undefined && setup && view === 'setup'){keepNames();iconPicker(+d.icon);return;}
  if(d.tilek){keepNames();setup.tiles[d.tilek] = !setup.tiles[d.tilek];setupView();return;}
  if(d.jump){keepNames();setup.jumps[d.jump] = !setup.jumps[d.jump];setupView();return;}
@@ -1839,7 +1864,7 @@ addEventListener('keydown', e => {
 });
 document.documentElement.lang = lang;
 /* Back gesture / back button: step back through screens instead of leaving the app */
-{const RE = {home:() => home(), school:() => school(), library:() => library(), preview:() => PVG ? preview(PVG) : library(), study:() => ST ? studyView() : library(), editor:() => editor(), setup:() => setupView()};
+{const RE = {home:() => home(), school:() => school(), library:() => library(), tpl:() => tplPicker(), preview:() => PVG ? preview(PVG) : library(), study:() => ST ? studyView() : library(), editor:() => editor(), setup:() => setupView()};
  const NAV = [view];let quiet = false, skip = 0;
  history.replaceState({bc:1}, '');
  new MutationObserver(() => {
