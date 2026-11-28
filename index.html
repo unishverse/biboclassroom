@@ -480,6 +480,12 @@ button.box:hover{transform:translateY(-.6cqh) rotate(-1deg)}
 .stcard .hintt{color:var(--mute);font-size:14px;margin-top:10px}
 .stbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .stprog{height:6px;border-radius:3px;background:var(--line);margin:14px 0;overflow:hidden}.stprog i{display:block;height:100%;background:var(--blue)}
+.pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:32px 0 8px;flex-wrap:wrap}
+.pager .pnums{display:flex;gap:6px;align-items:center}
+.pager .pnums button{min-width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;color:var(--ink)}
+.pager .pnums button[aria-current=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager .gap{color:var(--mute);padding:0 2px}
+.pager .btn:disabled{opacity:.4}
 </style>
 </head>
 <body>
@@ -901,7 +907,8 @@ function school(){
  scrollTo(0, 0);
 }
 /* ---------- library ---------- */
-let lib = {q:'', skill:'', age:'', topic:'', game:'', tab:'all'};
+let lib = {q:'', skill:'', age:'', topic:'', game:'', tab:'all'}, libPage = 0, libSig = '';
+const PER_PAGE = 8;
 function library(){
  view = 'library';document.body.classList.remove('playing');
  const l = L(), opt = (key, list, all, names) => `<select data-filter="${key}" aria-label="${all}"><option value="">${all}</option>${list.map(v => `<option value="${v}" ${lib[key] === v ? 'selected' : ''}>${esc(names[v])}</option>`).join('')}</select>`;
@@ -917,7 +924,12 @@ function results(){
  const l = L(), q = lib.q.trim().toLowerCase(), mine = lib.tab === 'mine';
  const list = (mine ? myGames() : PICKS).filter(g => (!lib.skill || (g.skills || []).includes(lib.skill)) && (!lib.age || g.age === lib.age) && (!lib.topic || g.topic === lib.topic) && (!lib.game || PLAYABLE[lib.game](g))
   && (!q || [g.title, g.desc, l.topic[g.topic], ...g.items.map(i => i.ans)].join(' ').toLowerCase().includes(q)));
- $('#results').innerHTML = list.length ? `<h2 style="font-size:18px;margin-bottom:16px">${mine ? l.onDevice : l.featured}</h2><div class="games">${list.map(g => gcard(g, mine)).join('')}</div>`
+ const sig = [lib.q, lib.skill, lib.age, lib.topic, lib.game, lib.tab].join('|');if(sig !== libSig){libSig = sig;libPage = 0;}
+ const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));libPage = Math.min(libPage, pages - 1);
+ const shown = list.slice(libPage * PER_PAGE, (libPage + 1) * PER_PAGE), id = lang === 'id';
+ const nums = Array.from({length:pages}, (_, i) => i).filter(i => pages <= 7 || i === 0 || i === pages - 1 || Math.abs(i - libPage) <= 1);
+ const pager = pages < 2 ? '' : `<nav class="pager" aria-label="${id ? 'Halaman' : 'Pages'}"><button class="btn line" data-pg="${libPage - 1}" ${libPage ? '' : 'disabled'}>‹ ${id ? 'Sebelumnya' : 'Previous'}</button><span class="pnums">${nums.map((i, k) => `${k && i - nums[k - 1] > 1 ? '<span class="gap">…</span>' : ''}<button data-pg="${i}" aria-current="${i === libPage}">${i + 1}</button>`).join('')}</span><button class="btn line" data-pg="${libPage + 1}" ${libPage < pages - 1 ? '' : 'disabled'}>${id ? 'Berikutnya' : 'Next'} ›</button></nav>`;
+ $('#results').innerHTML = list.length ? `<div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:16px"><h2 style="font-size:18px">${mine ? l.onDevice : l.featured}</h2><span class="mute small">${id ? `${list.length} game · halaman ${libPage + 1} dari ${pages}` : `${list.length} games · page ${libPage + 1} of ${pages}`}</span></div><div class="games">${shown.map(g => gcard(g, mine)).join('')}</div>${pager}`
   : `<div class="empty">${mine && !myGames().length ? `${l.noMine}<div style="margin-top:14px"><button class="btn" data-new>${l.create}</button></div>` : l.noMatch}</div>`;
 }
 
@@ -1571,6 +1583,7 @@ app.addEventListener('click', e => {
  if('new' in d){openEditor(null);return;}
  if(d.englib){lib = {q:'', skill:'', age:'', topic:'', game:d.englib, tab:'all'};library();return;}
  if(d.tab){lib.tab = d.tab;library();return;}
+ if(d.pg !== undefined){libPage = +d.pg;results();$('#results').scrollIntoView({block:'start', behavior:'smooth'});return;}
  if(d.play){const g = findGame(d.play);if(g) chooser(g, view === 'library' ? lib.game : '');return;}
  if(d.edit){const g = findGame(d.edit);if(g) openEditor(g);return;}
  if('install' in d){installApp();return;}
