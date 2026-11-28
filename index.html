@@ -320,7 +320,10 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .checks button[aria-pressed=true]{background:var(--blue-50);border-color:transparent;color:var(--blue-ink);font-weight:600}
 .items{display:flex;flex-direction:column;gap:12px}
 .item{display:grid;grid-template-columns:88px minmax(0,1fr) 40px;gap:16px;padding:14px;border:1px solid var(--line);border-radius:14px}
-.item .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pvq{font-size:14px;font-weight:600;line-height:1.3;padding:8px;text-align:center;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.item .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item .f .full{grid-column:1/-1}
+.item.t{grid-template-columns:32px minmax(0,1fr) 40px}.item .qn{font-weight:700;color:var(--blue-ink);font-size:18px;padding-top:26px;text-align:center}.item textarea{resize:vertical}
+.pic-stage .txt.m{font-size:6cqh}.pic-stage .txt.s{font-size:4.6cqh;font-weight:600}
 .pic{width:88px;height:88px;border-radius:12px;border:1px dashed var(--line);background:var(--soft);display:grid;place-items:center;overflow:hidden;padding:0;font-size:12px;color:var(--mute)}
 .pic img{width:100%;height:100%;object-fit:contain}
 .x{width:40px;height:40px;padding:0;color:var(--mute);font-size:18px}
@@ -467,7 +470,7 @@ button.box:hover{transform:translateY(-.6cqh) rotate(-1deg)}
 }
 @media (max-width:560px){
  .steps,.engines,.fields,.item .f{grid-template-columns:1fr}
- .item{grid-template-columns:72px minmax(0,1fr) 40px}.pic{width:72px;height:72px}
+ .item{grid-template-columns:72px minmax(0,1fr) 40px}.item.t{grid-template-columns:26px minmax(0,1fr) 34px}.pic{width:72px;height:72px}
  nav .hide-s{display:none}
 }
 
@@ -550,11 +553,11 @@ en:{
  skill:{vocabulary:'Vocabulary',grammar:'Grammar',phonics:'Phonics',spelling:'Spelling',listening:'Listening',speaking:'Speaking',reading:'Reading',sentence:'Sentence building'},
  age:{preschool:'Preschool',kids:'Kids',teens:'Teens',teensplus:'Teens+'},
  topic:{animals:'Animals',food:'Food and drinks',colors:'Colors',family:'Family',classroom:'The Classroom',daily:'Daily Activities',hobbies:'Hobbies',weather:'Weather Forecast',places:'Places',transport:'Transportation',clothes:'Clothes',toys:'Toy Box',greetings:'Greetings',feelings:'Feelings',numbers:'Numbers',grammar:'Grammar words',adjectives:'Describing words',verbs:'Action words',nature:'Nature and farm',home:'My Home',travel:'Holidays',time:'Time',party:'Birthday Party',friends:'Let\'s Be Friends!',physical:'Physical Activities',outfit:'My Outfit',farm:'At the Farm',reunion:'Family Reunion',grocery:'Grocery Shopping',robots:'Robots',games:'Games',jobs:'Jobs',fairytale:'Fairytale Land',fieldtrip:'School Field Trip',champions:'We are the Champions',world:'Around the World',amusement:'Amusement Park',cooking:'Cooking School',marine:'Marine Tales',zoo:'Zoo Trip',healthy:'Healthy Habits',firstaid:'First Aid Rescue',city:'The Best City',comic:'Comictopia',mall:'Shop \'n\' Hop',school:'Back to School',chores:'Home Sweet Chores',gadgets:'Gadget Guru',helping:'Helping Hands',tv:'What\'s on TV?',dreamjob:'My Dream Job',craft:'Messy Hands',moon:'Zoom to the Moon',past:'Blast to the Past',theater:'Lights, Camera, Action!',survival:'Wild Weather Survival',beasts:'Amazing Beasts'},
- edNew:'New game',edEdit:'Edit game',tplH:'Choose a template',tplP:'Pick the type of game first. You can switch to another template later on the game page.',tplNeed:{box:'Needs: pictures + answers',splash:'Needs: pictures or questions + answers',hunt:'Needs: pictures or questions + answers',tees:'Needs: at least 3 one-word answers',knit:'Needs: at least 3 one-word answers'},tplNote:{box:'Teams open a numbered box, see the picture and say the answer.',splash:'Each picture or question earns a dive when answered right.',hunt:'Teams answer to move around the treasure map.',tees:'Students spell each answer letter by letter, so use one word per answer (letters only, 2–15).',knit:'Students build each word from letters, so use one word per answer (letters only, 2–15).'},tplErr:'This template needs at least 3 answers that are one word (letters only, 2–15). Add more, or change the template.',tplChange:'Change template',tplSwitch:'Switch template',instr:'Short instructions (optional)',done:'Done',editContent:'Edit content',about:'About this game',title:'Title',desc:'Short description',ageL:'Age group',topicL:'Topic',skillsL:'Skills',
+ edNew:'New game',edEdit:'Edit game',tplH:'Choose a template',tplP:'Pick the type of game first. You can switch to another template later on the game page.',tplNeed:{box:'Needs: pictures + answers, or text questions',splash:'Needs: pictures + answers, or text questions',hunt:'Needs: pictures + answers, or text questions',tees:'Needs: at least 3 one-word answers',knit:'Needs: at least 3 one-word answers'},tplNote:{box:'Teams open a numbered box, see the picture and say the answer.',splash:'Each picture or question earns a dive when answered right.',hunt:'Teams answer to move around the treasure map.',tees:'Students spell each answer letter by letter, so use one word per answer (letters only, 2–15).',knit:'Students build each word from letters, so use one word per answer (letters only, 2–15).'},tplErr:'This template needs at least 3 answers that are one word (letters only, 2–15). Add more, or change the template.',tplChange:'Change template',tplSwitch:'Switch template',instr:'Short instructions (optional)',done:'Done',editContent:'Edit content',about:'About this game',title:'Title',desc:'Short description',ageL:'Age group',topicL:'Topic',skillsL:'Skills',
  itemsH:'Pictures and answers',itemsP:'Add 6 to 30. Teams open a box, see the picture and say the answer.',answer:'Answer',alts:'Also accept (optional)',prompt:'Question on screen (optional)',hintL:'Hint (optional)',
  addItem:'Add a picture',quick:'Add many words at once',quickP:'One word per line. Words that match a Bibo picture get it automatically.',quickBtn:'Add words',
  save:'Save on this device',preview:'Preview and play',publish:'Publish to library',back:'Back',
- needTitle:'Give the game a title.',needItems:'Add at least 6 pictures with answers.',tooMany:'30 pictures at most.',saved:'Saved on this device.',full:'This browser’s storage is full. Remove a game or use smaller pictures.',
+ needTitle:'Give the game a title.',needItems:'Add at least 6 items: a picture with its answer, or a question.',qPic:'With pictures',qText:'Text only',qTextH:'Question',qTextAns:'Answer (optional — leave empty for open or essay questions)',qOpen:'Open question — any good answer can score.',tooMany:'30 pictures at most.',saved:'Saved on this device.',full:'This browser’s storage is full. Remove a game or use smaller pictures.',
  choose:'Choose a picture',bankH:'Bibo pictures',upload:'Upload your own',noPic:'Text only',close:'Close',pic:'Picture',
  pubH:'Publish to the public library',pubP:'Published games are visible to everyone and can be played and copied by other teachers. Don’t include students’ names or photos.',creator:'Creator name shown on the game (optional)',
  pubC1:'The pictures and words are mine to share, or free to use.',pubC2:'The content is suitable for children.',tipBtn:'Treat Bibo',tipH:'Bibo’s Classroom is free for every teacher.',tipP:'If it saves you prep time, buy Bibo a coffee so new games and pictures keep coming.',tipWin:'Had fun? Help Bibo keep making free games for teachers.',pubSoon:'Publishing turns on when the online library is connected. Your game is saved on this device.',pubImg:'Pictures you uploaded can’t go to the public library yet. Pick pictures from the Bibo bank, or just save the game on this device.',pubWait:'Publishing…',published:'Published to the library!',pubUpdate:'Update published game',pubKeep:'You can update or remove this game later while signed in to this account.',
@@ -590,11 +593,11 @@ id:{
  skill:{vocabulary:'Kosakata',grammar:'Tata bahasa',phonics:'Fonik',spelling:'Mengeja',listening:'Menyimak',speaking:'Berbicara',reading:'Membaca',sentence:'Menyusun kalimat'},
  age:{preschool:'PAUD/TK',kids:'Anak',teens:'Remaja',teensplus:'Remaja+'},
  topic:{animals:'Hewan',food:'Makanan dan minuman',colors:'Warna',family:'Keluarga',classroom:'Di kelas',daily:'Kegiatan sehari-hari',hobbies:'Hobi',weather:'Prakiraan cuaca',places:'Tempat',transport:'Transportasi',clothes:'Pakaian',toys:'Kotak mainan',greetings:'Salam dan sapaan',feelings:'Perasaan',numbers:'Angka',grammar:'Kata tata bahasa',adjectives:'Kata sifat',verbs:'Kata kerja',nature:'Alam dan pertanian',home:'Rumahku',travel:'Liburan',time:'Waktu',party:'Pesta ulang tahun',friends:'Ayo Berteman!',physical:'Aktivitas fisik',outfit:'Pakaianku',farm:'Di peternakan',reunion:'Reuni keluarga',grocery:'Belanja bahan makanan',robots:'Robot',games:'Permainan',jobs:'Pekerjaan',fairytale:'Negeri dongeng',fieldtrip:'Karyawisata sekolah',champions:'Kita para juara',world:'Keliling dunia',amusement:'Taman hiburan',cooking:'Sekolah memasak',marine:'Kisah laut',zoo:'Wisata kebun binatang',healthy:'Kebiasaan sehat',firstaid:'Pertolongan pertama',city:'Kota terbaik',comic:'Comictopia',mall:'Belanja di mal',school:'Kembali ke sekolah',chores:'Pekerjaan rumah',gadgets:'Ahli gadget',helping:'Tangan penolong',tv:'Acara TV',dreamjob:'Pekerjaan impianku',craft:'Prakarya',moon:'Terbang ke bulan',past:'Kembali ke masa lalu',theater:'Lampu, kamera, aksi!',survival:'Bertahan di cuaca ekstrem',beasts:'Makhluk ajaib'},
- edNew:'Game baru',edEdit:'Ubah game',tplH:'Pilih templat',tplP:'Pilih jenis game dulu. Nanti di halaman game kamu bisa beralih ke templat lain.',tplNeed:{box:'Butuh: gambar + jawaban',splash:'Butuh: gambar atau pertanyaan + jawaban',hunt:'Butuh: gambar atau pertanyaan + jawaban',tees:'Butuh: minimal 3 jawaban satu kata',knit:'Butuh: minimal 3 jawaban satu kata'},tplNote:{box:'Tim membuka kotak bernomor, melihat gambar, lalu menyebut jawabannya.',splash:'Setiap gambar atau pertanyaan yang dijawab benar memberi satu lompatan.',hunt:'Tim menjawab untuk bergerak di peta harta karun.',tees:'Murid mengeja jawaban huruf demi huruf, jadi pakai satu kata per jawaban (hanya huruf, 2–15).',knit:'Murid menyusun kata dari huruf, jadi pakai satu kata per jawaban (hanya huruf, 2–15).'},tplErr:'Templat ini butuh minimal 3 jawaban berupa satu kata (hanya huruf, 2–15). Tambahkan, atau ganti templat.',tplChange:'Ganti templat',tplSwitch:'Ganti templat',instr:'Petunjuk singkat (opsional)',done:'Selesai',editContent:'Ubah konten',about:'Tentang game ini',title:'Judul',desc:'Deskripsi singkat',ageL:'Kelompok usia',topicL:'Topik',skillsL:'Keterampilan',
+ edNew:'Game baru',edEdit:'Ubah game',tplH:'Pilih templat',tplP:'Pilih jenis game dulu. Nanti di halaman game kamu bisa beralih ke templat lain.',tplNeed:{box:'Butuh: gambar + jawaban, atau pertanyaan teks',splash:'Butuh: gambar + jawaban, atau pertanyaan teks',hunt:'Butuh: gambar + jawaban, atau pertanyaan teks',tees:'Butuh: minimal 3 jawaban satu kata',knit:'Butuh: minimal 3 jawaban satu kata'},tplNote:{box:'Tim membuka kotak bernomor, melihat gambar, lalu menyebut jawabannya.',splash:'Setiap gambar atau pertanyaan yang dijawab benar memberi satu lompatan.',hunt:'Tim menjawab untuk bergerak di peta harta karun.',tees:'Murid mengeja jawaban huruf demi huruf, jadi pakai satu kata per jawaban (hanya huruf, 2–15).',knit:'Murid menyusun kata dari huruf, jadi pakai satu kata per jawaban (hanya huruf, 2–15).'},tplErr:'Templat ini butuh minimal 3 jawaban berupa satu kata (hanya huruf, 2–15). Tambahkan, atau ganti templat.',tplChange:'Ganti templat',tplSwitch:'Ganti templat',instr:'Petunjuk singkat (opsional)',done:'Selesai',editContent:'Ubah konten',about:'Tentang game ini',title:'Judul',desc:'Deskripsi singkat',ageL:'Kelompok usia',topicL:'Topik',skillsL:'Keterampilan',
  itemsH:'Gambar dan jawaban',itemsP:'Isi 6 sampai 30. Tim membuka kotak, melihat gambar, lalu menyebut jawabannya.',answer:'Jawaban',alts:'Jawaban lain yang diterima (opsional)',prompt:'Pertanyaan di layar (opsional)',hintL:'Petunjuk (opsional)',
  addItem:'Tambah gambar',quick:'Tambah banyak kata sekaligus',quickP:'Satu kata per baris. Kata yang cocok dengan gambar Bibo langsung mendapat gambarnya.',quickBtn:'Tambahkan kata',
  save:'Simpan di perangkat',preview:'Pratinjau dan main',publish:'Terbitkan ke perpustakaan',back:'Kembali',
- needTitle:'Isi judul game.',needItems:'Tambahkan minimal 6 gambar dengan jawaban.',tooMany:'Maksimal 30 gambar.',saved:'Tersimpan di perangkat ini.',full:'Penyimpanan browser penuh. Hapus satu game atau pakai gambar lebih kecil.',
+ needTitle:'Isi judul game.',needItems:'Isi minimal 6 soal: gambar dengan jawabannya, atau pertanyaan.',qPic:'Dengan gambar',qText:'Teks saja',qTextH:'Pertanyaan',qTextAns:'Jawaban (opsional — kosongkan untuk soal terbuka atau essay)',qOpen:'Soal terbuka — jawaban yang tepat boleh diberi poin.',tooMany:'Maksimal 30 gambar.',saved:'Tersimpan di perangkat ini.',full:'Penyimpanan browser penuh. Hapus satu game atau pakai gambar lebih kecil.',
  choose:'Pilih gambar',bankH:'Gambar Bibo',upload:'Unggah gambarmu',noPic:'Teks saja',close:'Tutup',pic:'Gambar',
  pubH:'Terbitkan ke perpustakaan publik',pubP:'Game yang terbit bisa dilihat semua orang, dimainkan, dan disalin guru lain. Jangan cantumkan nama atau foto murid.',creator:'Nama pembuat yang tampil (opsional)',
  pubC1:'Gambar dan kata ini milikku, atau bebas dipakai.',pubC2:'Isinya pantas untuk anak-anak.',tipBtn:'Traktir Bibo',tipH:'Bibo’s Classroom gratis untuk semua guru.',tipP:'Kalau game ini membantumu mengajar, traktir Bibo kopi supaya game dan gambar baru terus hadir.',tipWin:'Seru? Bantu Bibo terus membuat game gratis untuk guru.',pubSoon:'Fitur terbit aktif setelah perpustakaan online tersambung. Game-mu sudah tersimpan di perangkat ini.',pubImg:'Gambar unggahanmu belum bisa masuk perpustakaan publik. Pilih gambar dari bank Bibo, atau simpan saja game ini di perangkat.',pubWait:'Menerbitkan…',published:'Sudah terbit di perpustakaan!',pubUpdate:'Perbarui game terbit',pubKeep:'Kamu bisa memperbarui atau menarik game ini nanti selama masuk dengan akun ini.',
@@ -791,6 +794,7 @@ async function loadComm(force){
  store.set('comm', {at:Date.now(), games:r.games});COMM = r.games.map(commGame);
  if(view === 'library' && lib.tab === 'comm') results();
 }
+const txtCls = t => (t || '').length > 110 ? 's' : (t || '').length > 45 ? 'm' : '';
 const imgOf = it => !it.img ? '' : it.img.startsWith('bank:') ? bankSrc(it.img.slice(5)) : it.img;
 const ENGINES = [['box',true],['splash',true],['hunt',true],['tees',true],['knit',true],['match',false]];
 const ENGINE_KEYS = ['box','splash','hunt','tees','knit'];
@@ -1002,7 +1006,7 @@ function nav(){
  ${isStandalone() ? '' : `<button class="link hide-s" data-install>${lang === 'id' ? 'Pasang app' : 'Install app'}</button>`}<button class="link hide-s" data-login>${sess() ? l.account : l.login}</button><button class="btn hide-s" data-go="school">${l.start}</button></div></nav>`;
 }
 function gcard(g, mine){
- const l = L(), th = g.topicSet ? [0, 1, 2, 3].map(n => `<div class="sp" style="background-image:url(img/th/${esc(g.id.slice(6))}.webp);background-position:${n * 33.333}% 0"></div>`).join('') : g.items.slice(0, 4).map(it => `<div>${imgOf(it) ? `<img src="${esc(imgOf(it))}" alt="">` : esc((it.ans || '?').slice(0, 1).toUpperCase())}</div>`).join('');
+ const l = L(), th = g.topicSet ? [0, 1, 2, 3].map(n => `<div class="sp" style="background-image:url(img/th/${esc(g.id.slice(6))}.webp);background-position:${n * 33.333}% 0"></div>`).join('') : g.items.slice(0, 4).map(it => `<div>${imgOf(it) ? `<img src="${esc(imgOf(it))}" alt="">` : esc((it.ans || it.prompt || '?').slice(0, 1).toUpperCase())}</div>`).join('');
  const chips = [...(mine && g.pub ? [`<span class="chip" style="background:#e6f6ec;color:#1d6b3a">${l.pubChip}</span>`] : []), ...ENGINE_KEYS.filter(k => PLAYABLE[k](g)).map(k => `<span class="chip blue">${esc(l.eng[k][0])}</span>`), g.age ? `<span class="chip">${esc(l.age[g.age] || '')}</span>` : '', ...(g.skills || []).slice(0, 2).map(s => `<span class="chip">${esc(l.skill[s] || s)}</span>`)].join('');
  return `<article class="gcard"><div class="thumbs" data-preview="${esc(g.id)}" role="button" tabindex="0" aria-label="${pv().preview}">${th}</div><div class="body"><div class="chips">${chips}</div><h3>${esc(g.title)}</h3>
  ${g.desc ? `<p class="desc">${esc(g.desc)}</p>` : ''}
@@ -1121,7 +1125,7 @@ const PV = {
 };
 const pv = () => PV[lang];
 let PVG = null, pvShow = true, ST = null;
-const pvImg = it => imgOf(it) ? `<img src="${esc(imgOf(it))}" alt="">` : `<span style="font-size:42px;color:var(--mute)">${esc((it.ans || '?').slice(0, 1).toUpperCase())}</span>`;
+const pvImg = it => imgOf(it) ? `<img src="${esc(imgOf(it))}" alt="">` : it.prompt ? `<span class="pvq">${esc(it.prompt)}</span>` : `<span style="font-size:42px;color:var(--mute)">${esc((it.ans || '?').slice(0, 1).toUpperCase())}</span>`;
 function preview(g){
  PVG = g;view = 'preview';document.body.classList.remove('playing');
  const l = L(), p = pv();
@@ -1148,7 +1152,7 @@ function studyView(){
  const it = g.items[ST.deck[0]], done = ST.total - ST.deck.length;
  app.innerHTML = nav() + `<main class="wrap page st"><div style="display:flex;justify-content:space-between;align-items:center"><button class="link" data-pvback2>← ${p.back}</button><span class="mute small">${esc(g.title)} · ${p.left(ST.deck.length)}</span></div>
  <div class="stprog"><i style="width:${Math.round(done / ST.total * 100)}%"></i></div>
- <button class="stcard" data-stflip>${pvImg(it)}${ST.flip ? `<div class="w">${esc(it.ans)}</div>` : `<div class="hintt">${p.flipH}</div>`}</button>
+ <button class="stcard" data-stflip>${pvImg(it)}${ST.flip ? `<div class="w">${esc(it.ans || L().qOpen)}</div>` : `<div class="hintt">${p.flipH}</div>`}</button>
  <div class="stbar">${ST.flip ? `<button class="btn line" data-stagainc>${p.again}</button><button class="btn" data-stgot>${p.gotIt}</button>` : `<button class="btn line" data-stshuf>${p.shuffle}</button><button class="btn" data-stflip>${lang === 'id' ? 'Lihat kata' : 'Show word'}</button>`}
  ${ST.flip ? `<button class="btn line" data-stsay aria-label="${p.say}">🔊</button>` : ''}</div></main>`;
 }
@@ -1173,18 +1177,23 @@ function tplPicker(){
  scrollTo(0, 0);
 }
 function editor(){
- view = 'editor';const d = draft, l = L();
+ view = 'editor';const d = draft, l = L(), txt = d.qtype === 'text';
  app.innerHTML = nav() + `<main class="wrap page"><button class="link" data-go="library" style="padding-left:0">← ${l.back}</button><div class="row" style="margin-top:6px;gap:10px"><span class="chip blue">${esc(l.eng[d.engine || 'box'][0])}</span><button class="link small" data-tplchange style="padding:0">${l.tplChange}</button></div><h1 style="margin:6px 0 ${sess() ? 6 : 28}px">${d.id ? l.edEdit : l.edNew}</h1>${sess() ? `<p class="mute small" style="margin:0 0 24px">${l.signedAs} <b>${esc(sess().email)}</b> · <button class="link" data-login style="padding:0">${l.account}</button></p>` : ''}
  <div class="ed"><div>
  <section class="panel"><h2>${l.about}</h2><div class="fields">
   <div class="full"><label for="f-title">${l.title}</label><input id="f-title" maxlength="60" value="${esc(d.title)}"></div>
   <div class="full"><label for="f-desc">${l.instr}</label><input id="f-desc" maxlength="120" value="${esc(d.desc)}"></div></div></section>
- <section class="panel"><h2>${l.itemsH} <span class="mute small" style="font-weight:400">${d.items.length}/30</span></h2><p class="mute small" style="margin:-8px 0 18px">${esc(l.tplNote[d.engine || 'box'])} ${l.itemsP.replace(/^[^.]*\.\s*/, '')}</p>
- <div class="items">${d.items.map((it, i) => `<div class="item" data-i="${i}">
+ <section class="panel"><h2>${txt ? l.qTextH : l.itemsH} <span class="mute small" style="font-weight:400">${d.items.length}/30</span></h2><div class="seg" role="group" style="margin:-4px 0 14px"><button data-qtype="pic" aria-pressed="${!txt}">${l.qPic}</button><button data-qtype="text" aria-pressed="${txt}">${l.qText}</button></div><p class="mute small" style="margin:0 0 18px">${esc(l.tplNote[d.engine || 'box'])} ${l.itemsP.replace(/^[^.]*\.\s*/, '')}</p>
+ <div class="items">${d.items.map((it, i) => txt ? `<div class="item t" data-i="${i}"><span class="qn">${i + 1}</span>
+  <div class="f"><div class="full"><label for="p${i}">${l.qTextH}</label><textarea id="p${i}" data-f="prompt" maxlength="200" rows="2">${esc(it.prompt)}</textarea></div>
+  <div class="full"><label for="a${i}">${l.qTextAns}</label><input id="a${i}" data-f="ans" maxlength="60" value="${esc(it.ans)}"></div>
+  <div><label for="o${i}">${l.alts}</label><input id="o${i}" data-f="alts" maxlength="80" value="${esc(it.alts)}"></div>
+  <div><label for="h${i}">${l.hintL}</label><input id="h${i}" data-f="hint" maxlength="80" value="${esc(it.hint)}"></div></div>
+  <button class="x" data-rm="${i}" aria-label="${l.del} ${i + 1}">✕</button></div>` : `<div class="item" data-i="${i}">
   <button class="pic" data-pic="${i}" aria-label="${l.choose} ${i + 1}">${imgOf(it) ? `<img src="${esc(imgOf(it))}" alt="">` : `${i + 1}<br>${l.pic}`}</button>
   <div class="f"><div><label for="a${i}">${l.answer}</label><input id="a${i}" data-f="ans" maxlength="60" value="${esc(it.ans)}"></div>
   <div><label for="o${i}">${l.alts}</label><input id="o${i}" data-f="alts" maxlength="80" value="${esc(it.alts)}"></div>
-  <div><label for="p${i}">${l.prompt}</label><input id="p${i}" data-f="prompt" maxlength="60" value="${esc(it.prompt)}"></div>
+  <div><label for="p${i}">${l.prompt}</label><input id="p${i}" data-f="prompt" maxlength="200" value="${esc(it.prompt)}"></div>
   <div><label for="h${i}">${l.hintL}</label><input id="h${i}" data-f="hint" maxlength="80" value="${esc(it.hint)}"></div></div>
   <button class="x" data-rm="${i}" aria-label="${l.del} ${i + 1}">✕</button></div>`).join('')}</div>
  <div class="row" style="margin-top:14px"><button class="btn soft" data-add ${d.items.length >= 30 ? 'disabled' : ''}>+ ${l.addItem}</button></div>
@@ -1198,7 +1207,7 @@ function readForm(){
  d.title = $('#f-title').value.trim();d.desc = $('#f-desc').value.trim();
  $$('.item').forEach(row => {const it = d.items[+row.dataset.i];$$('[data-f]', row).forEach(inp => it[inp.dataset.f] = inp.value.trim());});
 }
-const usable = it => it.ans && (it.img || it.prompt);
+const usable = it => it.img ? !!it.ans : !!it.prompt;
 function validate(){const l = L();if(!draft.title) return l.needTitle;if(draft.items.filter(usable).length < 6) return l.needItems;if(draft.items.length > 30) return l.tooMany;if(!PLAYABLE[draft.engine || 'box'](cleaned())) return l.tplErr;return '';}
 const cleaned = () => ({...draft, items:draft.items.filter(usable)});
 function saveDraft(quiet){
@@ -1379,10 +1388,10 @@ function revealTile(i){
  const it = tl.it, src = imgOf(it);
  let covered = G.peek && src ? 9 : 0;
  const mult = () => !G.peek || !src ? 1 : covered >= 7 ? 2 : covered >= 4 ? 1.5 : 1, ptsNow = () => Math.round(tl.pts * mult());
- overlay(`<div class="rcard" role="dialog" aria-modal="true"><div class="rtop"><span class="num">${i + 1}</span><span class="prompt">${esc(it.prompt || '')}</span><span class="pts" id="pts">${ptsNow()} ${l.pts}</span></div>
- <div class="pic-stage">${src ? `<div class="pw"><img src="${esc(src)}" alt="">${covered ? `<div class="cover">${Array.from({length:9}, (_, k) => `<button data-cv="${k}" aria-label="Uncover ${k + 1}">?</button>`).join('')}</div>` : ''}</div>` : `<div class="txt">${esc(it.prompt || '?')}</div>`}</div>
- <div class="ansrow"><div class="answer hidden" id="ans">${esc(it.ans)}</div><div class="also" id="also"></div>${G.timer ? `<div class="timer" id="tm"><i style="width:100%"></i></div>` : ''}</div>
- <div class="ract"><button class="btn line" data-r="skip">${l.skip}<kbd>Esc</kbd></button>${it.hint ? `<button class="btn soft" data-r="hint">${l.hint}<kbd>H</kbd></button>` : ''}<button class="btn sun" data-r="reveal">${l.reveal}<kbd>Space</kbd></button><button class="btn bad" data-r="wrong">✗ ${l.wrong}<kbd>X</kbd></button><button class="btn good" data-r="correct">✓ ${l.correct}<kbd>C</kbd></button></div></div>`,
+ overlay(`<div class="rcard" role="dialog" aria-modal="true"><div class="rtop"><span class="num">${i + 1}</span><span class="prompt">${src ? esc(it.prompt || '') : ''}</span><span class="pts" id="pts">${ptsNow()} ${l.pts}</span></div>
+ <div class="pic-stage">${src ? `<div class="pw"><img src="${esc(src)}" alt="">${covered ? `<div class="cover">${Array.from({length:9}, (_, k) => `<button data-cv="${k}" aria-label="Uncover ${k + 1}">?</button>`).join('')}</div>` : ''}</div>` : `<div class="txt ${txtCls(it.prompt)}">${esc(it.prompt || '?')}</div>`}</div>
+ <div class="ansrow"><div class="answer hidden" id="ans"${it.ans ? '' : ' style="display:none"'}>${esc(it.ans)}</div><div class="also" id="also">${it.ans ? '' : esc(l.qOpen)}</div>${G.timer ? `<div class="timer" id="tm"><i style="width:100%"></i></div>` : ''}</div>
+ <div class="ract"><button class="btn line" data-r="skip">${l.skip}<kbd>Esc</kbd></button>${it.hint ? `<button class="btn soft" data-r="hint">${l.hint}<kbd>H</kbd></button>` : ''}${it.ans ? `<button class="btn sun" data-r="reveal">${l.reveal}<kbd>Space</kbd></button>` : ''}<button class="btn bad" data-r="wrong">✗ ${l.wrong}<kbd>X</kbd></button><button class="btn good" data-r="correct">✓ ${l.correct}<kbd>C</kbd></button></div></div>`,
  e => {const cv = e.target.closest('[data-cv]');if(cv){cv.classList.add('gone');covered--;$('#pts').textContent = ptsNow() + ' ' + l.pts;return;}act(e.target.closest('[data-r]')?.dataset.r);},
  k => act({Escape:'skip', ' ':'reveal', Enter:'reveal', h:'hint', H:'hint', x:'wrong', X:'wrong', c:'correct', C:'correct'}[k]));
  G.pose = 'think';
@@ -1394,8 +1403,8 @@ function revealTile(i){
   stopTimer();closeOverlay();
   if(r === 'skip'){G.pose = 'wave';board();return;}
   snap();const tm = G.teams[G.turn];
-  if(r === 'correct'){let p = ptsNow();if(tm.dbl){p *= 2;tm.dbl = false;}tm.score += p;G.open[i] = it.ans + ' · ' + tm.name;G.pose = 'clap';G.msg = `${tm.name} +${p} ${l.pts}!`;beep('good');}
-  else {G.open[i] = it.ans;G.pose = 'wow';G.msg = `${tm.name}: ${l.wrong}`;beep('bad');}
+  if(r === 'correct'){let p = ptsNow();if(tm.dbl){p *= 2;tm.dbl = false;}tm.score += p;G.open[i] = (it.ans || '✓') + ' · ' + tm.name;G.pose = 'clap';G.msg = `${tm.name} +${p} ${l.pts}!`;beep('good');}
+  else {G.open[i] = it.ans || '✗';G.pose = 'wow';G.msg = `${tm.name}: ${l.wrong}`;beep('bad');}
   next();
  }
 }
@@ -1571,10 +1580,10 @@ function drawField(){
 function askSplash(){
  const l = L(), it = G.q[G.qi % G.q.length], src = imgOf(it);
  G.phase = 'ask';G.style = '';G.pose = 'think';G.msg = '';G.render();
- overlay(`<div class="rcard" role="dialog" aria-modal="true"><div class="rtop"><span class="num">${l.roundOf(spRound() + 1, G.total / G.teams.length)}</span><span class="prompt">${esc(it.prompt || '')}</span><span class="pts" style="background:var(--blue-50);color:var(--blue-ink)">${esc(G.teams[G.turn].name)}</span></div>
- <div class="pic-stage">${src ? `<div class="pw"><img src="${esc(src)}" alt=""></div>` : `<div class="txt">${esc(it.prompt || '?')}</div>`}</div>
- <div class="ansrow"><div class="answer hidden" id="ans">${esc(it.ans)}</div><div class="also" id="also"></div>${G.timer ? `<div class="timer" id="tm"><i style="width:100%"></i></div>` : ''}</div>
- <div class="ract"><button class="btn sun" data-r="reveal">${l.reveal}<kbd>Space</kbd></button><button class="btn bad" data-r="wrong">✗ ${l.wrong}<kbd>X</kbd></button><button class="btn good" data-r="correct">✓ ${l.correct}<kbd>C</kbd></button></div></div>`,
+ overlay(`<div class="rcard" role="dialog" aria-modal="true"><div class="rtop"><span class="num">${l.roundOf(spRound() + 1, G.total / G.teams.length)}</span><span class="prompt">${src ? esc(it.prompt || '') : ''}</span><span class="pts" style="background:var(--blue-50);color:var(--blue-ink)">${esc(G.teams[G.turn].name)}</span></div>
+ <div class="pic-stage">${src ? `<div class="pw"><img src="${esc(src)}" alt=""></div>` : `<div class="txt ${txtCls(it.prompt)}">${esc(it.prompt || '?')}</div>`}</div>
+ <div class="ansrow"><div class="answer hidden" id="ans"${it.ans ? '' : ' style="display:none"'}>${esc(it.ans)}</div><div class="also" id="also">${it.ans ? '' : esc(l.qOpen)}</div>${G.timer ? `<div class="timer" id="tm"><i style="width:100%"></i></div>` : ''}</div>
+ <div class="ract">${it.ans ? `<button class="btn sun" data-r="reveal">${l.reveal}<kbd>Space</kbd></button>` : ''}<button class="btn bad" data-r="wrong">✗ ${l.wrong}<kbd>X</kbd></button><button class="btn good" data-r="correct">✓ ${l.correct}<kbd>C</kbd></button></div></div>`,
  e => act(e.target.closest('[data-r]')?.dataset.r), k => act({' ':'reveal', Enter:'reveal', x:'wrong', X:'wrong', c:'correct', C:'correct'}[k]));
  if(G.timer){let left = G.timer;const bar = $('#tm i');timerId = setInterval(() => {left--;if(bar) bar.style.width = Math.max(0, left / G.timer * 100) + '%';if(left <= 0){stopTimer();$('#tm')?.classList.add('up');beep('bad');toast(l.timeUp);}}, 1000);}
  function act(r){
@@ -1726,10 +1735,10 @@ function arrows(){
 function askHunt(){
  const l = L(), it = G.q[G.qi % G.q.length], src = imgOf(it);
  G.phase = 'ask';G.roll = 0;G.pose = 'think';G.msg = '';G.render();
- overlay(`<div class="rcard" role="dialog" aria-modal="true"><div class="rtop"><span class="num">${l.roundOf(Math.floor(G.t / G.teams.length) + 1, G.total / G.teams.length)}</span><span class="prompt">${esc(it.prompt || '')}</span><span class="pts" style="background:var(--blue-50);color:var(--blue-ink)">${esc(G.teams[G.turn].name)}</span></div>
- <div class="pic-stage">${src ? `<div class="pw"><img src="${esc(src)}" alt=""></div>` : `<div class="txt">${esc(it.prompt || '?')}</div>`}</div>
- <div class="ansrow"><div class="answer hidden" id="ans">${esc(it.ans)}</div><div class="also" id="also"></div>${G.timer ? `<div class="timer" id="tm"><i style="width:100%"></i></div>` : ''}</div>
- <div class="ract"><button class="btn sun" data-r="reveal">${l.reveal}<kbd>Space</kbd></button><button class="btn bad" data-r="wrong">✗ ${l.wrong}<kbd>X</kbd></button><button class="btn good" data-r="correct">✓ ${l.correct}<kbd>C</kbd></button></div></div>`,
+ overlay(`<div class="rcard" role="dialog" aria-modal="true"><div class="rtop"><span class="num">${l.roundOf(Math.floor(G.t / G.teams.length) + 1, G.total / G.teams.length)}</span><span class="prompt">${src ? esc(it.prompt || '') : ''}</span><span class="pts" style="background:var(--blue-50);color:var(--blue-ink)">${esc(G.teams[G.turn].name)}</span></div>
+ <div class="pic-stage">${src ? `<div class="pw"><img src="${esc(src)}" alt=""></div>` : `<div class="txt ${txtCls(it.prompt)}">${esc(it.prompt || '?')}</div>`}</div>
+ <div class="ansrow"><div class="answer hidden" id="ans"${it.ans ? '' : ' style="display:none"'}>${esc(it.ans)}</div><div class="also" id="also">${it.ans ? '' : esc(l.qOpen)}</div>${G.timer ? `<div class="timer" id="tm"><i style="width:100%"></i></div>` : ''}</div>
+ <div class="ract">${it.ans ? `<button class="btn sun" data-r="reveal">${l.reveal}<kbd>Space</kbd></button>` : ''}<button class="btn bad" data-r="wrong">✗ ${l.wrong}<kbd>X</kbd></button><button class="btn good" data-r="correct">✓ ${l.correct}<kbd>C</kbd></button></div></div>`,
  e => act(e.target.closest('[data-r]')?.dataset.r), k => act({' ':'reveal', Enter:'reveal', x:'wrong', X:'wrong', c:'correct', C:'correct'}[k]));
  if(G.timer){let left = G.timer;const bar = $('#tm i');timerId = setInterval(() => {left--;if(bar) bar.style.width = Math.max(0, left / G.timer * 100) + '%';if(left <= 0){stopTimer();$('#tm')?.classList.add('up');beep('bad');toast(l.timeUp);}}, 1000);}
  function act(r){
@@ -1810,6 +1819,7 @@ app.addEventListener('click', e => {
  if('new' in d){needLogin(() => {draft = null;tplPicker();});return;}
  if(d.tpl){if(draft){readForm();draft.engine = d.tpl;editor();}else{openEditor(null);draft.engine = d.tpl;editor();}return;}
  if('tplback' in d){editor();return;}
+ if(d.qtype){readForm();draft.qtype = d.qtype;editor();return;}
  if('tplchange' in d){readForm();tplPicker();return;}
  if(d.tplset){keepNames();setup.engine = d.tplset;if(isMine(setup.game)){const g = patchMine(setup.game.id, {engine:d.tplset});if(g) setup.game = {...g};}setupView();return;}
  if(d.pubg){const g = myGames().find(x => x.id === d.pubg);if(g){draft = JSON.parse(JSON.stringify(g));publishDialog();}return;}
@@ -1828,7 +1838,7 @@ app.addEventListener('click', e => {
  if('add' in d){readForm();if(draft.items.length < 30) draft.items.push({img:'', ans:'', alts:'', prompt:'', hint:''});editor();return;}
  if('quick' in d){readForm();const words = $('#f-quick').value.split('\n').map(w => w.trim()).filter(Boolean);
   draft.items = draft.items.filter(it => it.ans || it.img || it.prompt);
-  for(const w of words){if(draft.items.length >= 30) break;const b = BANK.find(k => k === w.toLowerCase());draft.items.push({img:b ? 'bank:' + b : '', ans:w, alts:'', prompt:'', hint:''});}
+  for(const w of words){if(draft.items.length >= 30) break;if(draft.qtype === 'text'){draft.items.push({img:'', ans:'', alts:'', prompt:w.slice(0, 200), hint:''});continue;}const b = BANK.find(k => k === w.toLowerCase());draft.items.push({img:b ? 'bank:' + b : '', ans:w, alts:'', prompt:'', hint:''});}
   editor();return;}
  if('back' in d){library();return;}
  if(d.icon !== undefined && setup && view === 'setup'){keepNames();iconPicker(+d.icon);return;}
