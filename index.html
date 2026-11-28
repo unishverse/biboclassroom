@@ -1662,6 +1662,8 @@ addEventListener('keydown', e => {
 document.documentElement.lang = lang;
 home();
 }
+/* Landscape only while playing: lock on enter, unlock on leave (needs installed app or fullscreen; silently ignored otherwise) */
+{let was = false;new MutationObserver(() => {const on = document.body.classList.contains('playing');if(on === was) return;was = on;try{if(on) screen.orientation.lock('landscape').catch(() => {});else screen.orientation.unlock();}catch(e){}}).observe(document.body, {attributes:true, attributeFilter:['class']});}
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && (location.hostname !== 'localhost' || /[?&]sw=1/.test(location.search))) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(() => {}));
 </script>
 </body>
