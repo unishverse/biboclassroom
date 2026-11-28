@@ -646,7 +646,7 @@ const teamName = i => (lang === 'id' ? 'Tim ' : 'Team ') + LETTERS[i];
 const CARD_KEYS = ['gift','gold','star','heart','life','magnet','sneak','oops','free'];
 const CARD_ART = Object.fromEntries(CARD_KEYS.map(k => [k, `<img src="img/pu-${k}.webp" alt="">`]));
 /* ---------- online library (server/Code.gs). Empty address = feature off ---------- */
-const BC_API = '';
+const BC_API = 'https://script.google.com/macros/s/AKfycbyKhhmd6ecXyZwZw944FS-06I5oaWpmkXFogk5ZaGyIFGbexGk4lku2SdiRxbUaKKLP/exec';
 const DONATE = 'https://trakteer.id/dnshlutfiii/tip';
 const tipLink = cls => `<a class="${cls}" href="${DONATE}" target="_blank" rel="noopener noreferrer">☕ ${L().tipBtn}</a>`;
 const tipBand = () => {const l = L();return `<div class="wrap"><div class="tipband"><p><b>${l.tipH}</b> ${l.tipP}</p>${tipLink('tipbtn')}</div></div>`;};
