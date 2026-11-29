@@ -1080,7 +1080,11 @@ const UNLISTED = [
   ...['One','Two','Three','Four','Five','Six','Seven','Eight','Nine'].map((w, i) => ut('numbers', i + 1, 'How many stars?', w, String(i + 1))), ut('numbers-1-50-thousands', 1, 'How many pencils?', 'Ten', '10'),
   ut('class-instructions', 6, 'What is the instruction?', 'Stand up'), ut('class-instructions', 7, 'What is the instruction?', 'Sit down'), ut('school-rules', 2, 'What is the instruction?', 'Be quiet'), ut('class-instructions', 1, 'What is the instruction?', 'Listen'), ut('school-rules', 4, 'What is the instruction?', 'Raise your hand'),
   ut('sk1-unit1', 6, 'What is the instruction?', 'Put your books away'), ut('sk1-unit1', 7, 'What is the instruction?', 'Clean up'), ut('sk1-unit1', 8, 'What is the instruction?', 'Open the door'), ut('sk1-unit1', 9, 'What is the instruction?', 'Close the door'),
-  ut('sk1-unit1', 4, 'What does Bibo say?', 'Please'), ut('sk1-unit1', 5, 'What does Bibo say?', 'Thank you', 'Thanks')]}
+  ut('sk1-unit1', 4, 'What does Bibo say?', 'Please'), ut('sk1-unit1', 5, 'What does Bibo say?', 'Thank you', 'Thanks')]},
+ {id:'sk1-unit2', engine:'box', pick:true, unlisted:true, title:'Physical Activity', desc:'SK 1 · Unit 2 Review', age:'kids', skills:['vocabulary','speaking'], topic:'physical', items:[
+  ...[['sports-and-leisure-time-activities', 4, 'Swimming'], ['sports-and-leisure-time-activities', 8, 'Drawing'], ['sk1-unit2', 1, 'Ice skating'], ['sports-and-leisure-time-activities', 5, 'Riding bikes', 'Riding a bike, Cycling'], ['sk1-unit2', 2, 'Shopping'], ['activities', 4, 'Cooking'], ['sk1-unit2', 3, 'Watching movies', 'Watching a movie'], ['activities-at-school', 1, 'Reading'], ['sk1-unit2', 4, 'Browsing the internet'],
+   ['game-types', 3, 'Playing video games'], ['sk1-unit2', 5, 'Playing badminton'], ['sports-and-leisure-time-activities', 1, 'Playing soccer', 'Playing football'], ['sports-and-leisure-time-activities', 2, 'Playing basketball'], ['game-types', 2, 'Playing card games', 'Playing cards']].map(([k, n, w, a]) => ut(k, n, 'What is Bibo doing?', w, a)),
+  ...[[6, 'Like'], [7, 'Love'], [8, 'Don’t like', 'Don\'t like, Do not like'], [9, 'Hate']].map(([n, w, a]) => ut('sk1-unit2', n, 'How does Bibo feel about it?', w, a))]}
 ];
 const findGame = id => PICKS.find(g => g.id === id) || UNLISTED.find(g => g.id === id) || COMM.find(g => g.id === id) || myGames().find(g => g.id === id);
 
