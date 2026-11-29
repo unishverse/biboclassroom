@@ -306,6 +306,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 @media (max-width:880px){.menu-btn{display:inline-flex;align-items:center}}
 .mlist{display:grid;gap:8px;margin-top:14px}.mlist button{justify-content:flex-start;text-align:left}
 .filters select{width:auto;min-width:150px;padding:8px 12px}
+@media (max-width:600px){.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filters select{min-width:0;width:100%}.filters .clearf{justify-self:start}}.filters .clearf{min-height:0;padding:8px 14px;font-size:14px}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:28px 0 24px}
 .tabs button{border-radius:0;color:var(--mute);border-bottom:2px solid transparent;padding:10px 14px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--blue);font-weight:600}
@@ -612,7 +613,7 @@ en:{
  memberL:['Everything without an account','Save private games','Manage your own game library','Claim games you made as a guest'],
  compass:'Where teachers turn what they teach into games students love to play.',
  family:'Part of the Bibo family, with Teach with Bibo and Wordrobe.',proto:'Prototype. Games you make are saved in this browser until the online library is connected.',
- libH:'Game library',libP:'Pick a topic, then pick a game. Every set works with several games.',search:'Search games, e.g. family, animals',
+ libH:'Game library',libP:'Pick a set, then pick a game. Every set works with several games.',allSubjects:'All subjects',subjects:{english:'English',math:'Math (coming soon)'},clearF:'Clear filters',search:'Search games, e.g. family, animals',
  allSkills:'All skills',allAges:'All ages',allTopics:'All topics',allGames:'All games',
  tabAll:'Public library',tabMine:'My games',featured:'Featured',onDevice:'On this device',inAccount:'Saved to your account',noMatch:'No games match. Try fewer filters.',noMine:'You haven’t made a game yet.',
  play:'Play',copy:'Copy',edit:'Edit',del:'Delete',items:'pictures',by:'by',bibo:'Bibo Team',you:'You',canCopy:'Can be copied',
@@ -652,7 +653,7 @@ id:{
  memberL:['Semua yang bisa dilakukan tanpa akun','Simpan game pribadi','Kelola perpustakaan game sendiri','Klaim game yang dibuat sebagai tamu'],
  compass:'Tempat guru mengubah apa yang mereka ajarkan menjadi game yang disukai murid.',
  family:'Bagian dari keluarga Bibo, bersama Teach with Bibo dan Wordrobe.',proto:'Prototipe. Game buatanmu tersimpan di browser ini sampai perpustakaan online tersambung.',
- libH:'Perpustakaan game',libP:'Pilih topik, lalu pilih game. Setiap set bisa dimainkan di beberapa game.',search:'Cari game, mis. family, animals',
+ libH:'Perpustakaan game',libP:'Pilih set, lalu pilih game. Setiap set bisa dimainkan di beberapa game.',allSubjects:'Semua mata pelajaran',subjects:{english:'Bahasa Inggris',math:'Matematika (segera hadir)'},clearF:'Hapus filter',search:'Cari game, mis. family, animals',
  allSkills:'Semua keterampilan',allAges:'Semua usia',allTopics:'Semua topik',allGames:'Semua game',
  tabAll:'Perpustakaan publik',tabMine:'Game saya',featured:'Pilihan',onDevice:'Di perangkat ini',inAccount:'Tersimpan di akunmu',noMatch:'Tidak ada game yang cocok. Kurangi filter.',noMine:'Kamu belum membuat game.',
  play:'Main',copy:'Salin',edit:'Ubah',del:'Hapus',items:'gambar',by:'oleh',bibo:'Tim Bibo',you:'Kamu',canCopy:'Boleh disalin',
@@ -1219,8 +1220,8 @@ function school(){
  scrollTo(0, 0);
 }
 /* ---------- library ---------- */
-let lib = {q:'', skill:'', age:'', topic:'', game:'', tab:'all'}, libPage = 0, libSig = '';
-const PER_PAGE = 8;
+let lib = {q:'', subject:'', skill:'', age:'', topic:'', game:'', tab:'all'}, libPage = 0, libSig = '';
+const PER_PAGE = 16;
 const NV = {
  en:{topicsH:'Pick a topic', topicsP:'Every topic has picture sets and sentence sets. Open one, then pick a game.', allTopics:'All topics', sets:n => n + (n === 1 ? ' set' : ' sets'), other:'Other', menu:'Menu', home:'Home', school:'Bibo’s School', library:'Library', create:'Create a game', leaveQ:'Leave without saving? Your changes to this game will be lost.', leave:'Leave', stay:'Keep editing'},
  id:{topicsH:'Pilih topik', topicsP:'Setiap topik berisi set gambar dan set kalimat. Buka satu, lalu pilih game.', allTopics:'Semua topik', sets:n => n + ' set', other:'Lainnya', menu:'Menu', home:'Beranda', school:'Sekolah Bibo', library:'Perpustakaan', create:'Buat game', leaveQ:'Keluar tanpa menyimpan? Perubahan pada game ini akan hilang.', leave:'Keluar', stay:'Lanjut mengedit'}
@@ -1253,16 +1254,17 @@ function library(){
  const l = L(), opt = (key, list, all, names) => `<select data-filter="${key}" aria-label="${all}"><option value="">${all}</option>${list.map(v => `<option value="${v}" ${lib[key] === v ? 'selected' : ''}>${esc(names[v])}</option>`).join('')}</select>`;
  app.innerHTML = nav() + `<main class="wrap page"><h1>${l.libH}</h1><p class="mute" style="margin-top:6px">${l.libP}</p>
  <div class="search"><input type="search" id="q" placeholder="${l.search}" value="${esc(lib.q)}" aria-label="${l.search}"><button class="btn" data-new style="flex:none">+ ${l.create}</button></div>
- <div class="filters">${opt('skill', SKILLS, l.allSkills, l.skill)}${opt('age', AGES, l.allAges, l.age)}
- <select data-filter="game" aria-label="${l.allGames}"><option value="">${l.allGames}</option>${ENGINE_KEYS.map(k => `<option value="${k}" ${lib.game === k ? 'selected' : ''}>${esc(l.eng[k][0])}</option>`).join('')}</select></div>
+ <div class="filters"><select data-filter="subject" aria-label="${l.allSubjects}"><option value="">${l.allSubjects}</option><option value="english" ${lib.subject === 'english' ? 'selected' : ''}>${l.subjects.english}</option><option value="math" disabled>${l.subjects.math}</option></select>${opt('skill', SKILLS, l.allSkills, l.skill)}${opt('age', AGES, l.allAges, l.age)}
+ <select data-filter="game" aria-label="${l.allGames}"><option value="">${l.allGames}</option>${ENGINE_KEYS.map(k => `<option value="${k}" ${lib.game === k ? 'selected' : ''}>${esc(l.eng[k][0])}</option>`).join('')}</select><button class="btn line clearf" data-clearf>✕ ${l.clearF}</button></div>
  <div class="tabs" role="tablist"><button role="tab" data-tab="all" aria-selected="${lib.tab === 'all'}">${l.tabAll}</button>${apiOn() ? `<button role="tab" data-tab="comm" aria-selected="${lib.tab === 'comm'}">${l.tabComm}</button>` : ''}<button role="tab" data-tab="mine" aria-selected="${lib.tab === 'mine'}">${l.tabMine} (${myGames().length})</button></div>
  <div id="results"></div></main><footer>${tipBand()}<div class="wrap"><span>${apiOn() ? l.protoOn : l.proto}</span></div></footer>`;
  results();scrollTo(0, 0);
 }
 function results(){
  const l = L(), q = lib.q.trim().toLowerCase(), mine = lib.tab === 'mine', comm = lib.tab === 'comm';
- const base = (mine ? myGames() : comm ? COMM : PICKS).filter(g => (!lib.skill || (g.skills || []).includes(lib.skill)) && (!lib.age || g.age === lib.age) && (!lib.game || PLAYABLE[lib.game](g)));
- if(!mine && !comm && !q && !lib.topic){ // public library: topics first, then the sets inside a topic
+ const base = (mine ? myGames() : comm ? COMM : PICKS).filter(g => (!lib.subject || (g.subject || 'english') === lib.subject) && (!lib.skill || (g.skills || []).includes(lib.skill)) && (!lib.age || g.age === lib.age) && (!lib.game || PLAYABLE[lib.game](g)));
+ if(!mine && !comm){const ord = TOPIC_ORDER();base.sort((a, b) => ord.indexOf(topicOf(a)) - ord.indexOf(topicOf(b)));}
+ if(false){ // topic cards (retired 29 Nov: every set is shown directly)
   const groups = {};base.forEach(g => (groups[topicOf(g)] = groups[topicOf(g)] || []).push(g));
   const keys = TOPIC_ORDER().filter(k => groups[k]);
   $('#results').innerHTML = keys.length ? `<div class="row" style="justify-content:space-between;align-items:baseline;margin-bottom:6px"><h2 style="font-size:18px">${nv().topicsH}</h2><span class="mute small">${keys.length} ${lang === 'id' ? 'topik' : 'topics'}</span></div><p class="mute small" style="margin:0 0 18px">${nv().topicsP}</p>
@@ -1271,7 +1273,7 @@ function results(){
  }
  const list = base.filter(g => (!lib.topic || topicOf(g) === lib.topic)
   && (!q || [g.title, g.desc, l.topic[g.topic], ...g.items.map(i => i.ans || (g.sent ? i.prompt : ''))].join(' ').toLowerCase().includes(q)));
- const sig = [lib.q, lib.skill, lib.age, lib.topic, lib.game, lib.tab].join('|');if(sig !== libSig){libSig = sig;libPage = 0;}
+ const sig = [lib.q, lib.subject, lib.skill, lib.age, lib.topic, lib.game, lib.tab].join('|');if(sig !== libSig){libSig = sig;libPage = 0;}
  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));libPage = Math.min(libPage, pages - 1);
  const shown = list.slice(libPage * PER_PAGE, (libPage + 1) * PER_PAGE), id = lang === 'id';
  const nums = Array.from({length:pages}, (_, i) => i).filter(i => pages <= 7 || i === 0 || i === pages - 1 || Math.abs(i - libPage) <= 1);
@@ -2319,12 +2321,13 @@ app.addEventListener('click', e => {
  if(d.tplset){keepNames();setup.engine = d.tplset;if(isMine(setup.game)){const g = patchMine(setup.game.id, {engine:d.tplset});if(g) setup.game = {...g};}setupView();return;}
  if(d.pubg){const g = myGames().find(x => x.id === d.pubg);if(g){draft = JSON.parse(JSON.stringify(g));publishDialog();}return;}
  if('done' in d){readForm();if(saveDraft(true)){toast(sess() && apiOn() ? l.savedAcc : l.saved);backToGame();}return;}
- if(d.englib){lib = {q:'', skill:'', age:'', topic:'', game:d.englib, tab:'all'};library();return;}
+ if(d.englib){lib = {q:'', subject:'', skill:'', age:'', topic:'', game:d.englib, tab:'all'};library();return;}
  if(d.topic !== undefined && view === 'library'){lib.topic = d.topic;libPage = 0;results();$('#results').scrollIntoView({block:'start'});return;}
  if(d.tab){lib.tab = d.tab;library();return;}
  if(d.pg !== undefined){libPage = +d.pg;results();$('#results').scrollIntoView({block:'start', behavior:'smooth'});return;}
  if(d.play){const g = findGame(d.play);if(g) openSetup(g, view === 'library' ? lib.game : '');return;}
  if(d.tplscroll){const r = $('.tplrow');if(r) r.scrollBy({left:+d.tplscroll * r.clientWidth * .8, behavior:'smooth'});return;}
+ if('clearf' in d){lib = {...lib, q:'', subject:'', skill:'', age:'', topic:'', game:''};library();return;}
  if('tosettings' in d){$('#setopts')?.scrollIntoView({behavior:'smooth', block:'start'});return;}
  if(d.quick){const g = findGame(d.quick);if(g) openSetup(g, view === 'library' ? lib.game : '', true);return;}
  if(d.edit){const g = findGame(d.edit);if(g) needLogin(() => openEditor(g));return;}
