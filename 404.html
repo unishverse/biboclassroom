@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bibo's Classroom sudah pindah</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;font:18px/1.5 system-ui,sans-serif;text-align:center;background:#fff;color:#14202c}
+a{display:inline-block;margin:16px 0;padding:14px 24px;border-radius:12px;background:#277bc0;color:#fff;font-weight:700;text-decoration:none}
+img{width:96px;height:96px}
+</style>
+</head>
+<body>
+<main>
+<img src="/biboclassroom/icons/icon-192.png" alt="">
+<h1>Bibo sudah pindah</h1>
+<p>Alamat baru: <b>biboclassroom.pages.dev</b><br>Bibo's Classroom has a new address.</p>
+<a id="go" href="https://biboclassroom.pages.dev/">Buka Bibo / Open Bibo</a>
+<p>Aplikasi terpasang? Pasang ulang dari alamat baru.</p>
+</main>
+<script>
+var to = 'https://biboclassroom.pages.dev/' + location.search + location.hash;
+document.getElementById('go').href = to;
+setTimeout(function () { location.replace(to); }, 4000);
+</script>
+</body>
+</html>
