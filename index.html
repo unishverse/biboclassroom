@@ -1071,7 +1071,18 @@ const SENT_SETS = [
  sentSet("what-now", "What now?", "Asking for the next instruction: What now?", "classroom", [["OK! The egg is in the box. What now?", "Put the egg in the box."], ["OK. What now?", "Draw a cat."], ["Yes! What now?", "Colour the ball red."], ["OK, I've got it. What now?", "Write your name."], ["My book is open. What now?", "Open your book."], ["OK. What now?", "Put the pen on the desk."], ["I can see it! What now?", "Find the duck in the picture."], ["OK! What now?", "Stand up, please."], ["It's under the tree. What now?", "Draw a line under the tree."], ["OK, I'm sitting. What now?", "Sit down, please."]])
 ];
 PICKS.push(...SENT_SETS);
-const findGame = id => PICKS.find(g => g.id === id) || COMM.find(g => g.id === id) || myGames().find(g => g.id === id);
+// Unlisted sets: not on the library shelves, opened with a link (?g=<id>) so a teacher can copy them into My games.
+const ut = (slug, n, prompt, ans, alts) => tk(slug, n, prompt, ans, alts);
+const UNLISTED = [
+ {id:'sk1-unit1', engine:'box', pick:true, unlisted:true, title:'Let’s Be Friends!', desc:'SK 1 · Unit 1 Review', age:'preschool', skills:['vocabulary','speaking','listening'], topic:'friends', items:[
+  ut('greetings', 1, 'What does Bibo say?', 'Hello'), ut('greetings', 2, 'What does Bibo say?', 'Hi'), ut('greetings', 7, 'What does Bibo say?', 'Bye'), ut('greetings', 6, 'What does Bibo say?', 'Goodbye'),
+  ut('sk1-unit1', 1, 'How are you, Bibo?', 'Fine', 'I’m fine'), ut('sk1-unit1', 2, 'How are you, Bibo?', 'Good', 'I’m good'), ut('sk1-unit1', 3, 'How are you, Bibo?', 'Great', 'I’m great'),
+  ...['One','Two','Three','Four','Five','Six','Seven','Eight','Nine'].map((w, i) => ut('numbers', i + 1, 'How many stars?', w, String(i + 1))), ut('numbers-1-50-thousands', 1, 'How many pencils?', 'Ten', '10'),
+  ut('class-instructions', 6, 'What is the instruction?', 'Stand up'), ut('class-instructions', 7, 'What is the instruction?', 'Sit down'), ut('school-rules', 2, 'What is the instruction?', 'Be quiet'), ut('class-instructions', 1, 'What is the instruction?', 'Listen'), ut('school-rules', 4, 'What is the instruction?', 'Raise your hand'),
+  ut('sk1-unit1', 6, 'What is the instruction?', 'Put your books away'), ut('sk1-unit1', 7, 'What is the instruction?', 'Clean up'), ut('sk1-unit1', 8, 'What is the instruction?', 'Open the door'), ut('sk1-unit1', 9, 'What is the instruction?', 'Close the door'),
+  ut('sk1-unit1', 4, 'What does Bibo say?', 'Please'), ut('sk1-unit1', 5, 'What does Bibo say?', 'Thank you', 'Thanks')]}
+];
+const findGame = id => PICKS.find(g => g.id === id) || UNLISTED.find(g => g.id === id) || COMM.find(g => g.id === id) || myGames().find(g => g.id === id);
 
 /* ---------- sound ---------- */
 let soundOn = store.get('sound', true), actx;
@@ -2332,7 +2343,7 @@ app.addEventListener('click', e => {
  if(d.quick){const g = findGame(d.quick);if(g) openSetup(g, view === 'library' ? lib.game : '', true);return;}
  if(d.edit){const g = findGame(d.edit);if(g) needLogin(() => openEditor(g));return;}
  if('install' in d){installApp();return;}
- if(d.copy){const g = findGame(d.copy);if(g) needLogin(() => {const c = JSON.parse(JSON.stringify(g));c.id = '';delete c.pick;c.title += lang === 'id' ? ' (salinan)' : ' (copy)';openEditor(c);});return;}
+ if(d.copy){const g = findGame(d.copy);if(g) needLogin(() => {const c = JSON.parse(JSON.stringify(g));c.id = '';delete c.pick;if(c.unlisted) delete c.unlisted;else c.title += lang === 'id' ? ' (salinan)' : ' (copy)';openEditor(c);});return;}
  if(d.del){const pg = myGames().find(g => g.id === d.del);ask(pg && pg.pub ? l.confirmDelPub : l.confirmDel, l.yes, l.no, () => {if(pg && pg.pub) api('remove', {sid:pg.pub.sid, key:pg.pub.key}).then(() => loadComm(true));store.set('games', store.get('games', []).filter(g => g.id !== d.del));if(sess()) api('delgame', {id:d.del});library();});return;}
  if(d.unpub){ask(l.unpubQ, l.unpubBtn, l.no, async () => {const list = store.get('games', []), g = list.find(x => x.id === d.unpub);if(!g || !g.pub) return;const res = await api('remove', {sid:g.pub.sid, key:g.pub.key});if(res.ok || res.error === 'notfound'){delete g.pub;g.updated = Date.now();store.set('games', list);pushGame(g);loadComm(true);library();toast(l.unpubDone);}else toast(l.pubErr[res.error] || l.pubErr.server);});return;}
  if(d.pic){readForm();picker(+d.pic);return;}
@@ -2395,6 +2406,7 @@ document.documentElement.lang = lang;
   quiet = true;try{(RE[prev] || RE.library)();}catch(e){library();}if(view !== prev) NAV[NAV.length - 1] = view;setTimeout(() => {quiet = false;}, 0);
  });}
 home();
+{const gid = new URLSearchParams(location.search).get('g'), lg = gid && findGame(gid);if(lg) openSetup(lg);} // link straight to a game page
 }
 /* Landscape only while playing: lock on enter, unlock on leave (needs installed app or fullscreen; silently ignored otherwise) */
 {let was = false;new MutationObserver(() => {const on = document.body.classList.contains('playing');if(on === was) return;was = on;try{if(on) screen.orientation.lock('landscape').catch(() => {});else screen.orientation.unlock();}catch(e){}}).observe(document.body, {attributes:true, attributeFilter:['class']});}
