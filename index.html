@@ -2113,7 +2113,7 @@ function splashView(){
 let FIELD = null;
 function drawField(){
  const b = $('#spb');if(!b) return;
- const W = b.clientWidth, H = b.clientHeight, m = Math.min(W, H), pr = m * .016, br = m * .05, top = H * .12, poolTop = H * .8;
+ const W = b.clientWidth, H = b.clientHeight, m = Math.min(W, H), pr = m * .016, br = m * .04, top = H * .12, poolTop = H * .8;
  const pegs = [];
  for(let r = 0;r < 6;r++){const y = H * .23 + r * (H * .47 / 5), odd = r % 2;for(let j = 0;j < (odd ? 8 : 7);j++){let x = odd ? (j + .5) * W / 8 : (j + 1) * W / 8;if(odd && (j === 0 || j === 7)){const e = br * .85;x = j ? W - e : e;}pegs.push({x, y});}}
  const n = G.pools, pw = W / n;
@@ -2147,21 +2147,22 @@ function dropAt(slot){
  const st = G.style, F = FIELD, d = $('#diver'), l = L();
  if(st) G.used[G.turn].push(st);
  $$('.spots button').forEach(b => b.disabled = true);$('#spb').classList.remove('armed');$$('.jcard').forEach(b => b.disabled = true);
- const P = {cannon:{g:1.25, e:.25, n:.15, drift:0}, bouncy:{g:1, e:.88, n:1.1, drift:0}, floaty:{g:.45, e:.45, n:.3, drift:.012}, double:{g:1, e:.55, n:.5, drift:0}, '':{g:1, e:.55, n:.5, drift:0}}[st];
+ // Livelier bounces (29 Nov): a normal jump lands under its spot about half the time with 3 pools (was 2 in 3); Cannonball stays the direct jump.
+ const P = {cannon:{g:1.25, e:.25, n:.15, drift:0}, bouncy:{g:.8, e:.97, n:3.5, drift:0}, floaty:{g:.45, e:.6, n:1, drift:.012}, double:{g:.7, e:.92, n:2.5, drift:0}, '':{g:.7, e:.92, n:2.5, drift:0}}[st];
  const TS = .5, r = F.br, g = F.H * .0011 * P.g, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
  const edge = Math.max(r * 1.02, r * .85 + (r * .8 + F.pr) * .5);
- let x = (slot === 0 ? edge : slot === 7 ? F.W - edge : (slot + .5) * F.W / 8) + (Math.random() - .5) * F.W * .01, y = F.top + r * .4, vx = (Math.random() - .5) * F.W * .0015, vy = 0, rot = 0, frames = 0;
+ let x = (slot === 0 ? edge : slot === 7 ? F.W - edge : (slot + .5) * F.W / 8) + (Math.random() - .5) * F.W * .01, y = F.top + r * .4, vx = (Math.random() - .5) * F.W * .0015, vy = 0, rot = 0, frames = 0, hits = 0;
  d.style.display = 'block';d.style.width = r * 2.6 + 'px';
  const place = () => {d.style.transform = `translate(${x - r * 1.3}px, ${y - r * 1.3}px) rotate(${rot}deg)`;};
  place();beep('flip');
  const step = () => {
   for(let k = 0;k < 2;k++){
-   vy += g * TS;vx += (F.W / 2 - x) * P.drift * .002 * TS;vx *= .999;
+   const late = frames > 200;vy += g * TS;vx += (F.W / 2 - x) * P.drift * .002 * TS;vx *= late ? .985 : .999;
    x += vx * TS;y += vy * TS;
    if(x < r){x = r;vx = Math.max(Math.abs(vx) * P.e, F.W * .003);}if(x > F.W - r){x = F.W - r;vx = -Math.max(Math.abs(vx) * P.e, F.W * .003);}
    for(let i = 0;i < F.pegs.length;i++){const p = F.pegs[i], dx = x - p.x, dy = y - p.y, dist = Math.hypot(dx, dy), min = r * .8 + F.pr;
     if(dist < min && dist > 0){const nx = dx / dist, ny = dy / dist;x = p.x + nx * min;y = p.y + ny * min;const dot = vx * nx + vy * ny;
-     if(dot < 0){vx -= (1 + P.e) * dot * nx;vy -= (1 + P.e) * dot * ny;vx += (Math.random() - .5) * P.n * F.W * .004;if(st === 'cannon') vx *= .5;
+     if(dot < 0){const e = late ? .25 : P.e * Math.max(.5, 1 - hits * .02);hits++;vx -= (1 + e) * dot * nx;vy -= (1 + e) * dot * ny;vx += (Math.random() - .5) * P.n * F.W * .015;if(st === 'cannon') vx *= .5;
       beep('plink');const el = document.getElementById('pg' + i);if(el){el.classList.add('hit');setTimeout(() => el.classList.remove('hit'), 180);}}}}
    const sp = Math.hypot(vx, vy), max = F.H * .03;if(sp > max){vx *= max / sp;vy *= max / sp;}
    if(y + r * .6 >= F.poolTop || frames > 1800) return land();
