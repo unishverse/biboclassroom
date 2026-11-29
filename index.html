@@ -130,13 +130,14 @@ button.room:hover{transform:translateY(-3px);box-shadow:inset 0 -14px 0 light-da
 .eng-pick button:not(:disabled):hover{border-color:var(--blue)}
 .eng-pick .thumb{aspect-ratio:16/9;border-radius:10px;background:var(--soft);display:grid;place-items:center;overflow:hidden;position:relative}
 .eng-pick.tplgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.tplgrid button{padding:14px;cursor:pointer}
-.eng-pick.tplrow{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0}.eng-pick.tplrow b{font-size:14px;line-height:1.25}.eng-pick.tplrow small{font-size:12px}
+.eng-pick.tplrow{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:142px;gap:10px;margin:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:3px 3px 10px;scrollbar-width:thin}.eng-pick.tplrow button{scroll-snap-align:start}
+.tplhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.tplhead h2{margin:0}.tplnav{display:flex;gap:6px}.tplnav button{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:18px}.tplnav button:disabled{opacity:.35}.eng-pick.tplrow b{font-size:14px;line-height:1.25}.eng-pick.tplrow small{font-size:12px}
 .sethint{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 18px;padding:12px 16px;border:1px dashed color-mix(in srgb,var(--blue) 45%,transparent);border-radius:14px;background:color-mix(in srgb,var(--blue) 6%,#fff);color:var(--blue-ink);font-weight:500;text-align:left;min-height:48px}
 .sethint .ar{margin-left:auto;font-size:18px}
 .setup-h1{font-size:clamp(28px,3.4vw,40px)}
 #setopts{scroll-margin-top:84px}.tplrow b{font-size:14px;line-height:1.25;overflow-wrap:anywhere}
 .gact{display:flex;gap:8px;flex-wrap:wrap}.tplrow button{cursor:pointer}.tplrow .thumb{aspect-ratio:16/10}
-@media (max-width:700px){.gact{width:100%}.gact .btn{flex:1 1 auto}.gact [data-start]{order:-1;flex-basis:100%}.eng-pick.tplrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tplrow button{padding:8px}.tplrow b{font-size:12px;overflow-wrap:normal;word-break:normal;hyphens:auto}.eng-pick.tplgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.gact{width:100%}.gact .btn{flex:1 1 auto}.gact [data-start]{order:-1;flex-basis:100%}.eng-pick.tplrow{grid-auto-columns:40%;gap:8px}.tplrow button{padding:8px}.tplrow b{font-size:12px;overflow-wrap:normal;word-break:normal;hyphens:auto}.eng-pick.tplgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .eng-pick b{font-weight:600}.eng-pick small{color:var(--mute);font-size:12.5px;line-height:1.35}
 .eng-pick button:disabled{opacity:.55}
 .eng-pick button[aria-current=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
@@ -1522,7 +1523,14 @@ function openSetup(g, engine, quick){
  if(quick){startGame();if(view !== 'play') setupView();return;}
  setupView();scrollTo(0, 0);
 }
-function setupView(){setupView0();if(setup && setup.pmode === 'solo' && $('#lb-setup')) lbLoad(lbKey(setup), $('#lb-setup'));}
+function setupView(){setupView0();tplRowInit();if(setup && setup.pmode === 'solo' && $('#lb-setup')) lbLoad(lbKey(setup), $('#lb-setup'));}
+// Template row scrolls sideways; arrows appear only when it overflows, the chosen template is kept in view.
+function tplRowInit(){
+ const row = $('.tplrow'), nav = $('.tplnav');if(!row || !nav) return;
+ const cur = row.querySelector('[aria-current]');if(cur && cur.offsetLeft + cur.offsetWidth > row.clientWidth) row.scrollLeft = cur.offsetLeft - 8;
+ const upd = () => {const over = row.scrollWidth > row.clientWidth + 4;nav.hidden = !over;if(over){nav.children[0].disabled = row.scrollLeft < 4;nav.children[1].disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4;}};
+ row.addEventListener('scroll', upd, {passive:true});addEventListener('resize', upd);upd();
+}
 function setupView0(){
  view = 'setup';const s = setup, l = L(), seg = (key, vals, lab) => `<div class="seg" role="group">${vals.map(v => `<button data-set="${key}" data-v="${v}" aria-pressed="${String(s[key]) === String(v)}">${lab ? lab(v) : v}</button>`).join('')}</div>`;
  const nBoxes = s.size, nP = pupCount(s), nQ = nBoxes - nP, nI = s.game.items.length;
@@ -1531,7 +1539,7 @@ function setupView0(){
  <div class="gact">${isMine(s.game) ? `<button class="btn line" data-edit="${esc(s.game.id)}">${l.editContent}</button>${apiOn() ? `<button class="btn line" data-pubg="${esc(s.game.id)}">${s.game.pub ? l.pubUpdate : l.publish}</button>` : ''}` : ''}${s.game.pick && !isMine(s.game) ? `<button class="btn line" data-copy="${esc(s.game.id)}">${l.copy}</button>` : ''}<button class="btn line" data-preview="${esc(s.game.id)}">${pv().preview}</button><button class="btn" data-start>${l.play} ▶</button></div></div>
  <button class="sethint" data-tosettings><span aria-hidden="true">⚙️</span><span>${l.setHint}</span><span class="ar" aria-hidden="true">↓</span></button>
  <p class="err" id="err" role="alert"></p>
- <section class="panel"><h2>${l.tplSwitch}</h2><div class="eng-pick tplrow">${ENGINE_KEYS.map(k => {const ok = PLAYABLE[k](s.game);return `<button data-tplset="${k}" ${ok ? '' : 'disabled'} ${s.engine === k ? 'aria-current="true"' : ''}><div class="thumb">${THUMB[k]()}</div><b>${esc(l.eng[k][0])}</b>${ok ? '' : `<small>${esc(s.game.sent ? l.tplNeed[k] : l.needWords)}</small>`}</button>`;}).join('')}</div></section>
+ <section class="panel"><div class="tplhead"><h2>${l.tplSwitch}</h2><div class="tplnav" hidden><button class="btn line" data-tplscroll="-1" aria-label="${lang === 'id' ? 'Sebelumnya' : 'Previous'}">‹</button><button class="btn line" data-tplscroll="1" aria-label="${lang === 'id' ? 'Berikutnya' : 'Next'}">›</button></div></div><div class="eng-pick tplrow">${ENGINE_KEYS.map(k => {const ok = PLAYABLE[k](s.game);return `<button data-tplset="${k}" ${ok ? '' : 'disabled'} ${s.engine === k ? 'aria-current="true"' : ''}><div class="thumb">${THUMB[k]()}</div><b>${esc(l.eng[k][0])}</b>${ok ? '' : `<small>${esc(s.game.sent ? l.tplNeed[k] : l.needWords)}</small>`}</button>`;}).join('')}</div></section>
  <div id="setopts"></div>${soloSetup(s, seg)}${s.engine === 'blocks' ? bbSetup(s, seg) : ''}${s.pmode !== 'solo' ? `<section class="panel"><h2>${l.teamsH}</h2><div class="row"><span class="mute small">${l.nTeams}</span>${seg('n', [2, 3, 4])}</div>
  <p class="mute small" style="margin-top:10px">${l.iconP}</p><div class="teams">${[0, 1, 2, 3].slice(0, s.n).map(i => `<div class="team-in">${av(s.icons[i], i, 'button')}<input data-name="${i}" maxlength="18" aria-label="${teamName(i)}" value="${esc(s.names[i] || teamName(i))}"></div>`).join('')}</div></section>` : ''}
 ${s.engine === 'box' ? ` <section class="panel"><h2>${l.sizeH}</h2><p class="mute small" style="margin:-8px 0 12px">${l.sizeP}</p>${seg('size', [8, 16, 24])}<p class="mute small" style="margin-top:10px">${nI < nQ ? l.repeatNote(nI) : nI > nQ ? l.pickNote(nQ) : ''}</p></section>
@@ -2315,6 +2323,7 @@ app.addEventListener('click', e => {
  if(d.tab){lib.tab = d.tab;library();return;}
  if(d.pg !== undefined){libPage = +d.pg;results();$('#results').scrollIntoView({block:'start', behavior:'smooth'});return;}
  if(d.play){const g = findGame(d.play);if(g) openSetup(g, view === 'library' ? lib.game : '');return;}
+ if(d.tplscroll){const r = $('.tplrow');if(r) r.scrollBy({left:+d.tplscroll * r.clientWidth * .8, behavior:'smooth'});return;}
  if('tosettings' in d){$('#setopts')?.scrollIntoView({behavior:'smooth', block:'start'});return;}
  if(d.quick){const g = findGame(d.quick);if(g) openSetup(g, view === 'library' ? lib.game : '', true);return;}
  if(d.edit){const g = findGame(d.edit);if(g) needLogin(() => openEditor(g));return;}
