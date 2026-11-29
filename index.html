@@ -646,9 +646,9 @@ function atlasSrc(k){
 const bankSrc = k => k.startsWith('t/') ? atlasSrc(k) : `img/${k}.webp`;
 /* shared picture library (server): words list cached on the device, picture data fetched once and kept in Cache Storage */
 let LIBIMG = (store.get('imglib', {images:[]}).images || []), LIB_LOAD = {};
-async function loadImgLib(force){
+async function loadImgLib(maxAge = 10 * 60 * 1000){
  if(!BC_API) return;
- const c = store.get('imglib', {at:0});if(!force && Date.now() - (c.at || 0) < 10 * 60 * 1000) return;
+ const c = store.get('imglib', {at:0});if(Date.now() - (c.at || 0) < maxAge) return;
  try{const r = await fetch(BC_API + '?action=imglist').then(x => x.json());if(r.ok && Array.isArray(r.images)){LIBIMG = r.images;store.set('imglib', {at:Date.now(), images:r.images});IMGIDX = null;}}catch(e){}
 }
 function libSrc(id){
@@ -1265,7 +1265,7 @@ async function fitPic(src){
 }
 function picker(i){
  const l = L(), it = draft.items[i];let q = (readForm(), it.ans || it.prompt || '').slice(0, 40);
- if(apiOn()) loadImgLib().then(() => {if($('#pk-q')) grid();});
+ if(apiOn()) loadImgLib(30 * 1000).then(() => {if($('#pk-q')) grid();});
  dialog(`<div class="row"><h3 style="flex:1">${l.addImg}</h3><button class="btn line" data-pk="close">${l.close}</button></div>
  <div class="row" style="gap:8px;margin-top:12px"><input id="pk-q" type="search" placeholder="${l.imgSearch}" value="${esc(q)}" style="flex:1;min-width:160px"><label class="btn soft" style="display:inline-flex;align-items:center;margin:0;font-size:15px;color:var(--blue-ink)">⬆ ${l.imgUp}<input type="file" accept="image/*" id="f-up" hidden></label></div>
  <div class="ipk" id="pk-grid"></div>
@@ -1346,7 +1346,7 @@ async function doPublish(){
    if(!r.ok){msg.textContent = l.imgErr[r.error] || l.pubErr[r.error] || l.pubErr.server;btn.textContent = upd0() ? l.pubUpdate : l.publish;delete btn.dataset.busy;btn.disabled = false;return;}
    await keepLib(r.id, data);it.img = 'lib:' + r.id;
   }
-  IMGIDX = null;loadImgLib(true);
+  IMGIDX = null;loadImgLib(0);
  }
  const g = cleaned(), upd = !!draft.pub;
  btn.disabled = true;btn.dataset.busy = '1';btn.textContent = l.pubWait;msg.textContent = '';
