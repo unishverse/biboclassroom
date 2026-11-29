@@ -471,6 +471,18 @@ button.brick{cursor:grab}button.brick:hover{filter:brightness(1.06);transform:tr
 .brick.ghost{cursor:grabbing;transform:rotate(-3deg) scale(1.05);box-shadow:0 1.5cqh 2cqh rgba(0,0,0,.25)}
 .bb-msg{text-align:center;font-size:3cqh;font-weight:700;margin:-.6cqh 0 0}.bb-msg.ok{color:var(--good)}.bb-msg.no{color:var(--bad)}
 #bbclock.low{background:var(--bad);color:#fff}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqh 1cqw;width:100%}
+.choices .btn{min-height:0;height:7.4cqh;font-size:2.8cqh;justify-content:center;border-radius:1.6cqh}
+.choices .btn kbd{font:inherit;font-size:1.6cqh;opacity:.55;margin-left:.6cqw}
+.choices .btn.good,.typer input.good{background:var(--good);color:#fff;border-color:var(--good)}.choices .btn.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.sofb{text-align:center;font-weight:700;font-size:2.8cqh;margin:.6cqh 0 0}.sofb.ok{color:var(--good)}.sofb.no{color:var(--bad)}
+#soloclock.low{background:var(--bad);color:#fff}.pbar .chip{font-size:2.2cqh;white-space:nowrap}
+.lbform{display:flex;gap:1cqw;justify-content:center;margin-top:1.4cqh}.lbform input{font:inherit;font-size:2.4cqh;height:6cqh;padding:0 1.4cqw;border:2px solid var(--line);border-radius:1.4cqh;width:22cqw;background:var(--card);color:var(--ink)}
+.lbform .btn{min-height:0;height:6cqh;font-size:2.2cqh}.lbmsg{text-align:center;font-size:2cqh;color:var(--mute);min-height:2.4cqh;margin:.6cqh 0}
+.lbbox .lb{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:lb}
+.lb li{display:flex;align-items:baseline;gap:10px;border:1px solid var(--line);border-radius:10px;padding:6px 12px;counter-increment:lb}
+.lb li::before{content:counter(lb);color:var(--mute);min-width:1.4em;font-weight:600}.lb li span{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb li small{color:var(--mute)}
+.rcard .lbbox{max-height:22cqh;overflow:auto;width:44cqw;margin:0 auto}.rcard .lb li{padding:.4cqh 1cqw;font-size:2cqh}
 .rank.bbres{gap:.6cqh;width:44cqw}.rank.bbres div{padding:.4cqh 1.4cqw;font-size:2.2cqh}.rank.bbres b{font-size:2.6cqh}
 .rcard.bbend>img{height:11cqh;width:auto}.rcard.bbend h2{margin:.6cqh 0 1cqh}
 .bb-work{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2.4cqh;min-height:0}
@@ -734,7 +746,7 @@ function devId(){
 async function api(action, p){
  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 15000);
  try{
-  const r = action === 'list' ? await fetch(BC_API + '?action=list', {signal:ctrl.signal})
+  const r = action === 'list' ? await fetch(BC_API + '?action=list', {signal:ctrl.signal}) : action === 'scores' ? await fetch(BC_API + '?action=scores&key=' + encodeURIComponent(p.key), {signal:ctrl.signal})
    : await fetch(BC_API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({...p, action, deviceId:devId(), token:sess()?.token}), signal:ctrl.signal});
   const j = await r.json();
   if(j && j.error === 'auth') store.set('sess', null);
@@ -1492,10 +1504,11 @@ function patchMine(id, patch){
 function openSetup(g, engine){
  const mine = isMine(g), prev = mine && g.setup ? g.setup : store.get('setup', {});
  engine = [engine, g.engine, ...ENGINE_KEYS].find(k => k && PLAYABLE[k] && PLAYABLE[k](g)) || 'box';
- setup = {game:g, engine, tw:[6, 9, 12].includes(prev.tw) ? prev.tw : 6, pools:[3, 4].includes(prev.pools) ? prev.pools : 3, theme:['garden','forest','beach'].includes(prev.theme) ? prev.theme : 'garden', msize:['s','m','l'].includes(prev.msize) ? prev.msize : 'm', dice:[4, 6, 12].includes(prev.dice) ? prev.dice : 6, hr:[4, 6, 8].includes(prev.hr) ? prev.hr : 6, tiles:{tunnel:true, bounce:true, mud:true, chest:true, ...(prev.tiles || {})}, sr:[4, 6, 8].includes(prev.sr) ? prev.sr : 4, poolShuf:prev.poolShuf ?? true, jumps:{cannon:true, bouncy:true, floaty:true, double:true, ...(prev.jumps || {})}, kr:[1, 2, 3].includes(prev.kr) ? prev.kr : 1, typing:prev.typing ?? true, n:prev.n || 2, names:Array.isArray(prev.names) ? prev.names : [], icons:Array.isArray(prev.icons) ? prev.icons : [], size:[8, 16, 24].includes(prev.size) ? prev.size : 16, pups:{...Object.fromEntries(CARD_KEYS.map(k => [k, true])), ...(prev.pups || {})}, peek:!!prev.peek, timer:prev.timer || 0, shuffle:prev.shuffle ?? true, bmode:['team','class','solo'].includes(prev.bmode) ? prev.bmode : 'team', bn:[6, 10, 0].includes(prev.bn) ? prev.bn : 10, btime:[0, 60, 120, 180, 300].includes(prev.btime) ? prev.btime : 120};
+ setup = {game:g, engine, tw:[6, 9, 12].includes(prev.tw) ? prev.tw : 6, pools:[3, 4].includes(prev.pools) ? prev.pools : 3, theme:['garden','forest','beach'].includes(prev.theme) ? prev.theme : 'garden', msize:['s','m','l'].includes(prev.msize) ? prev.msize : 'm', dice:[4, 6, 12].includes(prev.dice) ? prev.dice : 6, hr:[4, 6, 8].includes(prev.hr) ? prev.hr : 6, tiles:{tunnel:true, bounce:true, mud:true, chest:true, ...(prev.tiles || {})}, sr:[4, 6, 8].includes(prev.sr) ? prev.sr : 4, poolShuf:prev.poolShuf ?? true, jumps:{cannon:true, bouncy:true, floaty:true, double:true, ...(prev.jumps || {})}, kr:[1, 2, 3].includes(prev.kr) ? prev.kr : 1, typing:prev.typing ?? true, n:prev.n || 2, names:Array.isArray(prev.names) ? prev.names : [], icons:Array.isArray(prev.icons) ? prev.icons : [], size:[8, 16, 24].includes(prev.size) ? prev.size : 16, pups:{...Object.fromEntries(CARD_KEYS.map(k => [k, true])), ...(prev.pups || {})}, peek:!!prev.peek, timer:prev.timer || 0, shuffle:prev.shuffle ?? true, pmode:prev.pmode === 'solo' || prev.bmode === 'solo' ? 'solo' : 'team', ptime:[0, 60, 120, 180, 300].includes(prev.ptime) ? prev.ptime : [0, 60, 120, 180, 300].includes(prev.btime) ? prev.btime : 120, pans:prev.pans === 'type' ? 'type' : 'choice', bn:[6, 10, 0].includes(prev.bn) ? prev.bn : 10};
  setupView();scrollTo(0, 0);
 }
-function setupView(){
+function setupView(){setupView0();if(setup && setup.pmode === 'solo' && $('#lb-setup')) lbLoad(lbKey(setup), $('#lb-setup'));}
+function setupView0(){
  view = 'setup';const s = setup, l = L(), seg = (key, vals, lab) => `<div class="seg" role="group">${vals.map(v => `<button data-set="${key}" data-v="${v}" aria-pressed="${String(s[key]) === String(v)}">${lab ? lab(v) : v}</button>`).join('')}</div>`;
  const nBoxes = s.size, nP = pupCount(s), nQ = nBoxes - nP, nI = s.game.items.length;
  app.innerHTML = nav() + `<main class="wrap page" style="max-width:960px"><button class="link" data-back style="padding-left:0">← ${l.back}</button>
@@ -1503,7 +1516,7 @@ function setupView(){
  <div class="gact">${isMine(s.game) ? `<button class="btn line" data-edit="${esc(s.game.id)}">${l.editContent}</button>${apiOn() ? `<button class="btn line" data-pubg="${esc(s.game.id)}">${s.game.pub ? l.pubUpdate : l.publish}</button>` : ''}` : ''}${s.game.pick && !isMine(s.game) ? `<button class="btn line" data-copy="${esc(s.game.id)}">${l.copy}</button>` : ''}<button class="btn line" data-preview="${esc(s.game.id)}">${pv().preview}</button><button class="btn" data-start>${l.play} ▶</button></div></div>
  <p class="err" id="err" role="alert"></p>
  <section class="panel"><h2>${l.tplSwitch}</h2><div class="eng-pick tplrow">${ENGINE_KEYS.map(k => {const ok = PLAYABLE[k](s.game);return `<button data-tplset="${k}" ${ok ? '' : 'disabled'} ${s.engine === k ? 'aria-current="true"' : ''}><div class="thumb">${THUMB[k]()}</div><b>${esc(l.eng[k][0])}</b>${ok ? '' : `<small>${esc(s.game.sent ? l.tplNeed[k] : l.needWords)}</small>`}</button>`;}).join('')}</div></section>
- ${s.engine === 'blocks' ? bbSetup(s, seg) : ''}${s.engine !== 'blocks' || s.bmode === 'team' ? `<section class="panel"><h2>${l.teamsH}</h2><div class="row"><span class="mute small">${l.nTeams}</span>${seg('n', [2, 3, 4])}</div>
+ ${soloSetup(s, seg)}${s.engine === 'blocks' ? bbSetup(s, seg) : ''}${s.pmode !== 'solo' ? `<section class="panel"><h2>${l.teamsH}</h2><div class="row"><span class="mute small">${l.nTeams}</span>${seg('n', [2, 3, 4])}</div>
  <p class="mute small" style="margin-top:10px">${l.iconP}</p><div class="teams">${[0, 1, 2, 3].slice(0, s.n).map(i => `<div class="team-in">${av(s.icons[i], i, 'button')}<input data-name="${i}" maxlength="18" aria-label="${teamName(i)}" value="${esc(s.names[i] || teamName(i))}"></div>`).join('')}</div></section>` : ''}
 ${s.engine === 'box' ? ` <section class="panel"><h2>${l.sizeH}</h2><p class="mute small" style="margin:-8px 0 12px">${l.sizeP}</p>${seg('size', [8, 16, 24])}<p class="mute small" style="margin-top:10px">${nI < nQ ? l.repeatNote(nI) : nI > nQ ? l.pickNote(nQ) : ''}</p></section>
  <section class="panel"><h2>${l.pupH}</h2><p class="mute small">${l.pupP(nP)}</p><div class="pupl">${CARD_KEYS.map(k => `<button class="pup" role="switch" aria-checked="${!!s.pups[k]}" data-pup="${k}"><span class="ic">${CARD_ART[k]}</span><span><b>${esc(l.cards[k][0])}</b><small>${esc(l.cards[k][1])}</small></span><span class="sw" aria-hidden="true"></span></button>`).join('')}</div></section>
@@ -1526,9 +1539,17 @@ const pupCount = s => CARD_KEYS.some(k => s.pups[k]) ? {8:2, 16:4, 24:6}[s.size]
 let G = null, rotateOk = false;
 function startGame(){
  const s = setup;keepNames();
- const prefs = {theme:s.theme, msize:s.msize, dice:s.dice, hr:s.hr, tiles:s.tiles, pools:s.pools, sr:s.sr, poolShuf:s.poolShuf, jumps:s.jumps, tw:s.tw, kr:s.kr, typing:s.typing, n:s.n, names:s.names, icons:s.icons, size:s.size, pups:s.pups, peek:s.peek, timer:s.timer, shuffle:s.shuffle, bmode:s.bmode, bn:s.bn, btime:s.btime};
+ const prefs = {theme:s.theme, msize:s.msize, dice:s.dice, hr:s.hr, tiles:s.tiles, pools:s.pools, sr:s.sr, poolShuf:s.poolShuf, jumps:s.jumps, tw:s.tw, kr:s.kr, typing:s.typing, n:s.n, names:s.names, icons:s.icons, size:s.size, pups:s.pups, peek:s.peek, timer:s.timer, shuffle:s.shuffle, pmode:s.pmode, ptime:s.ptime, pans:s.pans, bn:s.bn};
  store.set('setup', prefs);
  if(isMine(s.game)){const g = patchMine(s.game.id, {engine:s.engine, setup:prefs});if(g) s.game = {...g};}
+ if(s.pmode === 'solo'){
+  if(!soloOk(s.game, s.engine)){toast(so().noSolo);return;}
+  const run = {...s, n:1, names:[so().you], game:{...s.game, items:['box', 'splash', 'hunt'].includes(s.engine) ? ansItems(s.game) : s.game.items}, pups:CARD_KEYS.reduce((a, k) => ({...a, [k]:s.pups[k]}), {}), typing:true};
+  startEngine(run);if(G && G.solo) soloStart();return;
+ }
+ startEngine(s);
+}
+function startEngine(s){
  if(s.engine === 'splash') return startSplash(s);
  if(s.engine === 'hunt') return startHunt(s);
  if(s.engine === 'blocks') return startBlocks(s);
@@ -1543,14 +1564,14 @@ function startGame(){
  G = {...baseG(s), tiles:items, open:items.map(() => null), peek:s.peek, timer:s.timer, keys:['teams','open','turn'], render:board};
  view = 'play';document.body.classList.add('playing');board();
 }
-const baseG = s => ({title:s.game.title, teams:[0, 1, 2, 3].slice(0, s.n).map(i => ({i, icon:s.icons[i] || 'letter', c:TCOL[i], name:s.names[i] || teamName(i), score:0, dbl:false})), turn:0, hist:[], pose:'wave', msg:''});
+const baseG = s => ({...(s.pmode === 'solo' ? soloBase(s) : {}), title:s.game.title, teams:[0, 1, 2, 3].slice(0, s.n).map(i => ({i, icon:s.icons[i] || 'letter', c:TCOL[i], name:s.names[i] || teamName(i), score:0, dbl:false})), turn:0, hist:[], pose:'wave', msg:''});
 const snap = () => G.hist.push(JSON.stringify(Object.fromEntries(G.keys.map(k => [k, G[k]]))));
 function undo(){const h = G.hist.pop();if(!h) return;Object.assign(G, JSON.parse(h));G.pose = 'think';G.msg = '';G.render();}
 const cols = n => n <= 16 ? 4 : 6;
 function shell(main){
  const l = L(), cur = G.teams[G.turn];
  return `<div id="play"><div class="stage16" id="stage">
- <div class="pbar"><h2>${esc(G.title)}</h2><button data-undo ${G.hist.length ? '' : 'disabled'}>↶ ${l.undo}</button><button data-snd>${soundOn ? '🔔' : '🔕'} ${l.sound}</button><button data-fs>⛶ ${l.fs}</button><button data-exit>✕ ${l.exit}</button></div>
+ <div class="pbar"><h2>${esc(G.title)}</h2>${soloHud()}<button data-undo ${G.hist.length && !G.solo ? '' : 'disabled'}>↶ ${l.undo}</button><button data-snd>${soundOn ? '🔔' : '🔕'} ${l.sound}</button><button data-fs>⛶ ${l.fs}</button><button data-exit>✕ ${l.exit}</button></div>
  ${main}
  <aside class="host"><img src="${POSE[G.pose] || POSE.wave}" alt="Bibo" style="transform:scaleX(-1)"><div class="turn" style="color:${cur.c}">${esc(G.label || l.turn(cur.name))}</div><div class="hint">${esc(G.msg || G.hint || l.pickNum)}</div></aside>
  ${G.noTeams ? '' : `<div class="tbar" style="--n:${G.teams.length}">`}${(G.noTeams ? [] : G.teams).map((tm, i) => `<div class="tscore ${i === G.turn ? 'on' : ''}">${av(tm.icon, tm.i)}<div><div class="nm">${esc(tm.name)}</div><div class="sc">${tm.score}</div></div>
@@ -1592,6 +1613,7 @@ function revealTile(i){
  <div class="ract"><button class="btn line" data-r="skip">${l.skip}<kbd>Esc</kbd></button>${it.hint ? `<button class="btn soft" data-r="hint">${l.hint}<kbd>H</kbd></button>` : ''}${it.ans ? `<button class="btn sun" data-r="reveal">${l.reveal}<kbd>Space</kbd></button>` : ''}<button class="btn bad" data-r="wrong">✗ ${l.wrong}<kbd>X</kbd></button><button class="btn good" data-r="correct">✓ ${l.correct}<kbd>C</kbd></button></div></div>`,
  e => {const cv = e.target.closest('[data-cv]');if(cv){cv.classList.add('gone');covered--;$('#pts').textContent = ptsNow() + ' ' + l.pts;return;}act(e.target.closest('[data-r]')?.dataset.r);},
  k => act({Escape:'skip', ' ':'reveal', Enter:'reveal', h:'hint', H:'hint', x:'wrong', X:'wrong', c:'correct', C:'correct'}[k]));
+ if(G.solo) soloAsk(it, act);
  G.pose = 'think';
  if(G.timer){let left = G.timer;const bar = $('#tm i');timerId = setInterval(() => {left--;bar.style.width = Math.max(0, left / G.timer * 100) + '%';if(left <= 0){stopTimer();$('#tm')?.classList.add('up');beep('bad');toast(l.timeUp);}}, 1000);}
  function act(r){
@@ -1607,6 +1629,7 @@ function revealTile(i){
  }
 }
 function cardView(i){
+ if(G.solo){const p = 5 * (1 + Math.floor(Math.random() * 5)), name = L().cards[G.tiles[i].card][0];beep('card');G.teams[0].score += p;G.open[i] = name;G.pose = 'jump';G.msg = so().bonusCard(p);toast(name + ' · ' + so().bonusCard(p));next(true);return;}
  const l = L(), key = G.tiles[i].card, [name, desc] = l.cards[key], tm = G.teams[G.turn], others = G.teams.map((x, k) => k).filter(k => k !== G.turn);
  const needsPick = key === 'heart' || key === 'magnet', amt = 5 * (1 + Math.floor(Math.random() * 5));beep('card');
  const big = key === 'gift' ? `+${amt}` : key === 'oops' ? `−${amt}` : key === 'gold' ? '+50' : key === 'star' ? '×2' : '';
@@ -1636,6 +1659,7 @@ function next(stay){
  board();
 }
 function winner(){
+ if(G && G.solo) return soloEnd(false);
  const l = L(), rank = G.teams.slice().sort((a, b) => b.score - a.score), tie = rank.length > 1 && rank[0].score === rank[1].score;
  beep('win');
  overlay(`<div class="rcard win" role="dialog" aria-modal="true"><img src="${POSE.jump}" alt="Bibo"><h2>${esc(tie ? l.tie : l.winner(rank[0].name))}</h2>
@@ -1648,7 +1672,7 @@ function confetti(){
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const cf = document.createElement('div');cf.className = 'confetti';const cs = ['#ffc93c', '#277bc0', '#22945a', '#e8742f'];
   cf.innerHTML = Array.from({length:60}, (_, k) => `<i style="left:${Math.random() * 100}%;background:${cs[k % 4]};animation-delay:${Math.random() * 1.2}s"></i>`).join('');document.body.append(cf);setTimeout(() => cf.remove(), 4200);}
 }
-function leavePlay(){stopTimer();clearInterval(bbTick);onKey = null;try{speechSynthesis.cancel();}catch(e){}try{if(document.fullscreenElement) document.exitFullscreen();}catch(e){}G = null;document.body.classList.remove('playing');}
+function leavePlay(){stopTimer();clearInterval(soloTick);onKey = null;try{speechSynthesis.cancel();}catch(e){}try{if(document.fullscreenElement) document.exitFullscreen();}catch(e){}G = null;document.body.classList.remove('playing');}
 
 
 
@@ -1671,34 +1695,20 @@ const bb = () => BB[lang];
 const BB_COL = ['#e8473f', '#277bc0', '#ffc93c', '#2f9e6e', '#e8742f', '#7b5cc4'];
 const bbInk = c => c === '#ffc93c' ? '#141821' : '#fff';
 const brickH = (w, c, attrs, tag) => `<${tag || 'span'} class="brick" style="--c:${c};color:${bbInk(c)}" ${attrs || ''}>${esc(w)}</${tag || 'span'}>`;
-let bbTick = null, bbDrag = null, bbNoClick = false;
+let bbDrag = null, bbNoClick = false;
 const fmtT = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-const bbElapsed = () => Math.floor((Date.now() - G.t0) / 1000);
-const bbSecs = () => G.limit ? Math.max(0, G.limit - bbElapsed()) : bbElapsed();
 const bbFresh = it => {
  const words = it.prompt.split(' ');let order = shuffle(words.map((_, k) => k));
  for(let n = 0;words.length > 1 && order.every((v, k) => words[v] === words[k]) && n < 12;n++) order = shuffle(order);
  return {words, pile:order, placed:[], done:0};
 };
 function startBlocks(s){
- const b = bb(), mode = ['team', 'class', 'solo'].includes(s.bmode) ? s.bmode : 'team';
+ const b = bb(), mode = s.pmode === 'solo' ? 'solo' : 'team';
  let list = sentItems(s.game).map(it => ({...it, prompt:it.prompt.trim().replace(/\s+/g, ' ')}));
  if(s.shuffle) list = shuffle(list);
  if(s.bn) list = list.slice(0, s.bn);
- const base = baseG(s);
- if(mode !== 'team') base.teams = [{i:0, icon:'letter', c:TCOL[0], name:mode === 'solo' ? b.you : b.cls, score:0}];
- G = {...base, eng:'blocks', mode, gid:s.game.id, list, i:0, st:bbFresh(list[0]), right:0, step:mode === 'solo' ? 10 : 1, noTeams:mode !== 'team', label:mode === 'team' ? '' : mode === 'solo' ? b.solo : b.practice,
-  hint:b.tapHint, timer:mode === 'team' ? s.timer : 0, keys:['teams', 'turn', 'i', 'st', 'right'], render:bbView};
- if(mode === 'solo'){G.limit = s.btime || 0;G.t0 = Date.now();bbClock();}
+ G = {...baseG(s), eng:'blocks', mode, list, i:0, st:bbFresh(list[0]), right:0, step:mode === 'solo' ? 10 : 1, hint:b.tapHint, timer:mode === 'team' ? s.timer : 0, keys:['teams', 'turn', 'i', 'st', 'right'], render:bbView};
  view = 'play';document.body.classList.add('playing');G.render();bbTurnTimer();
-}
-function bbClock(){
- clearInterval(bbTick);
- bbTick = setInterval(() => {
-  if(!G || G.eng !== 'blocks'){clearInterval(bbTick);return;}
-  const left = bbSecs(), el = $('#bbclock');if(el){el.textContent = '⏱ ' + fmtT(left);el.classList.toggle('low', !!G.limit && left <= 10);}
-  if(G.limit && left <= 0 && !G.over){clearInterval(bbTick);beep('bad');toast(bb().timeUp);bbEnd(true);}
- }, 1000);
 }
 function bbTurnTimer(){
  stopTimer();if(!G.timer || G.st.done) return;
@@ -1706,20 +1716,19 @@ function bbTurnTimer(){
  timerId = setInterval(() => {left--;const bar = $('#tm i');if(bar) bar.style.width = Math.max(0, left / G.timer * 100) + '%';if(left <= 0){stopTimer();$('#tm')?.classList.add('up');beep('bad');toast(L().timeUp);}}, 1000);
 }
 function bbView(){
- const b = bb(), l = L(), it = G.list[G.i], st = G.st, src = imgOf(it), solo = G.mode === 'solo', last = G.i + 1 >= G.list.length;
+ const b = bb(), l = L(), it = G.list[G.i], st = G.st, src = imgOf(it), last = G.i + 1 >= G.list.length;
  const col = k => BB_COL[(k * 5 + G.i * 2) % BB_COL.length];
  const placed = st.done === 2 ? st.words.map((w, k) => brickH(w, col(k), 'data-k="' + k + '"')).join('') : st.placed.map(k => brickH(st.words[k], col(k), `type="button" data-bb-u="${k}"`, 'button')).join('');
  const slots = st.done === 2 ? '' : '<span class="slot"></span>'.repeat(st.words.length - st.placed.length);
  const towers = G.mode === 'team' ? `<div class="bb-towers" aria-hidden="true">${G.teams.map((tm, i) => `<div class="tw ${i === G.turn && !st.done ? 'on' : ''}"><div class="stack">${Array.from({length:Math.min(tm.score, 10)}, (_, k) => `<i style="--c:${BB_COL[(k + i) % BB_COL.length]}"></i>`).join('')}</div>${av(tm.icon, tm.i)}</div>`).join('')}</div>` : '';
- app.innerHTML = shell(`<section class="wg bb ${st.done === 1 ? 'ok' : st.done === 2 ? 'no' : ''}"><div class="top"><span class="chip blue">${esc(l.eng.blocks[0])}</span><span class="chip">${b.sentOf(G.i + 1, G.list.length)}</span>
-  ${solo ? `<span class="chip sun" id="bbclock">⏱ ${fmtT(bbSecs())}</span><span class="chip" id="bbscore">${b.score}: ${G.teams[0].score}</span>` : ''}</div>
+ app.innerHTML = shell(`<section class="wg bb ${st.done === 1 ? 'ok' : st.done === 2 ? 'no' : ''}"><div class="top"><span class="chip blue">${esc(l.eng.blocks[0])}</span><span class="chip">${b.sentOf(G.i + 1, G.list.length)}</span></div>
  <div class="bb-mid">${src ? `<img class="bb-pic" src="${esc(src)}" alt="">` : ''}${it.hint ? `<div class="bb-cue"><span class="who">${b.bibo}</span>${esc(it.hint)}</div>` : ''}${towers}</div>
- <div class="bb-work">${st.done === 2 ? `<p class="bb-msg no">${G.mode !== 'class' ? '✗ ' + b.wrong + ' ' : ''}${b.answerIs}:</p>` : st.done === 1 ? `<p class="bb-msg ok">✓ ${b.right}</p>` : ''}
+ <div class="bb-work">${st.done === 2 ? `<p class="bb-msg no">✗ ${b.wrong} ${b.answerIs}:</p>` : st.done === 1 ? `<p class="bb-msg ok">✓ ${b.right}</p>` : ''}
  <div class="plate ${st.done ? 'set' : ''}" id="plate" aria-label="${b.plate}">${placed}${slots}</div>
  <div class="pile" id="pile">${st.done ? '' : st.pile.map(k => brickH(st.words[k], col(k), `type="button" data-bb-p="${k}"`, 'button')).join('')}</div></div>
  ${G.timer && !st.done ? `<div class="timer" id="tm"><i style="width:100%"></i></div>` : ''}
  <div class="acts">${st.done ? `<button class="btn" data-bb-next>${last ? '🏁 ' + b.finish : b.next + ' ▶'}<kbd>Enter</kbd></button>`
-  : `<button class="btn line" data-bb-clear ${st.placed.length ? '' : 'disabled'}>↺ ${b.clear}</button>${G.mode === 'class' ? `<button class="btn line" data-bb-show>${b.show}</button>` : ''}<button class="btn good" data-bb-check ${st.placed.length === st.words.length ? '' : 'disabled'}>✓ ${b.check}<kbd>Enter</kbd></button>`}</div></section>`);
+  : `<button class="btn line" data-bb-clear ${st.placed.length ? '' : 'disabled'}>↺ ${b.clear}</button><button class="btn good" data-bb-check ${st.placed.length === st.words.length ? '' : 'disabled'}>✓ ${b.check}<kbd>Enter</kbd></button>`}</div></section>`);
  onKey = k => {
   if(k === 'Enter') bbAct(G.st.done ? 'next' : 'check');
   else if(k === 'Backspace') bbAct('back');
@@ -1746,36 +1755,21 @@ function bbAct(a, x, at){
  }
  if(a === 'back'){if(!st.placed.length) return;st.pile.push(st.placed.pop());G.render();return;}
  if(a === 'clear'){st.pile.push(...st.placed);st.placed = [];G.msg = '';G.render();return;}
- if(a === 'show'){if(G.mode !== 'class') return;st.done = 2;G.pose = 'point';G.msg = '';G.render();return;}
  if(a === 'check'){
   if(st.placed.length < st.words.length){toast(b.fillAll);return;}
   const ok = st.placed.map(k => st.words[k]).join(' ') === st.words.join(' ');
-  if(G.mode === 'class'){
-   if(ok){st.done = 1;G.right++;G.pose = 'clap';G.msg = b.right;beep('good');G.render();}
-   else {G.pose = 'think';G.msg = b.tryAgain;beep('bad');G.render();$('#plate')?.classList.add('shake');}
-   return;
-  }
   if(G.mode === 'team') snap();
   stopTimer();const tm = G.teams[G.turn];
+  if(G.solo) G.asked++;
   if(ok){tm.score += G.step;G.right++;st.done = 1;G.pose = 'clap';G.msg = G.mode === 'team' ? l.ptsFor(tm.name, G.step) : b.right;beep('good');}
   else {st.done = 2;G.pose = 'wow';G.msg = b.wrong;beep('bad');}
   G.render();
  }
 }
 function bbEnd(timeUp){
- clearInterval(bbTick);stopTimer();
- if(G.mode === 'team'){G.render();setTimeout(winner, 200);return;}
- G.over = true;
- const b = bb(), l = L(), n = G.list.length, solo = G.mode === 'solo', used = solo ? bbElapsed() : 0;
- const bonus = solo && G.limit && !timeUp ? Math.max(0, G.limit - used) : 0, score = G.teams[0].score + bonus;
- let best = 0, newBest = false;
- if(solo){const all = store.get('best', {}), k = G.gid + '|' + G.limit;best = all[k] || 0;if(score > best){newBest = best > 0;all[k] = score;store.set('best', all);best = score;}}
- beep('win');
- overlay(`<div class="rcard win bbend" role="dialog" aria-modal="true"><img src="${POSE.jump}" alt="Bibo"><h2>${esc(timeUp ? b.timeUp : b.endH)}</h2>
- <div class="rank bbres"><div>${b.endP(G.right, n)}</div>${solo ? `<div>${b.time}<b>${fmtT(used)}</b></div>${bonus ? `<div>${b.bonus}<b>+${bonus}</b></div>` : ''}<div>${b.score}<b style="color:var(--blue)">${score}</b></div><div>${newBest ? '🏆 ' + b.newBest : b.best}<b>${best}</b></div>` : ''}</div>
- <div class="ract"><button class="btn line" data-w="done">${l.done}</button><button class="btn" data-w="again">${l.again}</button></div><p class="dn"><span>${l.tipWin}</span>${tipLink('tipbtn')}</p></div>`,
- e => {const w = e.target.closest('[data-w]')?.dataset.w;if(!w) return;closeOverlay();leavePlay();if(w === 'again') openSetup(setup.game, setup.engine);else setupView();});
- confetti();
+ stopTimer();
+ if(G.solo) return soloEnd(timeUp);
+ G.render();setTimeout(winner, 200);
 }
 /* drag a brick: from the pile onto the plate (at a position), within the plate, or back off the plate */
 addEventListener('pointerdown', e => {
@@ -1809,10 +1803,117 @@ const bbDrop = e => {
 addEventListener('pointerup', bbDrop);addEventListener('pointercancel', bbDrop);
 function bbSetup(s, seg){
  const b = bb(), l = L(), n = sentItems(s.game).length;
- return `<section class="panel"><h2>${b.modeH}</h2>${seg('bmode', ['team', 'class', 'solo'], v => b.modes[v])}<p class="mute small" style="margin-top:10px">${esc(b.modeP[s.bmode])}</p></section>
- <section class="panel opts"><div><h3>${b.countH}</h3><p>${b.countP} (${n} ${b.sentences})</p>${seg('bn', [6, 10, 0], v => v ? v : b.all)}</div>
- ${s.bmode === 'solo' ? `<div><h3>${b.clockH}</h3><p>${b.clockP}</p>${seg('btime', [60, 120, 180, 300, 0], v => v ? b.min(v / 60) : b.up)}</div>` : s.bmode === 'team' ? `<div><h3>${l.timerH}</h3><p>${b.timerP}</p>${seg('timer', [0, 15, 30, 60], v => v ? v + ' s' : l.off)}</div>` : ''}
+ return `<section class="panel opts"><div><h3>${b.countH}</h3><p>${b.countP} (${n} ${b.sentences})</p>${seg('bn', [6, 10, 0], v => v ? v : b.all)}</div>
+ ${s.pmode !== 'solo' ? `<div><h3>${l.timerH}</h3><p>${b.timerP}</p>${seg('timer', [0, 15, 30, 60], v => v ? v + ' s' : l.off)}</div>` : ''}
  <div><h3>${b.shufH}</h3><p>${b.shufP}</p>${seg('shuffle', [true, false], v => v ? l.on : l.off)}</div></section>`;
+}
+
+/* ---------- Single player for every game: clock, score, self-checked answers, end card, leaderboard ---------- */
+const SOLO = {
+ en:{modeH:'Mode', modes:{team:'Teams', solo:'Single'}, modeP:{team:'Teams take turns; the teacher marks answers right or wrong.', solo:'One player against the clock. Answers are checked automatically, scores go to the leaderboard.'},
+  clockH:'Time limit', clockP:'Count down, or count up with no limit.', up:'Count up', min:m => m + ' min', ansH:'How to answer', ansP:'Pick from 4 choices, or type the answer.', ans:{choice:'Multiple choice', type:'Type it'},
+  noSolo:'This game has no answers to check, so Single mode is not available.', you:'You', label:'Your game', score:'Score', best:'Best on this device', newBest:'New best!', endH:'Well played!', timeUp:'Time’s up!',
+  endP:(c, n) => `${c} of ${n} right`, rightL:'Right answers', time:'Time', bonus:'Time bonus', typeIt:'Type the answer', check:'Check', right:'Right!', wrong:'Not quite. The answer is', bonusCard:p => `Bonus +${p}`,
+  lbH:'Leaderboard', lbName:'Your name', lbAdd:'Add to leaderboard', lbEmpty:'No scores yet. Be the first!', lbLoad:'Loading…', lbOff:'The leaderboard is offline right now.', lbDone:r => `Added! You are number ${r}.`,
+  lbErr:{name:'Type your name.', badword:'Please use another name.', rate:'Too many scores from this device today.', format:'This score can’t be added.'}},
+ id:{modeH:'Mode', modes:{team:'Tim', solo:'Single'}, modeP:{team:'Tim bergiliran; guru menandai jawaban benar atau salah.', solo:'Satu pemain melawan waktu. Jawaban dicek otomatis, skor masuk papan skor.'},
+  clockH:'Batas waktu', clockP:'Hitung mundur, atau hitung maju tanpa batas.', up:'Hitung maju', min:m => m + ' menit', ansH:'Cara menjawab', ansP:'Pilih dari 4 jawaban, atau ketik jawabannya.', ans:{choice:'Pilihan ganda', type:'Ketik'},
+  noSolo:'Game ini tidak punya jawaban untuk dicek, jadi mode Single tidak tersedia.', you:'Kamu', label:'Giliranmu', score:'Skor', best:'Terbaik di perangkat ini', newBest:'Rekor baru!', endH:'Hebat!', timeUp:'Waktu habis!',
+  endP:(c, n) => `${c} dari ${n} benar`, rightL:'Jawaban benar', time:'Waktu', bonus:'Bonus waktu', typeIt:'Ketik jawabannya', check:'Cek', right:'Benar!', wrong:'Belum tepat. Jawabannya', bonusCard:p => `Bonus +${p}`,
+  lbH:'Papan skor', lbName:'Namamu', lbAdd:'Masukkan ke papan skor', lbEmpty:'Belum ada skor. Jadilah yang pertama!', lbLoad:'Memuat…', lbOff:'Papan skor sedang tidak bisa dibuka.', lbDone:r => `Masuk! Kamu peringkat ${r}.`,
+  lbErr:{name:'Ketik namamu.', badword:'Pakai nama lain, ya.', rate:'Terlalu banyak skor dari perangkat ini hari ini.', format:'Skor ini tidak bisa dimasukkan.'}}
+};
+const so = () => SOLO[lang];
+const PICK_ENGINES = ['box', 'splash', 'hunt'];
+const ansItems = g => g.items.filter(it => String(it.ans || '').trim());
+const soloOk = (g, engine) => engine === 'blocks' ? sentItems(g).length >= 3 : engine === 'tees' || engine === 'knit' ? wordItems(g).length >= 3 : ansItems(g).length >= 1;
+const lbKey = s => [s.game.sid ? 'c-' + s.game.sid : s.game.id, s.engine, s.ptime || 0, PICK_ENGINES.includes(s.engine) ? s.pans : ''].join('|').replace(/[^A-Za-z0-9_|-]/g, '').slice(0, 100);
+const ansOk = (it, v) => [it.ans, ...String(it.alts || '').split(/[,;\/]/)].map(norm).filter(Boolean).includes(norm(v));
+let soloTick = null;
+const soloUsed = () => Math.floor((Date.now() - G.t0) / 1000);
+const soloLeft = () => G.limit ? Math.max(0, G.limit - soloUsed()) : soloUsed();
+function soloBase(s){
+ return {solo:true, noTeams:true, label:so().label, limit:s.ptime || 0, t0:Date.now(), right:0, asked:0, lbKey:lbKey(s), pans:s.pans, ansPool:[...new Set(ansItems(s.game).map(it => it.ans.trim()))]};
+}
+function soloStart(){
+ const o = so();
+ clearInterval(soloTick);
+ soloTick = setInterval(() => {
+  if(!G || !G.solo || G.over){clearInterval(soloTick);return;}
+  const left = soloLeft(), el = $('#soloclock');if(el){el.textContent = '⏱ ' + fmtT(left);el.classList.toggle('low', !!G.limit && left <= 10);}
+  if(G.limit && left <= 0){clearInterval(soloTick);beep('bad');toast(o.timeUp);soloEnd(true);}
+ }, 1000);
+}
+const soloHud = () => G && G.solo ? `<span class="chip sun" id="soloclock">⏱ ${fmtT(soloLeft())}</span><span class="chip" id="soloscore">${so().score}: ${G.teams[0].score}</span>` : '';
+function choicesFor(it){
+ const right = it.ans.trim(), others = shuffle(G.ansPool.filter(a => norm(a) !== norm(right))).slice(0, 3);
+ return shuffle([right, ...others]);
+}
+// replaces the teacher's right/wrong buttons of a question card with self-checked answers
+function soloAsk(it, act){
+ const o = so(), box = $('#slot .ract');if(!box) return;
+ let locked = false;
+ const done = ok => {
+  if(locked) return;locked = true;G.asked++;if(ok) G.right++;onKey = null;
+  $('#ans')?.classList.remove('hidden');$('#ans') && ($('#ans').style.display = '');
+  box.querySelectorAll('button,input').forEach(x => {x.disabled = true;});
+  const msg = document.createElement('p');msg.className = 'sofb ' + (ok ? 'ok' : 'no');msg.textContent = ok ? '✓ ' + o.right : `✗ ${o.wrong}: ${it.ans}`;box.after(msg);
+  setTimeout(() => {if(G && G.solo && !G.over) act(ok ? 'correct' : 'wrong');}, ok ? 800 : 1700);
+ };
+ if(G.pans === 'type'){
+  box.innerHTML = `<div class="typer" style="margin:0"><input id="sain" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="${esc(o.typeIt)}" aria-label="${esc(o.typeIt)}"><button class="btn" data-sa-check>${o.check}<kbd>Enter</kbd></button></div>`;
+  const inp = $('#sain'), go = () => {if(!norm(inp.value)){inp.focus();return;}const ok = ansOk(it, inp.value);inp.classList.add(ok ? 'good' : 'shake');done(ok);};
+  box.querySelector('[data-sa-check]').addEventListener('click', e => {e.stopPropagation();go();});
+  inp.addEventListener('keydown', e => {if(e.key === 'Enter'){e.preventDefault();go();}});
+  onKey = null;setTimeout(() => {try{inp.focus({preventScroll:true});}catch(e){}}, 30);
+ } else {
+  const opts = choicesFor(it);
+  box.innerHTML = `<div class="choices">${opts.map((v, k) => `<button class="btn line" data-sa="${k}">${esc(v)}<kbd>${k + 1}</kbd></button>`).join('')}</div>`;
+  const pick = k => {const b = box.querySelector(`[data-sa="${k}"]`);if(!b || locked) return;const ok = norm(opts[k]) === norm(it.ans);b.classList.add(ok ? 'good' : 'bad');
+   if(!ok) box.querySelectorAll('[data-sa]').forEach(x => {if(norm(opts[+x.dataset.sa]) === norm(it.ans)) x.classList.add('good');});done(ok);};
+  box.querySelectorAll('[data-sa]').forEach(b => b.addEventListener('click', e => {e.stopPropagation();pick(+b.dataset.sa);}));
+  onKey = k => {const n = +k;if(n >= 1 && n <= opts.length) pick(n - 1);};
+ }
+}
+async function lbLoad(key, el){
+ const o = so();if(!el) return;
+ if(!apiOn()){el.textContent = o.lbOff;return;}
+ el.textContent = o.lbLoad;
+ const r = await api('scores', {key});
+ if(!r.ok){el.textContent = o.lbOff;return;}
+ el.innerHTML = r.scores.length ? `<ol class="lb">${r.scores.map(x => `<li><span>${esc(x.name)}</span><b>${x.score}</b><small>${x.correct}/${x.total} · ${fmtT(x.time)}</small></li>`).join('')}</ol>` : `<p class="mute small">${o.lbEmpty}</p>`;
+}
+function soloEnd(timeUp){
+ if(!G || G.over) return;
+ G.over = true;clearInterval(soloTick);stopTimer();closeOverlay();
+ const o = so(), l = L(), used = soloUsed(), bonus = G.limit && !timeUp ? Math.max(0, G.limit - used) : 0, score = G.teams[0].score + bonus;
+ const all = store.get('best', {}), prev = all[G.lbKey] || 0, newBest = score > prev && prev > 0;if(score > prev){all[G.lbKey] = score;store.set('best', all);}
+ const res = {key:G.lbKey, score, correct:G.right, total:Math.max(G.asked, G.right), time:used};
+ beep('win');
+ overlay(`<div class="rcard win bbend" role="dialog" aria-modal="true"><img src="${POSE.jump}" alt="Bibo"><h2>${esc(timeUp ? o.timeUp : o.endH)}</h2>
+ <div class="rank bbres"><div>${o.rightL}<b>${res.correct} / ${res.total}</b></div><div>${o.time}<b>${fmtT(used)}</b></div>${bonus ? `<div>${o.bonus}<b>+${bonus}</b></div>` : ''}<div>${o.score}<b style="color:var(--blue)">${score}</b></div><div>${newBest ? '🏆 ' + o.newBest : o.best}<b>${Math.max(score, prev)}</b></div></div>
+ ${apiOn() ? `<div class="lbform"><input id="lb-name" maxlength="20" placeholder="${esc(o.lbName)}" aria-label="${esc(o.lbName)}" value="${esc(store.get('lbname', ''))}"><button class="btn sun" data-lb-add>${o.lbAdd}</button></div><p class="lbmsg" id="lb-msg"></p><div id="lb-end" class="lbbox"></div>` : ''}
+ <div class="ract"><button class="btn line" data-w="done">${l.done}</button><button class="btn" data-w="again">${l.again}</button></div><p class="dn"><span>${l.tipWin}</span>${tipLink('tipbtn')}</p></div>`,
+ async e => {
+  if(e.target.closest('[data-lb-add]')){
+   const btn = e.target.closest('[data-lb-add]'), name = $('#lb-name').value.trim(), msg = $('#lb-msg');
+   if(!name){msg.textContent = o.lbErr.name;$('#lb-name').focus();return;}
+   btn.disabled = true;const r = await api('score', {...res, name});
+   if(r.ok){store.set('lbname', name);msg.textContent = o.lbDone(r.rank);$('#lb-name').disabled = true;lbLoad(res.key, $('#lb-end'));}
+   else {btn.disabled = false;msg.textContent = o.lbErr[r.error] || l.lgErr[r.error] || l.lgErr.server;}
+   return;
+  }
+  const w = e.target.closest('[data-w]')?.dataset.w;if(!w) return;closeOverlay();leavePlay();if(w === 'again') openSetup(setup.game, setup.engine);else setupView();
+ });
+ onKey = null;
+ lbLoad(res.key, $('#lb-end'));
+ confetti();
+}
+function soloSetup(s, seg){
+ const o = so(), ok = soloOk(s.game, s.engine);
+ return `<section class="panel"><h2>${o.modeH}</h2>${seg('pmode', ['team', 'solo'], v => o.modes[v])}<p class="mute small" style="margin-top:10px">${esc(ok || s.pmode !== 'solo' ? o.modeP[s.pmode] : o.noSolo)}</p></section>
+ ${s.pmode === 'solo' && ok ? `<section class="panel opts"><div><h3>${o.clockH}</h3><p>${o.clockP}</p>${seg('ptime', [60, 120, 180, 300, 0], v => v ? o.min(v / 60) : o.up)}</div>${PICK_ENGINES.includes(s.engine) ? `<div><h3>${o.ansH}</h3><p>${o.ansP}</p>${seg('pans', ['choice', 'type'], v => o.ans[v])}</div>` : ''}</section>
+ <section class="panel"><h2>${o.lbH}</h2><div id="lb-setup" class="lbbox"></div></section>` : ''}`;
 }
 
 /* ---------- word games adapted from Wordrobe (SpellingTees, KnitWit) ---------- */
@@ -1852,9 +1953,9 @@ function teesView(){
  ${G.timer && !st.done ? `<div class="timer" id="tm"><i style="width:100%"></i></div>` : ''}
  ${G.typing && !st.done ? `<div class="typer"><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="${w.ans.replace(/ /g, '').length}" placeholder="${l.typeWord}" aria-label="${l.typeWord}"><button class="btn" data-w-check>${l.check}<kbd>Enter</kbd></button></div>` : ''}
  <div class="acts">${st.done ? `<button class="btn line" data-w-hear>🔊 ${l.hear}</button><button class="btn" data-w-next>${G.i + 1 < G.words.length ? l.nextWord : '🏁'} ▶<kbd>Enter</kbd></button>`
-  : `<button class="btn soft" data-w-hear>🔊 ${l.hear}<kbd>Space</kbd></button><button class="btn line" data-w-pic ${st.pic || !src ? 'disabled' : ''}>${l.picClue} ${l.clueCost}<kbd>P</kbd></button><button class="btn line" data-w-first ${st.first ? 'disabled' : ''}>${l.firstClue} ${l.clueCost}<kbd>F</kbd></button><button class="btn bad" data-w-wrong>✗ ${l.wrong}<kbd>X</kbd></button><button class="btn good" data-w-ok>✓ ${l.correct}<kbd>C</kbd></button>`}</div></section>`);
- typerBind(v => {const t = $$('.shirt .lt:not(.gap)');[...v.replace(/ /g, '')].concat(Array(t.length).fill('')).slice(0, t.length).forEach((ch, k) => {if(ch){t[k].textContent = ch.toUpperCase();t[k].className = 'lt typed';}else if(t[k].classList.contains('typed')){t[k].textContent = '_';t[k].className = 'lt blank';}});}, v => teesAct(norm(v) === norm(w.ans) ? 'ok' : 'wrong'));
- onKey = k => teesAct({' ':'hear', p:'pic', P:'pic', f:'first', F:'first', x:'wrong', X:'wrong', c:'ok', C:'ok', Enter:'next'}[k]);
+  : `<button class="btn soft" data-w-hear>🔊 ${l.hear}<kbd>Space</kbd></button><button class="btn line" data-w-pic ${st.pic || !src ? 'disabled' : ''}>${l.picClue} ${l.clueCost}<kbd>P</kbd></button><button class="btn line" data-w-first ${st.first ? 'disabled' : ''}>${l.firstClue} ${l.clueCost}<kbd>F</kbd></button>${G.solo ? '' : `<button class="btn bad" data-w-wrong>✗ ${l.wrong}<kbd>X</kbd></button><button class="btn good" data-w-ok>✓ ${l.correct}<kbd>C</kbd></button>`}`}</div></section>`);
+ typerBind(v => {const t = $$('.shirt .lt:not(.gap)');[...v.replace(/ /g, '')].concat(Array(t.length).fill('')).slice(0, t.length).forEach((ch, k) => {if(ch){t[k].textContent = ch.toUpperCase();t[k].className = 'lt typed';}else if(t[k].classList.contains('typed')){t[k].textContent = '_';t[k].className = 'lt blank';}});}, v => {G.typedOk = norm(v) === norm(w.ans);teesAct(G.typedOk ? 'ok' : 'wrong');});
+ onKey = k => teesAct((G.solo ? {' ':'hear', p:'pic', P:'pic', f:'first', F:'first', Enter:'next'} : {' ':'hear', p:'pic', P:'pic', f:'first', F:'first', x:'wrong', X:'wrong', c:'ok', C:'ok', Enter:'next'})[k]);
  stopTimer();
  if(G.timer && !st.done){let left = G.timer;const bar = $('#tm i');timerId = setInterval(() => {left--;if(bar) bar.style.width = Math.max(0, left / G.timer * 100) + '%';if(left <= 0){stopTimer();$('#tm')?.classList.add('up');beep('bad');toast(l.timeUp);}}, 1000);}
 }
@@ -1866,6 +1967,8 @@ function teesAct(a){
  if(a === 'pic' && imgOf(w) && !st.pic){snap();st.pic = true;G.pose = 'think';G.render();return;}
  if(a === 'first' && !st.first){snap();st.first = true;G.pose = 'think';G.render();return;}
  if(a === 'ok' || a === 'wrong'){
+  if(G.solo && (st.done || (a === 'ok' && !G.typedOk))) return;G.typedOk = false;
+  if(G.solo){G.asked++;if(a === 'ok') G.right++;}
   snap();stopTimer();const p = a === 'ok' ? Math.max(1, 3 - (st.pic ? 1 : 0) - (st.first ? 1 : 0)) : 0;
   tm.score += p;st.done = a === 'ok' ? 1 : 2;G.pose = a === 'ok' ? 'clap' : 'wow';G.msg = a === 'ok' ? l.ptsFor(tm.name, p) : `${tm.name}: ${l.wrong}`;beep(a === 'ok' ? 'good' : 'bad');G.render();
  }
@@ -1878,21 +1981,21 @@ function knitView(){
   <span class="spools">${l.spools} <i class="${st.spools ? '' : 'used'}"></i></span></div>
  <div class="knit-rows">${words.map((w, ri) => `<div class="krow ${st.ok[ri] ? 'ok' : ''}"><span class="n">${ri + 1}</span>${tiles(w.ans, show(ri))}
   <span class="ctl">${st.pics[ri] || st.done ? (imgOf(w) ? `<img src="${esc(imgOf(w))}" alt="">` : '') : imgOf(w) && !st.ok[ri] ? `<button class="btn line" data-k-pic="${ri}" ${st.spools ? '' : 'disabled'}>🖼 ${l.picHint}</button>` : ''}
-  ${st.ok[ri] || st.done ? '' : `<button class="btn bad" data-k-miss="${ri}" aria-label="${l.miss} ${ri + 1}">✗</button><button class="btn good" data-k-ok="${ri}" aria-label="${l.solved} ${ri + 1}">✓ ${l.solved}<kbd style="font:inherit;font-size:1.6cqh;opacity:.7;margin-left:.4cqw">${ri + 1}</kbd></button>`}</span></div>`).join('')}</div>
+  ${st.ok[ri] || st.done || G.solo ? '' : `<button class="btn bad" data-k-miss="${ri}" aria-label="${l.miss} ${ri + 1}">✗</button><button class="btn good" data-k-ok="${ri}" aria-label="${l.solved} ${ri + 1}">✓ ${l.solved}<kbd style="font:inherit;font-size:1.6cqh;opacity:.7;margin-left:.4cqw">${ri + 1}</kbd></button>`}</span></div>`).join('')}</div>
  ${st.done ? `<div class="acts"><span class="mute" style="font-size:2.4cqh;align-self:center">${l.roundOver}</span><button class="btn" data-k-next>${G.r + 1 < G.rounds.length ? l.nextRound : '🏁'} ▶<kbd>Enter</kbd></button></div>`
   : `${G.typing ? `<div class="typer"><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${l.typeGuess}" aria-label="${l.typeGuess}"><button class="btn" data-w-check>${l.check}<kbd>Enter</kbd></button></div>` : ''}<div class="vbar"><span>${l.vowelsH}</span>${[...VOW].map(v => `<button data-k-v="${v}" ${st.vowels.includes(v) || !st.spools ? 'disabled' : ''}>${v}</button>`).join('')}</div>`}</section>`);
- typerBind(null, v => {const i = words.findIndex((w, ri) => !st.ok[ri] && norm(w.ans) === norm(v));if(i >= 0) knitAct('ok', i);else {$('#tin')?.classList.add('shake');knitAct('miss', -1);}});
- onKey = k => {const K = k.length === 1 ? k.toUpperCase() : k;if(VOW.includes(K) && K.length === 1) knitAct('v', K);else if('123'.includes(k) && k.length === 1) knitAct('ok', +k - 1);else if(k === 'Enter') knitAct('next');};
+ typerBind(null, v => {const i = words.findIndex((w, ri) => !st.ok[ri] && norm(w.ans) === norm(v));if(i >= 0){G.typedOk = true;knitAct('ok', i);}else {$('#tin')?.classList.add('shake');knitAct('miss', -1);}});
+ onKey = k => {const K = k.length === 1 ? k.toUpperCase() : k;if(VOW.includes(K) && K.length === 1) knitAct('v', K);else if('123'.includes(k) && k.length === 1 && !G.solo) knitAct('ok', +k - 1);else if(k === 'Enter') knitAct('next');};
 }
 function knitAct(a, x){
  if(!G || G.eng !== 'knit') return;
  const l = L(), st = G.st, tm = G.teams[G.turn];
- if(a === 'next'){if(!st.done) return;if(G.r + 1 >= G.rounds.length){G.render();setTimeout(winner, 200);return;}G.r++;G.turn = (G.turn + 1) % G.teams.length;G.st = knitFresh();G.msg = '';G.pose = 'wave';G.render();return;}
+ if(a === 'next'){if(!st.done) return;if(G.solo) G.asked += 3;if(G.r + 1 >= G.rounds.length){G.render();setTimeout(winner, 200);return;}G.r++;G.turn = (G.turn + 1) % G.teams.length;G.st = knitFresh();G.msg = '';G.pose = 'wave';G.render();return;}
  if(st.done) return;
  if(a === 'v'){if(st.vowels.includes(x) || !st.spools) return;snap();st.vowels.push(x);st.spools--;beep('flip');G.pose = 'think';}
  if(a === 'pic'){if(st.pics[x] || !st.spools) return;snap();st.pics[x] = true;st.spools--;G.pose = 'think';}
  if(a === 'miss'){if(st.ok[x]) return;snap();beep('bad');G.pose = 'wow';if(st.spools){st.spools--;G.msg = `${tm.name}: ${l.lastChance}`;}else {st.done = true;G.msg = `${tm.name}: ${l.roundOver}`;}}
- if(a === 'ok'){if(st.ok[x]) return;snap();st.ok[x] = true;tm.score += 3;beep('good');G.pose = 'clap';G.msg = l.ptsFor(tm.name, 3);}
+ if(a === 'ok'){if(st.ok[x] || (G.solo && !G.typedOk)) return;G.typedOk = false;if(G.solo) G.right++;snap();st.ok[x] = true;tm.score += 3;beep('good');G.pose = 'clap';G.msg = l.ptsFor(tm.name, 3);}
  if(st.ok.every(Boolean)){
   st.done = true;
   if(st.ok.every(Boolean) && st.spools){tm.score += st.spools;G.msg = l.ptsFor(tm.name, 9 + st.spools);G.pose = 'jump';}
@@ -1949,6 +2052,7 @@ function askSplash(){
  <div class="ansrow"><div class="answer hidden" id="ans"${it.ans ? '' : ' style="display:none"'}>${esc(it.ans)}</div><div class="also" id="also">${it.ans ? '' : esc(l.qOpen)}</div>${G.timer ? `<div class="timer" id="tm"><i style="width:100%"></i></div>` : ''}</div>
  <div class="ract">${it.ans ? `<button class="btn sun" data-r="reveal">${l.reveal}<kbd>Space</kbd></button>` : ''}<button class="btn bad" data-r="wrong">✗ ${l.wrong}<kbd>X</kbd></button><button class="btn good" data-r="correct">✓ ${l.correct}<kbd>C</kbd></button></div></div>`,
  e => act(e.target.closest('[data-r]')?.dataset.r), k => act({' ':'reveal', Enter:'reveal', x:'wrong', X:'wrong', c:'correct', C:'correct'}[k]));
+ if(G.solo) soloAsk(it, act);
  if(G.timer){let left = G.timer;const bar = $('#tm i');timerId = setInterval(() => {left--;if(bar) bar.style.width = Math.max(0, left / G.timer * 100) + '%';if(left <= 0){stopTimer();$('#tm')?.classList.add('up');beep('bad');toast(l.timeUp);}}, 1000);}
  function act(r){
   if(!r) return;
@@ -2104,6 +2208,7 @@ function askHunt(){
  <div class="ansrow"><div class="answer hidden" id="ans"${it.ans ? '' : ' style="display:none"'}>${esc(it.ans)}</div><div class="also" id="also">${it.ans ? '' : esc(l.qOpen)}</div>${G.timer ? `<div class="timer" id="tm"><i style="width:100%"></i></div>` : ''}</div>
  <div class="ract">${it.ans ? `<button class="btn sun" data-r="reveal">${l.reveal}<kbd>Space</kbd></button>` : ''}<button class="btn bad" data-r="wrong">✗ ${l.wrong}<kbd>X</kbd></button><button class="btn good" data-r="correct">✓ ${l.correct}<kbd>C</kbd></button></div></div>`,
  e => act(e.target.closest('[data-r]')?.dataset.r), k => act({' ':'reveal', Enter:'reveal', x:'wrong', X:'wrong', c:'correct', C:'correct'}[k]));
+ if(G.solo) soloAsk(it, act);
  if(G.timer){let left = G.timer;const bar = $('#tm i');timerId = setInterval(() => {left--;if(bar) bar.style.width = Math.max(0, left / G.timer * 100) + '%';if(left <= 0){stopTimer();$('#tm')?.classList.add('up');beep('bad');toast(l.timeUp);}}, 1000);}
  function act(r){
   if(!r) return;
@@ -2216,7 +2321,7 @@ app.addEventListener('click', e => {
  if('hRoll' in d){rollDice();return;}if(d.hDir){moveHunt(d.hDir.split(',').map(Number));return;}if('hNext' in d){nextHunt();return;}
  if(d.spDrop){dropAt(+d.spDrop);return;}if(d.spStyle){if(G.phase !== 'pick') return;G.style = G.style === d.spStyle ? '' : d.spStyle;G.render();return;}if('spNext' in d){nextSplash();return;}
  if('wHear' in d){teesAct('hear');return;}if('wPic' in d){teesAct('pic');return;}if('wFirst' in d){teesAct('first');return;}if('wWrong' in d){teesAct('wrong');return;}if('wOk' in d){teesAct('ok');return;}if('wNext' in d){teesAct('next');return;}
- if(d.bbP !== undefined){if(!bbNoClick) bbAct('p', +d.bbP);return;}if(d.bbU !== undefined){if(!bbNoClick) bbAct('u', +d.bbU);return;}if('bbCheck' in d){bbAct('check');return;}if('bbClear' in d){bbAct('clear');return;}if('bbShow' in d){bbAct('show');return;}if('bbNext' in d){bbAct('next');return;}
+ if(d.bbP !== undefined){if(!bbNoClick) bbAct('p', +d.bbP);return;}if(d.bbU !== undefined){if(!bbNoClick) bbAct('u', +d.bbU);return;}if('bbCheck' in d){bbAct('check');return;}if('bbClear' in d){bbAct('clear');return;}if('bbNext' in d){bbAct('next');return;}
  if(d.kV){knitAct('v', d.kV);return;}if(d.kPic){knitAct('pic', +d.kPic);return;}if(d.kMiss){knitAct('miss', +d.kMiss);return;}if(d.kOk){knitAct('ok', +d.kOk);return;}if('kNext' in d){knitAct('next');return;}
  if('rot' in d){rotateOk = true;$('.rotate')?.classList.add('dismissed');return;}
  if(d.tile){openTile(+d.tile);return;}
