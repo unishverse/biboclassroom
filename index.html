@@ -463,7 +463,9 @@ button.brick{cursor:grab}button.brick:hover{filter:brightness(1.06);transform:tr
 .rank.bbres{gap:.6cqh;width:44cqw}.rank.bbres div{padding:.4cqh 1.4cqw;font-size:2.2cqh}.rank.bbres b{font-size:2.6cqh}
 .rcard.bbend>img{height:11cqh;width:auto}.rcard.bbend h2{margin:.6cqh 0 1cqh}
 .bb-work{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2.4cqh;min-height:0}
-.bookbb{display:flex;flex-wrap:wrap;gap:5px;align-content:center;justify-content:center;padding:6px 2px;grid-column:1/-1;aspect-ratio:1}
+.bookbb{display:flex;flex-wrap:wrap;gap:5px;align-content:center;justify-content:center;padding:6px 2px;grid-column:1/-1;aspect-ratio:1;min-height:0;overflow:hidden}
+.bcov b,.bcov small{flex:none}
+@media (max-width:600px){.shelf .book{display:flex}.shelf .book .bcov{aspect-ratio:auto;min-height:100%}.book .bookbb{gap:3px;aspect-ratio:4/3}.book .bookbb .brick{height:21px;font-size:11px;padding:0 5px;margin-top:5px;border-radius:4px}.book .bookbb .brick::before{top:-4px;height:5px;background-size:9px 100%}}
 .bookbb .brick{height:26px;min-width:0;padding:0 8px;margin-top:6px;font-size:12px;border-radius:5px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
 .bookbb .brick::before{top:-5px;height:6px;background-size:11px 100%}
 .room .thumb .bookbb{aspect-ratio:auto}
@@ -1177,7 +1179,7 @@ const BOOK_COL = ['#277bc0','#e8742f','#2f9e6e','#c94f6d','#7b5cc4','#d39a1c','#
 function bookHTML(g){
  const slug = g.id.slice(6), col = BOOK_COL[[...g.topic].reduce((a, c) => a + c.charCodeAt(0), 0) % BOOK_COL.length], l = L();
  const sentG = g.sent || g.engine === 'blocks', unitW = sentG ? (lang === 'id' ? 'kalimat' : 'sentences') : (lang === 'id' ? 'gambar' : 'pictures');
- const cov = sentG && !g.items.some(it => it.img) ? `<span class="bookbb">${(g.items[0].prompt || '').split(' ').slice(0, 5).map((w, k) => brickH(w, BB_COL[k % BB_COL.length])).join('')}</span>` : g.topicSet ? [0, 1, 2, 3].map(n => `<i style="background-image:url(img/th/${esc(slug)}.webp);background-position:${n * 33.333}% 0"></i>`).join('')
+ const cov = sentG && !g.items.some(it => it.img) ? `<span class="bookbb">${(g.items[0].prompt || '').split(' ').slice(0, 4).map((w, k) => brickH(w, BB_COL[k % BB_COL.length])).join('')}</span>` : g.topicSet ? [0, 1, 2, 3].map(n => `<i style="background-image:url(img/th/${esc(slug)}.webp);background-position:${n * 33.333}% 0"></i>`).join('')
   : g.items.slice(0, 4).map(it => imgOf(it) ? `<i style="background-image:url('${esc(imgOf(it))}');background-size:contain"></i>` : '<i></i>').join('');
  const ng = ENGINE_KEYS.filter(k => PLAYABLE[k](g)).length, games = lang === 'id' ? `Cocok untuk ${ng} game` : `Works with ${ng} games`;
  return `<div class="book" style="--bk:${col}"><button class="bcov" data-preview="${esc(g.id)}" aria-label="${esc(g.title)}"><span class="pics">${cov}</span><b>${esc(g.title)}</b><small>${g.items.length} ${unitW} · ${esc(l.age[g.age] || '')}</small></button>
