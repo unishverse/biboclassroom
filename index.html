@@ -2289,7 +2289,7 @@ function moveHunt(d){
   if(cell && (p.ev === 'coin' || p.ev === 'gem' || p.ev === '' || p.ev === 'chest') && csp !== 'tunnel' && csp !== 'mud') cell.innerHTML = '';
   else if(cell && (csp === 'mud' || csp === 'tunnel')) cell.innerHTML = `<svg viewBox="0 0 40 40">${TILE_ART[cellAt(p.x, p.y).sp]}</svg>`;
   const pts = HUNT_PTS[p.ev] || 0;
-  if(pts){tm.score += pts;got += pts;beep(p.ev === 'coin' ? 'card' : 'good');popHunt(p, p.ev === 'coin' ? l.coinP : p.ev === 'gem' ? l.gemP : l.chestP);$$('.tscore .sc')[G.turn].textContent = tm.score;}
+  if(pts){tm.score += pts;got += pts;beep(p.ev === 'coin' ? 'card' : 'good');popHunt(p, p.ev === 'coin' ? l.coinP : p.ev === 'gem' ? l.gemP : l.chestP);const sc = $$('.tscore .sc')[G.turn];if(sc) sc.textContent = tm.score;const ss = $('#soloscore');if(ss && G.solo) ss.textContent = `${so().score}: ${tm.score}`;}
   else if(p.ev === 'mud'){beep('bad');popHunt(p, l.mudP);}
   else if(p.ev === 'tunnel'){beep('flip');popHunt(p, l.tunnelP);}
   else if(p.ev === 'bump'){beep('plink');popHunt(p, l.bumpP);}
