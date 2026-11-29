@@ -322,7 +322,9 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .item{display:grid;grid-template-columns:88px minmax(0,1fr) 40px;gap:16px;padding:14px;border:1px solid var(--line);border-radius:14px}
 .pvq{font-size:14px;font-weight:600;line-height:1.3;padding:8px;text-align:center;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .item .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item .f .full{grid-column:1/-1}
-.item.t{grid-template-columns:32px minmax(0,1fr) 40px}.item .qn{font-weight:700;color:var(--blue-ink);font-size:18px;padding-top:26px;text-align:center}.item textarea{resize:vertical}
+.item .pic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.item .pic small{font-size:11px;line-height:1.2;color:var(--blue-ink)}.item .qn{font-weight:700;color:var(--blue-ink);font-size:18px}
+.item details.imore summary{cursor:pointer;font-size:13px;color:var(--mute)}.item .f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.ipk{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:14px 0;max-height:52vh;overflow:auto;padding:2px}.ipk .c{position:relative}.ipk button.pk{width:100%;border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;background:var(--card)}.ipk button.pk:hover{border-color:var(--blue)}.ipk img{width:100%;aspect-ratio:1;object-fit:contain}.ipk .tag{font-size:10.5px;color:var(--mute)}.ipk .fl{position:absolute;top:4px;right:4px;border:0;background:var(--card);border-radius:8px;font-size:12px;padding:2px 5px;opacity:.75}
 .pic-stage .txt.m{font-size:6cqh}.pic-stage .txt.s{font-size:4.6cqh;font-weight:600}
 .pic{width:88px;height:88px;border-radius:12px;border:1px dashed var(--line);background:var(--soft);display:grid;place-items:center;overflow:hidden;padding:0;font-size:12px;color:var(--mute)}
 .pic img{width:100%;height:100%;object-fit:contain}
@@ -470,7 +472,7 @@ button.box:hover{transform:translateY(-.6cqh) rotate(-1deg)}
 }
 @media (max-width:560px){
  .steps,.engines,.fields,.item .f{grid-template-columns:1fr}
- .item{grid-template-columns:72px minmax(0,1fr) 40px}.item.t{grid-template-columns:26px minmax(0,1fr) 34px}.pic{width:72px;height:72px}
+ .item{grid-template-columns:64px minmax(0,1fr) 34px;gap:10px}.item .f{grid-column:1/-1;grid-row:2}.item .x{grid-column:3;grid-row:1;justify-self:end;align-self:start}.item .f2{grid-template-columns:1fr}.pic{width:64px;height:64px}
  nav .hide-s{display:none}
 }
 
@@ -553,11 +555,11 @@ en:{
  skill:{vocabulary:'Vocabulary',grammar:'Grammar',phonics:'Phonics',spelling:'Spelling',listening:'Listening',speaking:'Speaking',reading:'Reading',sentence:'Sentence building'},
  age:{preschool:'Preschool',kids:'Kids',teens:'Teens',teensplus:'Teens+'},
  topic:{animals:'Animals',food:'Food and drinks',colors:'Colors',family:'Family',classroom:'The Classroom',daily:'Daily Activities',hobbies:'Hobbies',weather:'Weather Forecast',places:'Places',transport:'Transportation',clothes:'Clothes',toys:'Toy Box',greetings:'Greetings',feelings:'Feelings',numbers:'Numbers',grammar:'Grammar words',adjectives:'Describing words',verbs:'Action words',nature:'Nature and farm',home:'My Home',travel:'Holidays',time:'Time',party:'Birthday Party',friends:'Let\'s Be Friends!',physical:'Physical Activities',outfit:'My Outfit',farm:'At the Farm',reunion:'Family Reunion',grocery:'Grocery Shopping',robots:'Robots',games:'Games',jobs:'Jobs',fairytale:'Fairytale Land',fieldtrip:'School Field Trip',champions:'We are the Champions',world:'Around the World',amusement:'Amusement Park',cooking:'Cooking School',marine:'Marine Tales',zoo:'Zoo Trip',healthy:'Healthy Habits',firstaid:'First Aid Rescue',city:'The Best City',comic:'Comictopia',mall:'Shop \'n\' Hop',school:'Back to School',chores:'Home Sweet Chores',gadgets:'Gadget Guru',helping:'Helping Hands',tv:'What\'s on TV?',dreamjob:'My Dream Job',craft:'Messy Hands',moon:'Zoom to the Moon',past:'Blast to the Past',theater:'Lights, Camera, Action!',survival:'Wild Weather Survival',beasts:'Amazing Beasts'},
- edNew:'New game',edEdit:'Edit game',tplH:'Choose a template',tplP:'Pick the type of game first. You can switch to another template later on the game page.',tplNeed:{box:'Needs: pictures + answers, or text questions',splash:'Needs: pictures + answers, or text questions',hunt:'Needs: pictures + answers, or text questions',tees:'Needs: at least 3 one-word answers',knit:'Needs: at least 3 one-word answers'},tplNote:{box:'Teams open a numbered box, see the picture and say the answer.',splash:'Each picture or question earns a dive when answered right.',hunt:'Teams answer to move around the treasure map.',tees:'Students spell each answer letter by letter, so use one word per answer (letters only, 2–15).',knit:'Students build each word from letters, so use one word per answer (letters only, 2–15).'},tplErr:'This template needs at least 3 answers that are one word (letters only, 2–15). Add more, or change the template.',tplChange:'Change template',tplSwitch:'Switch template',instr:'Short instructions (optional)',done:'Done',editContent:'Edit content',about:'About this game',title:'Title',desc:'Short description',ageL:'Age group',topicL:'Topic',skillsL:'Skills',
- itemsH:'Pictures and answers',itemsP:'Add 6 to 30. Teams open a box, see the picture and say the answer.',answer:'Answer',alts:'Also accept (optional)',prompt:'Question on screen (optional)',hintL:'Hint (optional)',
- addItem:'Add a picture',quick:'Add many words at once',quickP:'One word per line. Words that match a Bibo picture get it automatically.',quickBtn:'Add words',
+ edNew:'New game',edEdit:'Edit game',tplH:'Choose a template',tplP:'Pick the type of game first. You can switch to another template later on the game page.',tplNeed:{box:'Needs: pictures + answers, or text questions',splash:'Needs: pictures + answers, or text questions',hunt:'Needs: pictures + answers, or text questions',tees:'Needs: at least 3 one-word answers',knit:'Needs: at least 3 one-word answers'},tplNote:{box:'Teams open a numbered box, see the picture and say the answer.',splash:'Each picture or question earns a dive when answered right.',hunt:'Teams answer to move around the treasure map.',tees:'Students spell each answer letter by letter, so use one word per answer (letters only, 2–15).',knit:'Students build each word from letters, so use one word per answer (letters only, 2–15).'},tplErr:'This template needs at least 3 answers that are one word (letters only, 2–15). Add more, or change the template.',tplChange:'Change template',tplSwitch:'Switch template',instr:'Short instructions (optional)',doneBtn:'Done',editContent:'Edit content',about:'About this game',title:'Title',desc:'Short description',ageL:'Age group',topicL:'Topic',skillsL:'Skills',
+ itemsH:'Items',itemsP:'Add 6 to 30. A picture is optional: leave it empty for text questions.',answer:'Answer',alts:'Also accept (optional)',prompt:'Question on screen (optional)',hintL:'Hint (optional)',
+ addItem:'Add an item',quick:'Add many words at once',quickP:'One word per line. Words that match a Bibo picture get it automatically.',quickBtn:'Add words',
  save:'Save on this device',preview:'Preview and play',publish:'Publish to library',back:'Back',
- needTitle:'Give the game a title.',needItems:'Add at least 6 items: a picture with its answer, or a question.',qPic:'With pictures',qText:'Text only',qTextH:'Question',qTextAns:'Answer (optional — leave empty for open or essay questions)',qOpen:'Open question — any good answer can score.',tooMany:'30 pictures at most.',saved:'Saved on this device.',full:'This browser’s storage is full. Remove a game or use smaller pictures.',
+ needTitle:'Give the game a title.',needItems:'Add at least 6 items: a picture with its answer, or a question.',itemText:'Text or question',itemAns:'Answer',itemMore:'More: other answers, hint',addImg:'Add image',imgSearch:'Search pictures, e.g. apple',imgNone:'No pictures found. Upload your own.',imgUp:'Upload image',imgRemove:'No picture',imgWordL:'Word for this picture',imgAltsL:'Other words (optional)',imgShare:'Your picture goes into the shared library, so every teacher can find and use it. Don’t upload photos of students or pictures you may not share.',imgSave:'Add to library',imgSaved:'Added to the shared library.',imgLocal:'Couldn’t reach the library. The picture is kept in this game only.',imgBig:'This picture is too large. Try another one.',imgRep:'Report picture',imgRepQ:'Report this picture as not suitable? Pictures reported by several teachers are hidden.',imgRepDone:'Thank you. Bibo will check this picture.',imgHide:'Hide (admin)',imgHidden:'Picture hidden.',imgShared:'shared',imgErr:{word:'Type the word for this picture.',badword:'That word is not suitable for children.',rate:'Too many uploads today. Try again tomorrow.',toolarge:'This picture is too large. Try another one.',format:'This file is not a picture.'},pubUploading:'Saving pictures to the library…',qOpen:'Open question — any good answer can score.',tooMany:'30 pictures at most.',saved:'Saved on this device.',full:'This browser’s storage is full. Remove a game or use smaller pictures.',
  choose:'Choose a picture',bankH:'Bibo pictures',upload:'Upload your own',noPic:'Text only',close:'Close',pic:'Picture',
  pubH:'Publish to the public library',pubP:'Published games are visible to everyone and can be played and copied by other teachers. Don’t include students’ names or photos.',creator:'Creator name shown on the game (optional)',
  pubC1:'The pictures and words are mine to share, or free to use.',pubC2:'The content is suitable for children.',tipBtn:'Treat Bibo',tipH:'Bibo’s Classroom is free for every teacher.',tipP:'If it saves you prep time, buy Bibo a coffee so new games and pictures keep coming.',tipWin:'Had fun? Help Bibo keep making free games for teachers.',pubSoon:'Publishing turns on when the online library is connected. Your game is saved on this device.',pubImg:'Pictures you uploaded can’t go to the public library yet. Pick pictures from the Bibo bank, or just save the game on this device.',pubWait:'Publishing…',published:'Published to the library!',pubUpdate:'Update published game',pubKeep:'You can update or remove this game later while signed in to this account.',
@@ -593,11 +595,11 @@ id:{
  skill:{vocabulary:'Kosakata',grammar:'Tata bahasa',phonics:'Fonik',spelling:'Mengeja',listening:'Menyimak',speaking:'Berbicara',reading:'Membaca',sentence:'Menyusun kalimat'},
  age:{preschool:'PAUD/TK',kids:'Anak',teens:'Remaja',teensplus:'Remaja+'},
  topic:{animals:'Hewan',food:'Makanan dan minuman',colors:'Warna',family:'Keluarga',classroom:'Di kelas',daily:'Kegiatan sehari-hari',hobbies:'Hobi',weather:'Prakiraan cuaca',places:'Tempat',transport:'Transportasi',clothes:'Pakaian',toys:'Kotak mainan',greetings:'Salam dan sapaan',feelings:'Perasaan',numbers:'Angka',grammar:'Kata tata bahasa',adjectives:'Kata sifat',verbs:'Kata kerja',nature:'Alam dan pertanian',home:'Rumahku',travel:'Liburan',time:'Waktu',party:'Pesta ulang tahun',friends:'Ayo Berteman!',physical:'Aktivitas fisik',outfit:'Pakaianku',farm:'Di peternakan',reunion:'Reuni keluarga',grocery:'Belanja bahan makanan',robots:'Robot',games:'Permainan',jobs:'Pekerjaan',fairytale:'Negeri dongeng',fieldtrip:'Karyawisata sekolah',champions:'Kita para juara',world:'Keliling dunia',amusement:'Taman hiburan',cooking:'Sekolah memasak',marine:'Kisah laut',zoo:'Wisata kebun binatang',healthy:'Kebiasaan sehat',firstaid:'Pertolongan pertama',city:'Kota terbaik',comic:'Comictopia',mall:'Belanja di mal',school:'Kembali ke sekolah',chores:'Pekerjaan rumah',gadgets:'Ahli gadget',helping:'Tangan penolong',tv:'Acara TV',dreamjob:'Pekerjaan impianku',craft:'Prakarya',moon:'Terbang ke bulan',past:'Kembali ke masa lalu',theater:'Lampu, kamera, aksi!',survival:'Bertahan di cuaca ekstrem',beasts:'Makhluk ajaib'},
- edNew:'Game baru',edEdit:'Ubah game',tplH:'Pilih templat',tplP:'Pilih jenis game dulu. Nanti di halaman game kamu bisa beralih ke templat lain.',tplNeed:{box:'Butuh: gambar + jawaban, atau pertanyaan teks',splash:'Butuh: gambar + jawaban, atau pertanyaan teks',hunt:'Butuh: gambar + jawaban, atau pertanyaan teks',tees:'Butuh: minimal 3 jawaban satu kata',knit:'Butuh: minimal 3 jawaban satu kata'},tplNote:{box:'Tim membuka kotak bernomor, melihat gambar, lalu menyebut jawabannya.',splash:'Setiap gambar atau pertanyaan yang dijawab benar memberi satu lompatan.',hunt:'Tim menjawab untuk bergerak di peta harta karun.',tees:'Murid mengeja jawaban huruf demi huruf, jadi pakai satu kata per jawaban (hanya huruf, 2–15).',knit:'Murid menyusun kata dari huruf, jadi pakai satu kata per jawaban (hanya huruf, 2–15).'},tplErr:'Templat ini butuh minimal 3 jawaban berupa satu kata (hanya huruf, 2–15). Tambahkan, atau ganti templat.',tplChange:'Ganti templat',tplSwitch:'Ganti templat',instr:'Petunjuk singkat (opsional)',done:'Selesai',editContent:'Ubah konten',about:'Tentang game ini',title:'Judul',desc:'Deskripsi singkat',ageL:'Kelompok usia',topicL:'Topik',skillsL:'Keterampilan',
- itemsH:'Gambar dan jawaban',itemsP:'Isi 6 sampai 30. Tim membuka kotak, melihat gambar, lalu menyebut jawabannya.',answer:'Jawaban',alts:'Jawaban lain yang diterima (opsional)',prompt:'Pertanyaan di layar (opsional)',hintL:'Petunjuk (opsional)',
- addItem:'Tambah gambar',quick:'Tambah banyak kata sekaligus',quickP:'Satu kata per baris. Kata yang cocok dengan gambar Bibo langsung mendapat gambarnya.',quickBtn:'Tambahkan kata',
+ edNew:'Game baru',edEdit:'Ubah game',tplH:'Pilih templat',tplP:'Pilih jenis game dulu. Nanti di halaman game kamu bisa beralih ke templat lain.',tplNeed:{box:'Butuh: gambar + jawaban, atau pertanyaan teks',splash:'Butuh: gambar + jawaban, atau pertanyaan teks',hunt:'Butuh: gambar + jawaban, atau pertanyaan teks',tees:'Butuh: minimal 3 jawaban satu kata',knit:'Butuh: minimal 3 jawaban satu kata'},tplNote:{box:'Tim membuka kotak bernomor, melihat gambar, lalu menyebut jawabannya.',splash:'Setiap gambar atau pertanyaan yang dijawab benar memberi satu lompatan.',hunt:'Tim menjawab untuk bergerak di peta harta karun.',tees:'Murid mengeja jawaban huruf demi huruf, jadi pakai satu kata per jawaban (hanya huruf, 2–15).',knit:'Murid menyusun kata dari huruf, jadi pakai satu kata per jawaban (hanya huruf, 2–15).'},tplErr:'Templat ini butuh minimal 3 jawaban berupa satu kata (hanya huruf, 2–15). Tambahkan, atau ganti templat.',tplChange:'Ganti templat',tplSwitch:'Ganti templat',instr:'Petunjuk singkat (opsional)',doneBtn:'Selesai',editContent:'Ubah konten',about:'Tentang game ini',title:'Judul',desc:'Deskripsi singkat',ageL:'Kelompok usia',topicL:'Topik',skillsL:'Keterampilan',
+ itemsH:'Soal',itemsP:'Isi 6 sampai 30. Gambar boleh dikosongkan untuk soal teks.',answer:'Jawaban',alts:'Jawaban lain yang diterima (opsional)',prompt:'Pertanyaan di layar (opsional)',hintL:'Petunjuk (opsional)',
+ addItem:'Tambah soal',quick:'Tambah banyak kata sekaligus',quickP:'Satu kata per baris. Kata yang cocok dengan gambar Bibo langsung mendapat gambarnya.',quickBtn:'Tambahkan kata',
  save:'Simpan di perangkat',preview:'Pratinjau dan main',publish:'Terbitkan ke perpustakaan',back:'Kembali',
- needTitle:'Isi judul game.',needItems:'Isi minimal 6 soal: gambar dengan jawabannya, atau pertanyaan.',qPic:'Dengan gambar',qText:'Teks saja',qTextH:'Pertanyaan',qTextAns:'Jawaban (opsional — kosongkan untuk soal terbuka atau essay)',qOpen:'Soal terbuka — jawaban yang tepat boleh diberi poin.',tooMany:'Maksimal 30 gambar.',saved:'Tersimpan di perangkat ini.',full:'Penyimpanan browser penuh. Hapus satu game atau pakai gambar lebih kecil.',
+ needTitle:'Isi judul game.',needItems:'Isi minimal 6 soal: gambar dengan jawabannya, atau pertanyaan.',itemText:'Teks atau pertanyaan',itemAns:'Jawaban',itemMore:'Lainnya: jawaban lain, petunjuk',addImg:'Tambah gambar',imgSearch:'Cari gambar, mis. apple',imgNone:'Gambar tidak ditemukan. Unggah gambarmu sendiri.',imgUp:'Unggah gambar',imgRemove:'Tanpa gambar',imgWordL:'Kata untuk gambar ini',imgAltsL:'Kata lain (opsional)',imgShare:'Gambarmu masuk ke perpustakaan bersama, jadi semua guru bisa menemukan dan memakainya. Jangan unggah foto murid atau gambar yang tidak boleh dibagikan.',imgSave:'Tambahkan ke perpustakaan',imgSaved:'Sudah masuk perpustakaan bersama.',imgLocal:'Perpustakaan tidak terjangkau. Gambar hanya disimpan di game ini.',imgBig:'Gambar ini terlalu besar. Coba gambar lain.',imgRep:'Laporkan gambar',imgRepQ:'Laporkan gambar ini sebagai tidak pantas? Gambar yang dilaporkan beberapa guru akan disembunyikan.',imgRepDone:'Terima kasih. Bibo akan memeriksa gambar ini.',imgHide:'Sembunyikan (admin)',imgHidden:'Gambar disembunyikan.',imgShared:'bersama',imgErr:{word:'Ketik kata untuk gambar ini.',badword:'Kata itu tidak pantas untuk anak-anak.',rate:'Terlalu banyak unggahan hari ini. Coba lagi besok.',toolarge:'Gambar ini terlalu besar. Coba gambar lain.',format:'Berkas ini bukan gambar.'},pubUploading:'Menyimpan gambar ke perpustakaan…',qOpen:'Soal terbuka — jawaban yang tepat boleh diberi poin.',tooMany:'Maksimal 30 gambar.',saved:'Tersimpan di perangkat ini.',full:'Penyimpanan browser penuh. Hapus satu game atau pakai gambar lebih kecil.',
  choose:'Pilih gambar',bankH:'Gambar Bibo',upload:'Unggah gambarmu',noPic:'Teks saja',close:'Tutup',pic:'Gambar',
  pubH:'Terbitkan ke perpustakaan publik',pubP:'Game yang terbit bisa dilihat semua orang, dimainkan, dan disalin guru lain. Jangan cantumkan nama atau foto murid.',creator:'Nama pembuat yang tampil (opsional)',
  pubC1:'Gambar dan kata ini milikku, atau bebas dipakai.',pubC2:'Isinya pantas untuk anak-anak.',tipBtn:'Traktir Bibo',tipH:'Bibo’s Classroom gratis untuk semua guru.',tipP:'Kalau game ini membantumu mengajar, traktir Bibo kopi supaya game dan gambar baru terus hadir.',tipWin:'Seru? Bantu Bibo terus membuat game gratis untuk guru.',pubSoon:'Fitur terbit aktif setelah perpustakaan online tersambung. Game-mu sudah tersimpan di perangkat ini.',pubImg:'Gambar unggahanmu belum bisa masuk perpustakaan publik. Pilih gambar dari bank Bibo, atau simpan saja game ini di perangkat.',pubWait:'Menerbitkan…',published:'Sudah terbit di perpustakaan!',pubUpdate:'Perbarui game terbit',pubKeep:'Kamu bisa memperbarui atau menarik game ini nanti selama masuk dengan akun ini.',
@@ -642,6 +644,25 @@ function atlasSrc(k){
  loadAtlas(m[1]);return PH + '#' + k;
 }
 const bankSrc = k => k.startsWith('t/') ? atlasSrc(k) : `img/${k}.webp`;
+/* shared picture library (server): words list cached on the device, picture data fetched once and kept in Cache Storage */
+let LIBIMG = (store.get('imglib', {images:[]}).images || []), LIB_LOAD = {};
+async function loadImgLib(force){
+ if(!BC_API) return;
+ const c = store.get('imglib', {at:0});if(!force && Date.now() - (c.at || 0) < 10 * 60 * 1000) return;
+ try{const r = await fetch(BC_API + '?action=imglist').then(x => x.json());if(r.ok && Array.isArray(r.images)){LIBIMG = r.images;store.set('imglib', {at:Date.now(), images:r.images});IMGIDX = null;}}catch(e){}
+}
+function libSrc(id){
+ const k = 'lib:' + id;if(ATL[k]) return ATL[k];
+ if(!LIB_LOAD[id]) LIB_LOAD[id] = (async () => {
+  const key = 'https://bc-lib.invalid/' + id;let data = '';
+  try{const cch = await caches.open('bc-lib'), hit = await cch.match(key);if(hit) data = await hit.text();
+   if(!data && BC_API){const r = await fetch(BC_API + '?action=img&id=' + encodeURIComponent(id)).then(x => x.json());if(r.ok && r.data){data = r.data;cch.put(key, new Response(data));}}
+  }catch(e){}
+  if(data){ATL[k] = data;fixImgs();}else delete LIB_LOAD[id];
+ })();
+ return PH + '#' + k;
+}
+async function keepLib(id, data){ATL['lib:' + id] = data;try{(await caches.open('bc-lib')).put('https://bc-lib.invalid/' + id, new Response(data));}catch(e){}}
 const MOMO = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#fde7d6"/><path d="M22 44 L26 16 L44 32 Z M78 44 L74 16 L56 32 Z" fill="#e8742f"/><ellipse cx="50" cy="60" rx="34" ry="30" fill="#e8742f"/><ellipse cx="50" cy="72" rx="17" ry="12" fill="#fff6ec"/><circle cx="38" cy="56" r="4.5" fill="#141821"/><circle cx="62" cy="56" r="4.5" fill="#141821"/><path d="M46 66 L54 66 L50 70Z" fill="#c2410c"/></svg>';
 const TCOL = ['var(--t1)','var(--t2)','var(--t3)','var(--t4)'], LETTERS = 'ABCD';
 const CHAR_IMG = {raka:'img/brother.webp', nara:'img/sister.webp', kiki:'img/friend.webp'};
@@ -795,7 +816,7 @@ async function loadComm(force){
  if(view === 'library' && lib.tab === 'comm') results();
 }
 const txtCls = t => (t || '').length > 110 ? 's' : (t || '').length > 45 ? 'm' : '';
-const imgOf = it => !it.img ? '' : it.img.startsWith('bank:') ? bankSrc(it.img.slice(5)) : it.img;
+const imgOf = it => !it.img ? '' : it.img.startsWith('bank:') ? bankSrc(it.img.slice(5)) : it.img.startsWith('lib:') ? libSrc(it.img.slice(4)) : it.img;
 const ENGINES = [['box',true],['splash',true],['hunt',true],['tees',true],['knit',true],['match',false]];
 const ENGINE_KEYS = ['box','splash','hunt','tees','knit'];
 const WORD_RE = /^[A-Za-z][A-Za-z' -]{1,14}$/;
@@ -1177,29 +1198,24 @@ function tplPicker(){
  scrollTo(0, 0);
 }
 function editor(){
- view = 'editor';const d = draft, l = L(), txt = d.qtype === 'text';
+ view = 'editor';const d = draft, l = L();
  app.innerHTML = nav() + `<main class="wrap page"><button class="link" data-go="library" style="padding-left:0">← ${l.back}</button><div class="row" style="margin-top:6px;gap:10px"><span class="chip blue">${esc(l.eng[d.engine || 'box'][0])}</span><button class="link small" data-tplchange style="padding:0">${l.tplChange}</button></div><h1 style="margin:6px 0 ${sess() ? 6 : 28}px">${d.id ? l.edEdit : l.edNew}</h1>${sess() ? `<p class="mute small" style="margin:0 0 24px">${l.signedAs} <b>${esc(sess().email)}</b> · <button class="link" data-login style="padding:0">${l.account}</button></p>` : ''}
  <div class="ed"><div>
  <section class="panel"><h2>${l.about}</h2><div class="fields">
   <div class="full"><label for="f-title">${l.title}</label><input id="f-title" maxlength="60" value="${esc(d.title)}"></div>
   <div class="full"><label for="f-desc">${l.instr}</label><input id="f-desc" maxlength="120" value="${esc(d.desc)}"></div></div></section>
- <section class="panel"><h2>${txt ? l.qTextH : l.itemsH} <span class="mute small" style="font-weight:400">${d.items.length}/30</span></h2><div class="seg" role="group" style="margin:-4px 0 14px"><button data-qtype="pic" aria-pressed="${!txt}">${l.qPic}</button><button data-qtype="text" aria-pressed="${txt}">${l.qText}</button></div><p class="mute small" style="margin:0 0 18px">${esc(l.tplNote[d.engine || 'box'])} ${l.itemsP.replace(/^[^.]*\.\s*/, '')}</p>
- <div class="items">${d.items.map((it, i) => txt ? `<div class="item t" data-i="${i}"><span class="qn">${i + 1}</span>
-  <div class="f"><div class="full"><label for="p${i}">${l.qTextH}</label><textarea id="p${i}" data-f="prompt" maxlength="200" rows="2">${esc(it.prompt)}</textarea></div>
-  <div class="full"><label for="a${i}">${l.qTextAns}</label><input id="a${i}" data-f="ans" maxlength="60" value="${esc(it.ans)}"></div>
-  <div><label for="o${i}">${l.alts}</label><input id="o${i}" data-f="alts" maxlength="80" value="${esc(it.alts)}"></div>
-  <div><label for="h${i}">${l.hintL}</label><input id="h${i}" data-f="hint" maxlength="80" value="${esc(it.hint)}"></div></div>
-  <button class="x" data-rm="${i}" aria-label="${l.del} ${i + 1}">✕</button></div>` : `<div class="item" data-i="${i}">
-  <button class="pic" data-pic="${i}" aria-label="${l.choose} ${i + 1}">${imgOf(it) ? `<img src="${esc(imgOf(it))}" alt="">` : `${i + 1}<br>${l.pic}`}</button>
-  <div class="f"><div><label for="a${i}">${l.answer}</label><input id="a${i}" data-f="ans" maxlength="60" value="${esc(it.ans)}"></div>
-  <div><label for="o${i}">${l.alts}</label><input id="o${i}" data-f="alts" maxlength="80" value="${esc(it.alts)}"></div>
-  <div><label for="p${i}">${l.prompt}</label><input id="p${i}" data-f="prompt" maxlength="200" value="${esc(it.prompt)}"></div>
-  <div><label for="h${i}">${l.hintL}</label><input id="h${i}" data-f="hint" maxlength="80" value="${esc(it.hint)}"></div></div>
+ <section class="panel"><h2>${l.itemsH} <span class="mute small" style="font-weight:400">${d.items.length}/30</span></h2><p class="mute small" style="margin:-8px 0 18px">${esc(l.tplNote[d.engine || 'box'])} ${l.itemsP}</p>
+ <div class="items">${d.items.map((it, i) => `<div class="item" data-i="${i}">
+  <button class="pic" data-pic="${i}" aria-label="${l.addImg} ${i + 1}">${imgOf(it) ? `<img src="${esc(imgOf(it))}" alt="">` : `<span class="qn">${i + 1}</span><small>🖼 ${l.addImg}</small>`}</button>
+  <div class="f"><div class="full"><label for="p${i}">${l.itemText}</label><input id="p${i}" data-f="prompt" maxlength="200" value="${esc(it.prompt)}"></div>
+  <div class="full"><label for="a${i}">${l.itemAns}</label><input id="a${i}" data-f="ans" maxlength="60" value="${esc(it.ans)}"></div>
+  <details class="full imore" ${it.alts || it.hint ? 'open' : ''}><summary>${l.itemMore}</summary><div class="f2"><div><label for="o${i}">${l.alts}</label><input id="o${i}" data-f="alts" maxlength="80" value="${esc(it.alts)}"></div>
+  <div><label for="h${i}">${l.hintL}</label><input id="h${i}" data-f="hint" maxlength="80" value="${esc(it.hint)}"></div></div></details></div>
   <button class="x" data-rm="${i}" aria-label="${l.del} ${i + 1}">✕</button></div>`).join('')}</div>
  <div class="row" style="margin-top:14px"><button class="btn soft" data-add ${d.items.length >= 30 ? 'disabled' : ''}>+ ${l.addItem}</button></div>
  <details style="margin-top:18px"><summary style="cursor:pointer;font-weight:500">${l.quick}</summary><p class="mute small" style="margin:8px 0">${l.quickP}</p><textarea id="f-quick" rows="4" placeholder="mom&#10;dad&#10;hat"></textarea><button class="btn soft" data-quick style="margin-top:10px">${l.quickBtn}</button></details></section>
  </div><aside class="side"><div class="panel"><p class="err" id="err" role="alert"></p><div style="display:grid;gap:10px">
-  <button class="btn" data-done>${l.done} ✓</button></div></div>
+  <button class="btn" data-done>${l.doneBtn} ✓</button></div></div>
   <p class="mute small">${apiOn() ? l.protoOn : l.proto}</p></aside></div></main>`;
 }
 function readForm(){
@@ -1219,29 +1235,81 @@ function saveDraft(quiet){
  pushGame(g);
  if(quiet !== true) toast(L().saved);return g;
 }
+/* picture search over Bibo's own pictures (bank + topic sets) and the shared library */
+let IMGIDX = null;
+function imgIndex(){
+ if(IMGIDX) return IMGIDX;
+ const seen = new Set(), out = [], add = (img, words, lib) => {if(seen.has(img)) return;seen.add(img);out.push({img, words:words.map(w => String(w || '').toLowerCase().trim()).filter(Boolean), word:String(words[0] || ''), lib});};
+ LIBIMG.forEach(x => add('lib:' + x.id, [x.word, ...String(x.alts || '').split(/[,;/]/)], x.id));
+ BANK.forEach(k => add('bank:' + k, [k]));
+ TOPIC_SETS.forEach(t => {if(!IMG_READY.has(t.id.slice(6))) return;t.items.forEach(it => {if(it.img) add(it.img, [it.ans, ...String(it.alts || '').split(/[,;/]/)]);});});
+ return IMGIDX = out;
+}
+function searchImgs(q){
+ q = String(q || '').toLowerCase().trim();
+ if(!q) return imgIndex().filter(x => x.lib).slice(0, 12).concat(imgIndex().filter(x => !x.lib).slice(0, 12)).map(x => ({...x, exact:false}));
+ const res = [];
+ for(const x of imgIndex()){let sc = 0;for(const w of x.words){if(w === q) sc = Math.max(sc, 3);else if(w.startsWith(q)) sc = Math.max(sc, 2);else if(w.includes(q)) sc = Math.max(sc, 1);}if(sc) res.push({...x, sc, exact:sc === 3});}
+ return res.sort((a, b) => b.sc - a.sc).slice(0, 60);
+}
+// fit a picture into one shared-library entry (≤ 88 000 characters)
+async function fitPic(src){
+ const bmp = await createImageBitmap(src instanceof Blob ? src : await (await fetch(src)).blob());
+ for(const [max, q] of [[480, .8], [480, .65], [400, .6], [320, .6], [256, .55]]){
+  const s = Math.min(1, max / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * s);c.height = Math.round(bmp.height * s);c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  let url = c.toDataURL('image/webp', q);if(!url.startsWith('data:image/webp')) url = c.toDataURL('image/jpeg', q);
+  if(url.length <= 88000) return url;
+ }
+ return '';
+}
 function picker(i){
- const l = L();
- dialog(`<div class="row"><h3 style="flex:1">${l.bankH}</h3><button class="btn line" data-pk="close">${l.close}</button></div>
- <div class="bank">${BANK.map(k => `<button data-bank="${k}"><img src="${bankSrc(k)}" alt="">${k}</button>`).join('')}</div>
- <div class="row"><label class="btn soft" style="display:inline-flex;align-items:center;margin:0;font-size:15px;color:var(--blue-ink)">${l.upload}<input type="file" accept="image/*" id="f-up" hidden></label><button class="btn line" data-pk="none">${l.noPic}</button></div>`,
+ const l = L(), it = draft.items[i];let q = (readForm(), it.ans || it.prompt || '').slice(0, 40);
+ if(apiOn()) loadImgLib().then(() => {if($('#pk-q')) grid();});
+ dialog(`<div class="row"><h3 style="flex:1">${l.addImg}</h3><button class="btn line" data-pk="close">${l.close}</button></div>
+ <div class="row" style="gap:8px;margin-top:12px"><input id="pk-q" type="search" placeholder="${l.imgSearch}" value="${esc(q)}" style="flex:1;min-width:160px"><label class="btn soft" style="display:inline-flex;align-items:center;margin:0;font-size:15px;color:var(--blue-ink)">⬆ ${l.imgUp}<input type="file" accept="image/*" id="f-up" hidden></label></div>
+ <div class="ipk" id="pk-grid"></div>
+ <div class="row" style="justify-content:space-between"><span class="mute small" id="pk-n"></span>${it.img ? `<button class="btn line" data-pk="none">${l.imgRemove}</button>` : ''}</div>`,
  e => {
-  const b = e.target.closest('[data-bank]');
-  if(b){const it = draft.items[i];if(!it.ans) it.ans = b.dataset.bank;done('bank:' + b.dataset.bank);return;}
+  const b = e.target.closest('[data-pimg]');
+  if(b){if(!it.ans && b.dataset.w) it.ans = b.dataset.w;done(b.dataset.pimg);return;}
+  const rp = e.target.closest('[data-prep]');if(rp){const id = rp.dataset.prep;ask(l.imgRepQ, l.imgRep, l.no, async () => {const r = await api('imgreport', {id});toast(r.ok ? l.imgRepDone : (l.repErr[r.error] || l.lgErr[r.error] || l.lgErr.server));picker(i);});return;}
+  const hd = e.target.closest('[data-phide]');if(hd){const id = hd.dataset.phide;api('imghide', {id}).then(r => {if(r.ok){LIBIMG = LIBIMG.filter(x => x.id !== id);store.set('imglib', {at:0, images:LIBIMG});IMGIDX = null;toast(l.imgHidden);picker(i);}else toast(l.lgErr[r.error] || l.lgErr.server);});return;}
   const pk = e.target.closest('[data-pk]')?.dataset.pk;if(pk === 'close') closeDialog();if(pk === 'none') done('');
  });
+ $('.sheet').classList.add('wide');
+ function grid(){
+  const list = searchImgs($('#pk-q').value), admin = sess()?.admin;
+  $('#pk-grid').innerHTML = list.length ? list.map(x => `<div class="c"><button class="pk" data-pimg="${esc(x.img)}" data-w="${esc(x.word)}"><img src="${esc(imgOf({img:x.img}))}" alt="" loading="lazy">${esc(x.word)}${x.lib ? `<span class="tag">${l.imgShared}</span>` : ''}</button>${x.lib ? (admin ? `<button class="fl" data-phide="${esc(x.lib)}" title="${l.imgHide}">🚫</button>` : `<button class="fl" data-prep="${esc(x.lib)}" title="${l.imgRep}" aria-label="${l.imgRep}">⚑</button>`) : ''}</div>`).join('') : `<p class="mute" style="grid-column:1/-1">${l.imgNone}</p>`;
+ }
+ let tmr;$('#pk-q').oninput = () => {clearTimeout(tmr);tmr = setTimeout(grid, 150);};
+ grid();setTimeout(() => $('#pk-q')?.focus(), 50);
  function done(img){draft.items[i].img = img;closeDialog();editor();}
  $('#f-up').onchange = async e => {
   const f = e.target.files[0];if(!f) return;
-  try{const bmp = await createImageBitmap(f), s = Math.min(1, 640 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
-   c.width = Math.round(bmp.width * s);c.height = Math.round(bmp.height * s);c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-   let url = c.toDataURL('image/webp', .8);if(!url.startsWith('data:image/webp')) url = c.toDataURL('image/jpeg', .8);done(url);
-  }catch(err){toast('Image error');}
+  let data = '';try{data = await fitPic(f);}catch(err){}
+  if(!data){toast(l.imgBig);return;}
+  if(!apiOn() || !sess()){done(data);return;}
+  const word0 = (it.ans || $('#pk-q').value || '').trim().slice(0, 40);
+  dialog(`<h3>${l.imgUp}</h3><div class="row" style="gap:16px;align-items:flex-start;margin-top:14px;flex-wrap:nowrap"><img src="${data}" alt="" style="width:120px;height:120px;object-fit:contain;border:1px solid var(--line);border-radius:12px;flex:none"><form id="up" style="flex:1"><label for="up-w">${l.imgWordL}</label><input id="up-w" maxlength="40" required value="${esc(word0)}"><div style="margin-top:10px"><label for="up-a">${l.imgAltsL}</label><input id="up-a" maxlength="80"></div></form></div>
+  <p class="small" style="margin-top:14px;background:var(--sun-50);padding:10px 12px;border-radius:12px">${l.imgShare}</p><p class="err" id="up-err" role="alert"></p>
+  <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn line" data-upx>${l.close}</button><button class="btn" form="up" id="up-go">${l.imgSave}</button></div>`, ev => {if(ev.target.closest('[data-upx]')) picker(i);});
+  setTimeout(() => $('#up-w')?.focus(), 50);
+  $('#up').onsubmit = async ev => {
+   ev.preventDefault();const go = $('#up-go'), err = $('#up-err'), word = $('#up-w').value.trim(), alts = $('#up-a').value.trim();
+   if(!word){err.textContent = l.imgErr.word;return;}
+   go.disabled = true;go.textContent = l.lgWait;err.textContent = '';
+   const r = await api('imgup', {word, alts, data});
+   if(r.ok){await keepLib(r.id, data);LIBIMG = [{id:r.id, word, alts}, ...LIBIMG];store.set('imglib', {at:Date.now(), images:LIBIMG});IMGIDX = null;if(!it.ans) it.ans = word;toast(l.imgSaved);done('lib:' + r.id);return;}
+   if(r.error === 'net' || r.error === 'server' || r.error === 'busy'){if(!it.ans) it.ans = word;toast(l.imgLocal);done(data);return;}
+   if(r.error === 'auth'){closeDialog();loginDialog(() => {editor();picker(i);});return;}
+   err.textContent = l.imgErr[r.error] || l.lgErr[r.error] || l.lgErr.server;go.disabled = false;go.textContent = l.imgSave;
+  };
  };
 }
 function publishDialog(){
  readForm();const e = validate();$('#err').textContent = e;if(e) return;
  const l = L(), on = apiOn();
- if(draft.items.some(it => it.img && !it.img.startsWith('bank:'))){$('#err').textContent = l.pubImg;return;}
  dialog(`<h3>${draft.pub ? l.pubUpdate : l.pubH}</h3><p class="mute small">${l.pubP}</p><div class="fields" style="margin:18px 0">
   <div><label for="pb-age">${l.ageL}</label><select id="pb-age">${AGES.map(a => `<option value="${a}" ${draft.age === a ? 'selected' : ''}>${l.age[a]}</option>`).join('')}</select></div>
   <div><label for="pb-topic">${l.topicL}</label><select id="pb-topic"><option value="">—</option>${TOPICS.map(a => `<option value="${a}" ${draft.topic === a ? 'selected' : ''}>${l.topic[a]}</option>`).join('')}</select></div>
@@ -1268,8 +1336,18 @@ function readMeta(){
 // after publishing / closing the dialog, show the game page of the saved game
 function backToGame(){const g = myGames().find(x => x.id === draft?.id);draft = null;if(g) openSetup(g, g.engine);}
 async function doPublish(){
- const l = L(), btn = $('[data-pb-go]'), msg = $('#pb-err');
+ const l = L(), btn = $('[data-pb-go]'), msg = $('#pb-err'), upd0 = () => !!draft.pub;
  readMeta();
+ if(draft.items.some(it => it.img && it.img.startsWith('data:'))){
+  btn.disabled = true;btn.dataset.busy = '1';btn.textContent = l.pubUploading;
+  for(const it of draft.items){
+   if(!it.img || !it.img.startsWith('data:')) continue;
+   const data = await fitPic(it.img).catch(() => ''), r = data ? await api('imgup', {word:(it.ans || it.prompt || draft.title).slice(0, 40), data}) : {ok:false, error:'toolarge'};
+   if(!r.ok){msg.textContent = l.imgErr[r.error] || l.pubErr[r.error] || l.pubErr.server;btn.textContent = upd0() ? l.pubUpdate : l.publish;delete btn.dataset.busy;btn.disabled = false;return;}
+   await keepLib(r.id, data);it.img = 'lib:' + r.id;
+  }
+  IMGIDX = null;loadImgLib(true);
+ }
  const g = cleaned(), upd = !!draft.pub;
  btn.disabled = true;btn.dataset.busy = '1';btn.textContent = l.pubWait;msg.textContent = '';
  const res = await api(upd ? 'update' : 'publish', {game:{title:g.title, desc:g.desc, age:g.age, topic:g.topic, skills:g.skills, creator:g.creator, items:g.items}, sid:upd ? draft.pub.sid : undefined, key:upd ? draft.pub.key : undefined});
@@ -1819,7 +1897,6 @@ app.addEventListener('click', e => {
  if('new' in d){needLogin(() => {draft = null;tplPicker();});return;}
  if(d.tpl){if(draft){readForm();draft.engine = d.tpl;editor();}else{openEditor(null);draft.engine = d.tpl;editor();}return;}
  if('tplback' in d){editor();return;}
- if(d.qtype){readForm();draft.qtype = d.qtype;editor();return;}
  if('tplchange' in d){readForm();tplPicker();return;}
  if(d.tplset){keepNames();setup.engine = d.tplset;if(isMine(setup.game)){const g = patchMine(setup.game.id, {engine:d.tplset});if(g) setup.game = {...g};}setupView();return;}
  if(d.pubg){const g = myGames().find(x => x.id === d.pubg);if(g){draft = JSON.parse(JSON.stringify(g));publishDialog();}return;}
@@ -1838,7 +1915,7 @@ app.addEventListener('click', e => {
  if('add' in d){readForm();if(draft.items.length < 30) draft.items.push({img:'', ans:'', alts:'', prompt:'', hint:''});editor();return;}
  if('quick' in d){readForm();const words = $('#f-quick').value.split('\n').map(w => w.trim()).filter(Boolean);
   draft.items = draft.items.filter(it => it.ans || it.img || it.prompt);
-  for(const w of words){if(draft.items.length >= 30) break;if(draft.qtype === 'text'){draft.items.push({img:'', ans:'', alts:'', prompt:w.slice(0, 200), hint:''});continue;}const b = BANK.find(k => k === w.toLowerCase());draft.items.push({img:b ? 'bank:' + b : '', ans:w, alts:'', prompt:'', hint:''});}
+  for(const w of words){if(draft.items.length >= 30) break;const hit = searchImgs(w).find(x => x.exact);draft.items.push({img:hit ? hit.img : '', ans:w.slice(0, 60), alts:'', prompt:'', hint:''});}
   editor();return;}
  if('back' in d){library();return;}
  if(d.icon !== undefined && setup && view === 'setup'){keepNames();iconPicker(+d.icon);return;}
